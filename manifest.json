@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:54",
+  "updated": "2026-12-27 06:56",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.8.0",
+      "version": "2.8.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -367,7 +367,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
           "pack": "content/player/tong_chu_di_tong.yaml",
-          "sha256": "e53ed7cf988ff00a67ab7fff0e657daa51296b3aa9af6df7620a30d44678ae41"
+          "sha256": "a3cc8ac9ee3cfbfdd55dfecbce91ac644af17214b183897af4cce4038600afdf"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
@@ -422,7 +422,7 @@
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
           "pack": "img/cot_truyen/trao_an.webp",
-          "sha256": "dbd30a559101c3c2e5748e1542aee4b4bc46018d7e7c30943fbe896982ee42a6"
+          "sha256": "c970371d607e591e4e17b4259d58fb2e89d2df6208a035965f3be7e771eec384"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap1.webp",
@@ -472,15 +472,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "7176eed9a60be0b5bea55751db363c80935f21ab721c6137525a739493083843"
+          "sha256": "95a4b68e22290af53390c8b5ece118cceb59df293c299eba247de4527c6bedc0"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "aeea38c83f5ae5abab504e9b8584300915bc43e24113892e59962f25839692dc"
+          "sha256": "6034a282d031a842df882f9e1d14025b375348b7c98948fbf999cd608c4eb6ef"
         }
       ],
       "changes": [
+        {
+          "v": "2.8.1",
+          "notes": [
+            "Cutscene mở đầu khớp Ấn Tâm Kỳ Lân thánh huyết bản mệnh, tranh trứng ngọc bích vân vảy vàng."
+          ]
+        },
         {
           "v": "2.8.0",
           "notes": [

@@ -810,11 +810,11 @@
     const nodes = [
       { name: '', text: 'Mười mấy năm trước, một đêm mưa. Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi. Cờ đen không chữ dựng dưới sơn môn, xích sắt kéo lê trên bậc đá.' },
       { name: 'Lão tông chủ', text: '“Đừng khóc. Nghe cho kỹ. Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”' },
-      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng kỳ lân ngọc bích.' },
-      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng Ấn Tâm Kỳ Lân là huyết mạch cuối cùng của hộ sơn thần thú, phong cùng một chỗ với Ấn. Cả hai, giao cho ngươi.”' },
+      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng, thánh huyết trong trứng khẽ rung theo nhịp tim ngươi.' },
+      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng Ấn Tâm Kỳ Lân là thánh huyết cuối cùng của hộ sơn thần thú, phong cùng một chỗ với Ấn. Nó là bản mệnh linh thú của ngươi: ngươi sống nó sống, ngươi lên cảnh giới nào nó theo cảnh giới ấy. Cả hai, giao cho ngươi.”' },
       { name: '', text: 'Ấn ngọc đặt vào tay ngươi, nặng hơn mọi thứ ngươi từng cầm. Phía sau, điện đài sụp xuống trong lửa, đàn thú gào lên rồi tản vào rừng sâu.' },
       { name: 'Lão tông chủ', text: '“Sống sót. Dựng lại sơn trang. Rồi một ngày, giơ ấn này lên trước kẻ diệt môn, cho chúng biết di tông đã trở về.”' },
-      { name: '', text: 'Ngươi ôm ấn và trứng chạy vào mưa, không người thân, không tông môn, chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.',
+      { name: '', text: 'Ngươi ôm ấn và trứng kỳ lân chạy vào mưa, thánh huyết trong trứng ấm dần như đáp lại, không người thân, không tông môn, chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.',
         choices: [
           { text: 'Giữ ấn ẩn nhẫn, sống sót trước, phục hưng sau (đạo tâm +1)', lua: 'an_nhan' },
           { text: 'Thề trước lửa cháy: thù diệt môn, nhất định phải trả (khí vận +1)', lua: 'phuc_thu' },
