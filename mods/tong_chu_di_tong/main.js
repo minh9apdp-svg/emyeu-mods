@@ -919,7 +919,7 @@
     + 'border-radius:10px;padding:9px 12px;font-size:clamp(14px,1.8vw,16px);cursor:pointer;font-family:inherit;line-height:1.45}'
     + '.tcdt-scene{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.4s ease}'
     + '.tcdt-scene.on{opacity:1}'
-    + '.tcdt-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+    + '.tcdt-scene img,.tcdt-scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
     + '.tcdt-kb1 img{animation:tcdt-kb1 9s ease-out forwards}.tcdt-kb2 img{animation:tcdt-kb2 9s ease-out forwards}'
     + '.tcdt-kb3 img{animation:tcdt-kb3 9s ease-out forwards}.tcdt-kb4 img{animation:tcdt-kb4 9s ease-out forwards}'
     + '@keyframes tcdt-kb1{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,0)}}'
@@ -966,19 +966,19 @@
     const replay = !!(opts && opts.replay);
     const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const scenes = [
-      { img: 'img/cot_truyen/mo_dau_1.webp', pos: 'tl', kb: 1, dur: 8000, lines: [
+      { img: 'img/cot_truyen/mo_dau_1.webp', video: 'img/cot_truyen/mo_dau_1.mp4', pos: 'tl', kb: 1, dur: 8000, lines: [
         'Mười mấy năm trước, một đêm mưa.',
         'Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi.',
         'Cờ đen không chữ dựng dưới sơn môn. Xích sắt kéo lê trên bậc đá.'] },
-      { img: 'img/cot_truyen/mo_dau_2.webp', pos: 'tr', kb: 2, dur: 8000, lines: [
+      { img: 'img/cot_truyen/mo_dau_2.webp', video: 'img/cot_truyen/mo_dau_2.mp4', pos: 'tr', kb: 2, dur: 8000, lines: [
         { who: 'Lão tông chủ Tạ Vân Sơn' },
         '“Đừng khóc. Nghe cho kỹ.”',
         '“Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”'] },
-      { img: 'img/cot_truyen/mo_dau_3.webp', pos: 'tl', kb: 3, dur: 9000, lines: [
+      { img: 'img/cot_truyen/mo_dau_3.webp', video: 'img/cot_truyen/mo_dau_3.mp4', pos: 'tl', kb: 3, dur: 9000, lines: [
         'Lão tông chủ quỳ xuống, hai tay nâng Vạn Thú Ngự Ấn còn ấm, tua vàng đẫm nước mưa.',
         'Bên cạnh là trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng, thánh huyết khẽ rung theo nhịp tim ngươi.',
         '“Ấn là trấn tông chi bảo. Kỳ lân là bản mệnh của ngươi: ngươi sống nó sống, ngươi lên cảnh nào nó theo cảnh ấy. Cả hai, giao cho ngươi.”'] },
-      { img: 'img/cot_truyen/mo_dau_4.webp', pos: 'tl', kb: 4, dur: 8500, lines: [
+      { img: 'img/cot_truyen/mo_dau_4.webp', video: 'img/cot_truyen/mo_dau_4.mp4', pos: 'tl', kb: 4, dur: 8500, lines: [
         'Ngươi ôm ấn và trứng kỳ lân chạy vào mưa.',
         'Sau lưng, sơn trang sụp xuống trong lửa. Lão tông chủ quay lưng đi vào biển cháy giữ cổng.',
         'Không người thân, không tông môn. Chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.'],
@@ -998,9 +998,6 @@
     ];
     const overlay = document.createElement('div'); overlay.className = 'tcdt-overlay';
     const stage = document.createElement('div'); stage.style.cssText = 'position:absolute;inset:0';
-    const smoke = document.createElement('div'); smoke.className = 'tcdt-smoke'; smoke.style.top = '2%';
-    const fire = document.createElement('div'); fire.className = 'tcdt-fire';
-    const rain = document.createElement('canvas'); rain.className = 'tcdt-rain';
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
     const top = document.createElement('div'); top.className = 'tcdt-top'; top.style.zIndex = '5';
     const title = document.createElement('div'); title.className = 'tcdt-title';
@@ -1009,29 +1006,9 @@
     const pauseBtn = document.createElement('button'); pauseBtn.className = 'tcdt-btn'; pauseBtn.textContent = 'Tạm dừng';
     const skip = document.createElement('button'); skip.className = 'tcdt-btn'; skip.textContent = 'Bỏ qua ✕';
     ctrl.append(pauseBtn, skip); top.append(title, ctrl);
-    overlay.append(stage, smoke, fire, rain, veil, top);
+    overlay.append(stage, veil, top);
     document.body.append(overlay);
-    // Mưa rơi canvas
     let raf = 0;
-    if (!reduced) {
-      const ctx2 = rain.getContext('2d');
-      const drops = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), l: 10 + Math.random() * 18, v: .012 + Math.random() * .02 }));
-      const drawRain = () => {
-        rain.width = overlay.clientWidth; rain.height = overlay.clientHeight;
-        ctx2.clearRect(0, 0, rain.width, rain.height);
-        ctx2.strokeStyle = 'rgba(200,220,255,.5)'; ctx2.lineWidth = 1;
-        ctx2.beginPath();
-        for (const d of drops) {
-          const x = d.x * rain.width, y = d.y * rain.height;
-          ctx2.moveTo(x, y); ctx2.lineTo(x - 3, y + d.l);
-          d.y += d.v; d.x -= .0015;
-          if (d.y > 1) { d.y = -0.05; d.x = Math.random(); }
-        }
-        ctx2.stroke();
-        raf = requestAnimationFrame(drawRain);
-      };
-      drawRain();
-    }
     let idx = 0, done = false, paused = false, luaChon = 'an_nhan';
     let timers = [];
     const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
@@ -1052,6 +1029,15 @@
       const wrap = document.createElement('div');
       wrap.className = 'tcdt-scene tcdt-kb' + sc.kb;
       const img = document.createElement('img'); img.alt = '';
+      let vid = null;
+      if (sc.video && !reduced) {
+        vid = document.createElement('video');
+        vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
+        vid.setAttribute('muted',''); vid.setAttribute('playsinline','');
+        try { vid.poster = storyMod.assetUrl(sc.img); } catch (e) {}
+        vid.onerror = () => { try { storyMod.log('Cutscene: không phát được video ' + sc.video + ', dùng tranh tĩnh.'); } catch (e) {} vid.remove(); };
+        try { vid.src = storyMod.assetUrl(sc.video); } catch (e) { vid = null; }
+      }
       // Tranh mới có thể thiếu trong gói đã cài (cache/cập nhật dở):
       // lỗi tải thì log rõ và dự phòng tranh trao Ấn cũ luôn có trong gói.
       let daDuPhong = false;
@@ -1064,7 +1050,8 @@
       };
       img.onerror = () => duPhong('lỗi tải ảnh');
       try { img.src = storyMod.assetUrl(sc.img); } catch (e) { duPhong(e.message); }
-      wrap.append(img); stage.append(wrap);
+      wrap.append(img); if (vid) wrap.append(vid); stage.append(wrap);
+      if (vid) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); }
       // Hiện tranh ngay, không phụ thuộc requestAnimationFrame
       wrap.classList.add('on');
       const cap = document.createElement('div');
@@ -1103,7 +1090,7 @@
       e.stopPropagation();
       paused = !paused;
       pauseBtn.textContent = paused ? 'Chiếu tiếp' : 'Tạm dừng';
-      overlay.querySelectorAll('.tcdt-scene img,.tcdt-smoke,.tcdt-fire').forEach((el) => { el.style.animationPlayState = paused ? 'paused' : ''; });
+      overlay.querySelectorAll('.tcdt-scene img'); overlay.querySelectorAll('.tcdt-scene video').forEach((v) => { if (paused) v.pause(); else v.play().catch(() => {}); }); overlay.querySelectorAll('.tcdt-scene img').forEach((el) => { el.style.animationPlayState = paused ? 'paused' : ''; });
       if (paused) { clearTimers(); cancelAnimationFrame(raf); }
       else { showScene(); }
     });
