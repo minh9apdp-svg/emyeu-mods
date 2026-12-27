@@ -1,0 +1,14 @@
+# Trứng Ấn Tâm Kỳ Lân — bảo vật cá nhân độc nhất của tông chủ di tông.
+# Huyết mạch hộ sơn thần thú phong trong núm kỳ lân của Vạn Thú Ngự Ấn,
+# chỉ xuất thân Tông chủ di tông mới có. Ấp nở bằng cơ chế ngự linh gốc.
+- id: item.tong_chu_di_tong_trung_an_tam_ky_lan
+  ten: Trứng Ấn Tâm Kỳ Lân
+  loai: trung_thu
+  tag: [ngu_linh, trung_quy]
+  pham_cap: 5
+  canh_gioi: 0
+  he: [moc, tho]
+  khuon: enemy.tong_chu_di_tong_an_tam_au_lan
+  gia: 2600
+  goi_y: Trứng ngọc bích vân vảy vàng, trên vỏ ẩn hình kỳ lân một sừng. Đặt cạnh Vạn Thú Ngự Ấn thì vỏ trứng ấm lên, nghe như tiếng thú con thở.
+  mo_ta: Quả trứng kỳ lân duy nhất còn lại của Vạn Thú Sơn Trang, huyết mạch hộ sơn thần thú được lão tông chủ phong vào cùng Ấn. Ấp nở sẽ được Ấn Tâm Ấu Lân nhận chủ, lớn lên thành kỳ lân trấn sơn môn.

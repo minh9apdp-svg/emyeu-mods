@@ -34,7 +34,7 @@
   const ORIGIN_SHORT = 'tong_chu_di_tong_tong_chu';
   const SECT_NAME = 'Vạn Thú Sơn Trang';
   const ITEM_ID = 'item.van_thu_ngu_an';
-  const EGG_ID = 'item.tong_chu_di_tong_trung_linh_mieu';
+  const EGG_ID = 'item.tong_chu_di_tong_trung_an_tam_ky_lan';
   const LS_KEY = 'tong_chu_di_tong:dam-bao';
   const FLAG_SECT = 'tong_chu_di_tong_sect';
   const FLAG_SEAL = 'tong_chu_di_tong_an';
@@ -299,7 +299,7 @@
     const ctx = makeCtx(tt, env, meta, run);
     tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
     run.flags[FLAG_EGG] = 'player'; // bảo vật cá nhân như Ấn
-    mod.log('Đã trao Trứng Linh Miêu cho tông chủ (ấp nở bằng cơ chế ngự linh gốc).');
+    mod.log('Đã trao Trứng Ấn Tâm Kỳ Lân cho tông chủ (ấp nở bằng cơ chế ngự linh gốc).');
   }
 
   const initedRuns = new WeakSet();
@@ -328,7 +328,7 @@
       try { grantSeal(tt, mod, env, meta, run); }
       catch (e) { mod.log('Trao Vạn Thú Ngự Ấn lỗi: ' + e.message); }
       try { grantEgg(tt, mod, env, meta, run); }
-      catch (e) { mod.log('Trao Trứng Linh Miêu lỗi: ' + e.message); }
+      catch (e) { mod.log('Trao Trứng Ấn Tâm Kỳ Lân lỗi: ' + e.message); }
     }
   }
 
@@ -679,8 +679,8 @@
     const nodes = [
       { name: '', text: 'Mười mấy năm trước, một đêm mưa. Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi. Cờ đen không chữ dựng dưới sơn môn, xích sắt kéo lê trên bậc đá.' },
       { name: 'Lão tông chủ', text: '“Đừng khóc. Nghe cho kỹ. Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”' },
-      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng linh miêu đen như mực.' },
-      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng linh miêu là huyết mạch cuối cùng của hộ sơn thần thú. Cả hai, giao cho ngươi.”' },
+      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng kỳ lân ngọc bích.' },
+      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng Ấn Tâm Kỳ Lân là huyết mạch cuối cùng của hộ sơn thần thú, phong cùng một chỗ với Ấn. Cả hai, giao cho ngươi.”' },
       { name: '', text: 'Ấn ngọc đặt vào tay ngươi, nặng hơn mọi thứ ngươi từng cầm. Phía sau, điện đài sụp xuống trong lửa, đàn thú gào lên rồi tản vào rừng sâu.' },
       { name: 'Lão tông chủ', text: '“Sống sót. Dựng lại sơn trang. Rồi một ngày, giơ ấn này lên trước kẻ diệt môn, cho chúng biết di tông đã trở về.”' },
       { name: '', text: 'Ngươi ôm ấn và trứng chạy vào mưa, không người thân, không tông môn, chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.',
@@ -1050,7 +1050,7 @@
             box.innerHTML =
               '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
               + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
-              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> và <b>Trứng Linh Miêu</b> trong túi đồ. Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.</p>'
+              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> và <b>Trứng Ấn Tâm Kỳ Lân</b> trong túi đồ. Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
               + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
               + 'Đã gộp sẵn Vạn Thú Ngự Ấn — hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm.</p>';
@@ -1075,7 +1075,7 @@
               catch (e) { state.textContent = 'Lỗi: ' + e.message; }
             };
             const btn2 = document.createElement('button');
-            btn2.textContent = 'Nhận lại Trứng Linh Miêu';
+            btn2.textContent = 'Nhận lại Trứng Ấn Tâm Kỳ Lân';
             btn2.style.cssText = 'margin-top:10px;margin-left:8px;padding:6px 12px;cursor:pointer';
             btn2.onclick = () => {
               try { tt.game.modAction(MOD_ID, 'nhan_trung', {}); }
@@ -1144,7 +1144,7 @@
       tt.on('breakthrough', () => setTimeout(() => tryAdvanceStory(tt, false), 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
-        if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Linh Miêu vào túi đồ.');
+        if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Ấn Tâm Kỳ Lân vào túi đồ.');
       });
     },
   });

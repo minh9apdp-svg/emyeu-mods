@@ -1,0 +1,78 @@
+# Ấn Tâm Kỳ Lân — ngự linh độc nhất của tông chủ di tông, tiến hóa 3 bậc.
+# Khuôn theo dòng linh miêu gốc (cảnh 0-3, tien_hoa kèm yêu đan) nhưng
+# than_phap/ho_the/chiêu mạnh hơn tương xứng thần thú hộ sơn.
+- id: enemy.tong_chu_di_tong_an_tam_au_lan
+  ten: Ấn Tâm Ấu Lân
+  loai: yeu_thu
+  canh_gioi: 0
+  he: [moc, tho]
+  chieu: [chieu.can_xe, chieu.giac_dot]
+  than_phap: 16
+  dia_hinh: [rung_ram, son_mach]
+  tag: [than_thu]
+  dac_tinh: tron_chay
+  ho_the: 0.1
+  ngu_linh: { loai: [thu], do_kho: 0.9 }
+  dong: an_tam
+  tien_hoa:
+    - id: enemy.tong_chu_di_tong_thanh_ngoc_ky_lan
+      lieu: { item.yeu_dan_2: 1 }
+  roi:
+    - linh_thach: 20
+  mo_ta: Kỳ lân con bằng con dê nhỏ, vảy ngọc bích còn mềm, sừng vàng mới nhú như mầm măng. Nó chỉ nghe tiếng Ấn của tông chủ, người khác gọi không quay đầu.
+- id: enemy.tong_chu_di_tong_thanh_ngoc_ky_lan
+  ten: Thanh Ngọc Kỳ Lân
+  loai: yeu_thu
+  canh_gioi: 1
+  he: [moc, tho]
+  chieu: [chieu.giac_dot, chieu.ho_uy_ap, chieu.thanh_moc_hoi_xuan]
+  than_phap: 17
+  dia_hinh: [rung_ram, son_mach]
+  tag: [than_thu]
+  ho_the: 0.14
+  ngu_linh: { loai: [thu], do_kho: 0.9 }
+  dong: an_tam
+  tien_hoa:
+    - id: enemy.tong_chu_di_tong_van_thu_ky_lan
+      lieu: { item.yeu_dan_3: 1 }
+  roi:
+    - linh_thach: 60
+    - tu_vi: 1
+  mo_ta: Kỳ lân vảy ngọc xanh, bờm vàng rủ xuống như tơ, đi qua chỗ nào cỏ non mọc theo dấu chân. Uy áp của nó khiến bầy thú quanh sơn môn cúi đầu.
+- id: enemy.tong_chu_di_tong_van_thu_ky_lan
+  ten: Vạn Thú Kỳ Lân
+  loai: yeu_thu
+  canh_gioi: 2
+  he: [moc, tho]
+  chieu: [chieu.giac_dot, chieu.ho_uy_ap, chieu.thanh_moc_hoi_xuan, chieu.van_can_xuyen_dia]
+  than_phap: 18
+  dia_hinh: [rung_ram, son_mach]
+  tag: [than_thu]
+  dac_tinh: niet_ban
+  ho_the: 0.18
+  ngu_linh: { loai: [thu], do_kho: 0.95 }
+  dong: an_tam
+  tien_hoa:
+    - id: enemy.tong_chu_di_tong_ky_lan_vuong
+      lieu: { item.yeu_dan_4: 1 }
+  roi:
+    - linh_thach: 200
+    - tu_vi: 2
+  mo_ta: Kỳ lân trưởng thành cao hơn ngựa chiến, vảy ngọc khắc vân bách thú, một tiếng gầm khiến đàn thú trong mười dặm đáp lại. Hộ sơn thần thú của Vạn Thú Sơn Trang đã trở về.
+- id: enemy.tong_chu_di_tong_ky_lan_vuong
+  ten: Ấn Tâm Kỳ Lân Vương
+  loai: yeu_thu
+  canh_gioi: 3
+  he: [moc, tho]
+  chieu: [chieu.giac_dot, chieu.ho_uy_ap, chieu.thanh_moc_hoi_xuan, chieu.van_can_xuyen_dia]
+  than_phap: 19
+  dia_hinh: [rung_ram, son_mach, yeu_vuc]
+  tag: [than_thu]
+  dac_tinh: niet_ban
+  ho_the: 0.22
+  ngu_linh: { loai: [thu], do_kho: 0.95 }
+  dong: an_tam
+  roi:
+    - linh_thach: 500
+    - tu_vi: 3
+  mo_ta: Kỳ lân vương sừng vàng chói như ấn tín, vảy ngọc ánh lên hình bách thú triều bái. Nó đứng trên cổng sơn môn, Vạn Thú Sơn Trang không còn là di tông nữa.
