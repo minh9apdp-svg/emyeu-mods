@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 09:03",
+  "updated": "2026-12-27 09:11",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.17.3",
+      "version": "2.17.4",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -507,15 +507,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "24a648a39a3d6c3744ec21100fa72a06092ab1dc8ac043c8526e6ac70afca64e"
+          "sha256": "f43ffeba4a4cda73751a32ee151cf5ec2ff8e3b52954a594b6ffb8c10a21462c"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "9f4d23b61e8b5e529a7575c25f63d19a225e670e5787ca3b39a2944aad3890f5"
+          "sha256": "a6d58a4c8220bfb586126acaadd045f9cd46bdf93bb3808f607256fe694c0710"
         }
       ],
       "changes": [
+        {
+          "v": "2.17.4",
+          "notes": [
+            "Cutscene mở đầu thay tiếng hò hét tổng hợp bằng tiếng hò hét war thật của đám đông xung trận CC0 (ShangusBurger/Shane Vincent, Freesound), nhỏ dưới thuyết minh, kiếm sắt thật giữ nguyên.",
+            "Giọng thuyết minh thống nhất một giọng trầm buồn cả 6 cảnh như cảnh 1 đã duyệt, không còn lệch giọng giữa các cảnh; thoại lão tông chủ vẫn giọng già nua khàn khàn riêng.",
+            "Sound nền vẫn tự né tiếng thuyết minh cho rõ lời; cảnh sáu năm sau dịu thành mưa, gió và chuông xa."
+          ]
+        },
         {
           "v": "2.17.3",
           "notes": [
