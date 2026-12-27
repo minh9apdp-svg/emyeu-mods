@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.12.1 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.12.2 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -36,11 +36,13 @@
   const ITEM_ID = 'item.van_thu_ngu_an';
   const EGG_ID = 'item.tong_chu_di_tong_trung_an_tam_ky_lan';
   const MANUAL_ID = 'item.duong_thu_quyet'; // Dưỡng Thú Quyết gốc, phẩm 2, cảnh giới 0
+  const PILL_ID = 'item.thong_than_dan'; // Thông Thần Đan gốc: thần thức +12 = ngự lực +3
   const LS_KEY = 'tong_chu_di_tong:dam-bao';
   const FLAG_SECT = 'tong_chu_di_tong_sect';
   const FLAG_SEAL = 'tong_chu_di_tong_an';
   const FLAG_EGG = 'tong_chu_di_tong_trung';
   const FLAG_MANUAL = 'tong_chu_di_tong_tam_phap';
+  const FLAG_PILL = 'tong_chu_di_tong_thong_than_dan';
 
   // ── Ấn Tâm Kỳ Lân bản mệnh thánh huyết ──────────────────────────────
   // 6 cấp ứng cảnh giới chủ Phàm Nhân..Hóa Thần, tự tiến hóa không điều
@@ -455,6 +457,14 @@
     mod.log('Đã trao Dưỡng Thú Quyết cho tông chủ (tâm pháp ngự thú gốc, học được từ Phàm Nhân).');
   }
 
+  function grantPill(tt, mod, env, meta, run) {
+    if (run.flags[FLAG_PILL]) return;
+    const ctx = makeCtx(tt, env, meta, run);
+    tt.core['kernel/effects'].applyEffects([{ add_item: PILL_ID }], ctx);
+    run.flags[FLAG_PILL] = 'player';
+    mod.log('Đã trao Thông Thần Đan cho tông chủ (thần thức +12, ngự lực +3, đủ đeo kỳ lân 29).');
+  }
+
   const initedRuns = new WeakSet();
   function initLife(tt, mod, env, meta, run) {
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
@@ -484,6 +494,8 @@
       catch (e) { mod.log('Trao Trứng Ấn Tâm Kỳ Lân lỗi: ' + e.message); }
       try { grantManual(tt, mod, env, meta, run); }
       catch (e) { mod.log('Trao Dưỡng Thú Quyết lỗi: ' + e.message); }
+      try { grantPill(tt, mod, env, meta, run); }
+      catch (e) { mod.log('Trao Thông Thần Đan lỗi: ' + e.message); }
     }
   }
 
@@ -1159,18 +1171,9 @@
           return u;
         });
       } catch (e) { mod.log('Patch kỳ lân thánh huyết lỗi: ' + e.message); }
-      // Ngự lực: kỳ lân Thánh huyết (tư chất 6) giá gốc 22 x1,33 linh thú
-      // = 29, ngân sách đầu kiếp chỉ ~25-28 (nền 23 + thần thức/4) nên
-      // Phàm Nhân không đeo nổi. Ấn trấn ngự + bản mệnh tương liên: kỳ lân
-      // này tốn ít ngự lực hơn 30% (29 -> 20, vừa ngân sách Phàm Nhân),
-      // chỉ riêng Ấn Tâm Kỳ Lân, ngân sách chung và con khác nguyên trạng.
-      try {
-        mod.patch('core/familiar/budget', 'familiarCost', (goc) => (f, masterRealm, discount) => {
-          const cost = goc(f, masterRealm, discount);
-          if (!f || !KY_LAN_TEMPLATES.has(f.template)) return cost;
-          return Math.max(2, Math.round(cost * 0.7));
-        });
-      } catch (e) { mod.log('Patch ngự lực kỳ lân lỗi: ' + e.message); }
+      // Ngự lực: kỳ lân Thánh huyết giá gốc 29, ngân sách cơ bản ~26.
+      // Không giảm giá nữa: tông chủ được cấp Thông Thần Đan gốc
+      // (thần thức +12 = ngự lực +3) nên hiển thị đúng 29/29 từ Phàm Nhân.
       mod.addEffect('tong_chu_di_tong_story', (value, ctx, effect, h) => applyStory(value || {}, ctx, h), {
         validate: (v) => (v && typeof v === 'object' ? undefined : 'cần object mốc cốt truyện'),
       });
@@ -1364,6 +1367,38 @@
         return 'khong_tick';
       });
 
+      // Save cũ chưa có đan: cấp bổ sung đúng 1 lần (chống farm thần thức).
+      mod.addAction('cap_ngu_luc', (ctx) => {
+        try {
+          const run = ctx && ctx.run;
+          if (run && run.nhanVat && run.nhanVat.xuatThan === ORIGIN_SHORT) {
+            run.flags = run.flags || {};
+            if (!run.flags[FLAG_PILL]) {
+              tt.core['kernel/effects'].applyEffects([{ add_item: PILL_ID }], ctx);
+              run.flags[FLAG_PILL] = 'player';
+              mod.log('Đã cấp bổ sung Thông Thần Đan cho tông chủ (thần thức +12, ngự lực +3).');
+            }
+          }
+        } catch (e) { mod.log('Cấp Thông Thần Đan lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
+      mod.addAction('nhan_ngu_luc', (ctx) => {
+        const run = ctx && ctx.run;
+        run.flags = (run && run.flags) || {};
+        if (run.flags[FLAG_PILL]) {
+          throw new tt.core['kernel/context'].LoiNguoiChoi('Đã nhận Thông Thần Đan kiếp này rồi (mỗi kiếp một viên).');
+        }
+        try {
+          tt.core['kernel/effects'].applyEffects([{ add_item: PILL_ID }], ctx);
+          run.flags[FLAG_PILL] = 'player';
+        } catch (e) {
+          if (e && e.name === 'LoiNguoiChoi') throw e;
+          mod.log('nhan_ngu_luc lỗi: ' + e.message);
+          throw new tt.core['kernel/context'].LoiNguoiChoi('Chưa nhận được lúc này. Kiểm tra log Mods.');
+        }
+        return 'khong_tick';
+      });
+
       mod.ui.addPanel({
         id: MOD_ID,
         title: 'Tông chủ di tông',
@@ -1376,7 +1411,7 @@
             box.innerHTML =
               '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
               + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
-              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b>, <b>Trứng Ấn Tâm Kỳ Lân</b> và tâm pháp ngự thú gốc <b>Dưỡng Thú Quyết</b> (học được từ Phàm Nhân) trong túi đồ. Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.</p>'
+              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b>, <b>Trứng Ấn Tâm Kỳ Lân</b>  tâm pháp ngự thú gốc <b>Dưỡng Thú Quyết</b> (học được từ Phàm Nhân) và <b>Thông Thần Đan</b> (thần thức +12, ngự lực +3, đủ đeo kỳ lân 29) trong túi đồ. Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
               + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
               + 'Đã gộp sẵn Vạn Thú Ngự Ấn — hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm.</p>';
@@ -1412,6 +1447,13 @@
             btn3.style.cssText = 'margin-top:10px;margin-left:8px;padding:6px 12px;cursor:pointer';
             btn3.onclick = () => {
               try { tt.game.modAction(MOD_ID, 'nhan_tam_phap', {}); }
+              catch (e) { state.textContent = 'Lỗi: ' + e.message; }
+            };
+            const btn4 = document.createElement('button');
+            btn4.textContent = 'Nhận Thông Thần Đan (+3 ngự lực)';
+            btn4.style.cssText = 'margin-top:10px;margin-left:8px;padding:6px 12px;cursor:pointer';
+            btn4.onclick = () => {
+              try { tt.game.modAction(MOD_ID, 'nhan_ngu_luc', {}); }
               catch (e) { state.textContent = 'Lỗi: ' + e.message; }
             };
             const storyBox = document.createElement('div');
@@ -1468,7 +1510,7 @@
               }
             } catch (e) { kyText.textContent = 'Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp.'; kyBox.append(kyTitle, kyText); }
             storyBox.append(storyTitle, storyText, btnStory, btnCut);
-            box.append(label, state, btn, btn2, btn3, kyBox, storyBox);
+            box.append(label, state, btn, btn2, btn3, btn4, kyBox, storyBox);
             el.append(box);
           };
           draw();
@@ -1478,7 +1520,7 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
-      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
@@ -1500,12 +1542,13 @@
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
+      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
         if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Ấn Tâm Kỳ Lân vào túi đồ.');
         if (e && e.id === MANUAL_ID) tt.ui.toast('Đã nhận Dưỡng Thú Quyết vào túi đồ.');
+        if (e && e.id === PILL_ID) tt.ui.toast('Đã nhận Thông Thần Đan vào túi đồ (ngự lực +3).');
       });
     },
   });

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 07:59",
+  "updated": "2026-12-27 08:01",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.12.1",
+      "version": "2.12.2",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -352,7 +352,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
           "pack": "content/items/trung_an_tam_ky_lan.yaml",
-          "sha256": "ee2451e9840d876dab68c649e43ec36a375229a5baf52c714d9b6a691062c8a1"
+          "sha256": "777f0f7a010b6f8d904d9666d0e63733adad2a5ca74d0508888c17108b053884"
         },
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
@@ -362,7 +362,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "efbbf51576016ac2efb1152a4d15c7bd5b573cabba9f14be9c0977406299c51f"
+          "sha256": "5b59b392455201cd1a9bdcbcb5ef8e8fc26614d6a979202eb7ca15dad130def6"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -472,12 +472,12 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "074feff68d0466fc44a44feb663f5bca7f3637953dacb9c1b182757337de2983"
+          "sha256": "d5370e3f3c210f61063b6612223ebaf45bd11c3eb8320b5d2de12bc89dbd49d9"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "4e35f937becc4e9d77322a7e07c27956d9956291d39c6a7297ff8ea2d64774c7"
+          "sha256": "a835e197f3a748315cbadcce60ac1a926d1908434f9c468ace7f7b9b567ddb39"
         },
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
@@ -516,6 +516,12 @@
         }
       ],
       "changes": [
+        {
+          "v": "2.12.2",
+          "notes": [
+            "Cấp Thông Thần Đan gốc (thần thức +12, ngự lực +3) đầu kiếp, save cũ cấp bổ sung 1 lần; bỏ giảm giá ngự lực 30% của Ấn, kỳ lân hiện đúng 29/29."
+          ]
+        },
         {
           "v": "2.12.1",
           "notes": [

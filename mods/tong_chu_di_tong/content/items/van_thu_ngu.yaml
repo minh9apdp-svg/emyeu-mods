@@ -33,4 +33,4 @@
     - { "on": battleStart, do: effect, to: allies, effect: { kind: empower, turns: 3, chance: 1, ratio: 0.15 } }
   gia: 30000
   goi_y: Ấn đồng còn sót lại hơi ấm của bầy thú, người nào nghe được tiếng gọi sẽ không đơn độc nơi chiến trận.
-  mo_ta: Ấn ngọc khắc hình bách thú, núm ấn là kỳ lân hộ sơn. Đeo lên ngực thì linh khí bầy thú quanh thân, khí huyết và hộ thể tăng rõ. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực, giải độc, khoác thêm lớp hộ giáp và thêm uy thế bách thú. Ấn trấn ngự bản mệnh, Ấn Tâm Kỳ Lân tốn ít ngự lực hơn 30%, Phàm Nhân cũng đeo được.
+  mo_ta: Ấn ngọc khắc hình bách thú, núm ấn là kỳ lân hộ sơn. Đeo lên ngực thì linh khí bầy thú quanh thân, khí huyết và hộ thể tăng rõ. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực, giải độc, khoác thêm lớp hộ giáp và thêm uy thế bách thú.
