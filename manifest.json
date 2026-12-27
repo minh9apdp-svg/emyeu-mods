@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -357,15 +357,22 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "e3f200e6b898ad856eb5070f4856b18d495a2d19701598e9196b1cae736e2aad"
+          "sha256": "1db423513b6ff4f7ec70d0ea7b8ef3fbcad72e3ea15a06a3eda6c34fe7b37f1c"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "850fd32385a22c8aaeda2edd608d1969763ddc3f50249f2fef8213c3a000993b"
+          "sha256": "9178cacb967c96bdb59aaa0b53c25ca394d925fd657ea0b0d438c1b4bfaca1a7"
         }
       ],
       "changes": [
+        {
+          "v": "2.1.1",
+          "notes": [
+            "Chết là Vạn Thú Sơn Trang tan theo chủ: xóa khỏi thế giới khi hết kiếp, kiếp sau lập mới tinh (hết lỗi trùng tên tông cũ).",
+            "Thành viên cũ thành tán tu; tông NPC cùng tên không bị đụng."
+          ]
+        },
         {
           "v": "2.1.0",
           "notes": [

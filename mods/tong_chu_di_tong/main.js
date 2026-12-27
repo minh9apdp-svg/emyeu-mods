@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.1.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.1.1 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -19,7 +19,12 @@
 //   thẳng vào túi người chơi qua applyEffects add_item: bảo vật cá nhân của
 //   tông chủ, không vào kho tông môn, không cấp đệ tử, cờ sở hữu lưu trong
 //   run.flags theo nhân vật/kiếp, không theo ID tông môn.
-// - Chỉ chạy lúc tạo kiếp mới; cờ run.flags chống tạo lại khi tải save.
+// - Chết là sơn trang tan theo chủ: sự kiện lifeEnd xóa Vạn Thú Sơn Trang
+//   khỏi thế giới (finishDestroy gốc + dọn sạch bản ghi lớp phủ), kiếp sau
+//   lập mới tinh. Lưới đỡ: lúc tạo kiếp mới bằng xuất thân này, nếu sơn
+//   trang cũ của người chơi còn sót thì xóa trước khi lập. Chỉ xóa tông
+//   origin 'player' đúng tên này; tông NPC cùng tên không đụng (lập tông
+//   mới mang hậu tố đời). Tải save giữa kiếp không xóa/lập lại.
 (() => {
   'use strict';
   const MOD_ID = 'tong_chu_di_tong';
@@ -52,7 +57,7 @@
     };
   }
 
-  function foundSect(tt, mod, env, meta, run) {
+  function foundSect(tt, mod, env, meta, run, name) {
     const found = tt.core['admin/found'];
     const bal = tt.core['balance/admin'] || {};
     const ctx = makeCtx(tt, env, meta, run);
@@ -77,7 +82,7 @@
           tt.core['kernel/effects'].addStones(ctx, total - (nv.linhThach || 0));
         }
       } catch (e) { /* foundBlock đã được bỏ chặn, cứ gọi tiếp */ }
-      result = found.foundPlayerSect(ctx, 'wild', { name: SECT_NAME, invite: [] });
+      result = found.foundPlayerSect(ctx, 'wild', { name: name || SECT_NAME, invite: [] });
     } finally {
       dangLapSonTrang = false;
       try { if (costTbl && costOld !== undefined) costTbl.wild = costOld; } catch (e) { /* bỏ qua */ }
@@ -91,11 +96,123 @@
     }
     if (result && result.key) {
       run.flags[FLAG_SECT] = result.key;
-      mod.log('Đã lập ' + SECT_NAME + ' (khóa ' + result.key + '), người chơi là tông chủ.');
+      mod.log('Đã lập ' + (name || SECT_NAME) + ' (khóa ' + result.key + '), người chơi là tông chủ.');
       return true;
     }
-    mod.log('Chưa lập được ' + SECT_NAME + ': ' + ((result && result.why) || 'không rõ lý do'));
+    mod.log('Chưa lập được ' + (name || SECT_NAME) + ': ' + ((result && result.why) || 'không rõ lý do'));
     return false;
+  }
+
+
+  // Tông sơn trang của chính người chơi còn trong thế giới (lớp phủ
+  // origin 'player', đúng tên, kind sect). Tông NPC cùng tên không tính.
+  function ownSects(run) {
+    const ov = run.factionOverlay || {};
+    return Object.keys(ov).filter((k) => {
+      const e = ov[k];
+      return e && e.kind === 'sect' && e.origin === 'player' && e.name === SECT_NAME;
+    }).map((k) => ({ key: k, slot: ov[k].slot }));
+  }
+
+  // Xóa hẳn một sơn trang khỏi thế giới: finishDestroy gốc xử lý diệt vong
+  // (bỏ quan hệ/chuyện đang diễn, thành viên thật thành dư đảng mất ghế,
+  // nơi chốn thành phế tích), rồi dọn mọi bản ghi còn lại để không sót
+  // tham chiếu hỏng. Đệ tử/thành viên cũ thành tán tu (gỡ theLuc).
+  function deleteSect(tt, mod, ctx, run, key, slot) {
+    let members = 0;
+    try {
+      const life = tt.core['world/faction_life'];
+      if (life && typeof life.finishDestroy === 'function'
+        && !(run.factionLive && run.factionLive[key] && run.factionLive[key].fallen)) {
+        life.finishDestroy(ctx, key, undefined, true);
+      }
+    } catch (e) { mod.log('finishDestroy sơn trang lỗi: ' + e.message); }
+    const del = (obj, k) => { if (obj && k in obj) delete obj[k]; };
+    const delPairKeys = (obj) => {
+      if (!obj) return;
+      for (const k of Object.keys(obj)) {
+        if (k.split('|').includes(key)) delete obj[k];
+      }
+    };
+    del(run.factionOverlay, key);
+    del(run.factionLive, key);
+    del(run.factionSeats, key);
+    del(run.admin, key);
+    del(run.adminLeft, key);
+    del(run.factionTitles, key);
+    del(run.diploRefused, key);
+    delPairKeys(run.factionRel);
+    delPairKeys(run.truces);
+    delPairKeys(run.marriageLinks);
+    if (run.holdingChanges) {
+      for (const k of Object.keys(run.holdingChanges)) {
+        if (run.holdingChanges[k] === key) delete run.holdingChanges[k];
+      }
+    }
+    if (Array.isArray(run.destroyedSects)) {
+      run.destroyedSects = run.destroyedSects.filter((d) => d && d.slot !== slot && d.slot !== key);
+    }
+    if (slot) {
+      if (run.noiChon && run.noiChon[slot]) delete run.noiChon[slot].biDiet;
+      del(run.sectScale, slot);
+      del(run.tournamentWinners, slot);
+      if (Array.isArray(run.factionRealized)) {
+        run.factionRealized = run.factionRealized.filter((x) => x !== slot);
+      }
+    }
+    if (run.leftSect && run.leftSect.key === key) delete run.leftSect;
+    if (run.lostSect && (run.lostSect.sect === key || run.lostSect.sect === slot)) delete run.lostSect;
+    // Thành viên cũ: gỡ thuộc tông, thành tán tu, không tham chiếu tông đã xóa.
+    const npcs = run.npcs || run.npc || {};
+    for (const id of Object.keys(npcs)) {
+      const n = npcs[id];
+      if (n && (n.theLuc === key || (slot && n.theLuc === slot))) {
+        delete n.theLuc;
+        members++;
+      }
+    }
+    // Tư cách thành viên của người chơi nếu còn trỏ vào sơn trang đã xóa.
+    if (run.tongMon && slot && run.tongMon.slot === slot) delete run.tongMon;
+    if (run.flags && slot && run.flags.mon_phai === slot) delete run.flags.mon_phai;
+    try {
+      const fs = tt.core['world/faction_state'];
+      if (fs && typeof fs.invalidateOverlayIndex === 'function') fs.invalidateOverlayIndex(run);
+    } catch (e) { /* chỉ mục dựng lại lười */ }
+    try {
+      const f = tt.core['world/faction'];
+      if (f && typeof f.resetFactionChains === 'function') f.resetFactionChains(key);
+    } catch (e) { /* bỏ qua */ }
+    mod.log('Đã xóa ' + SECT_NAME + ' khỏi thế giới (khóa ' + key
+      + '); ' + members + ' thành viên cũ thành tán tu.');
+    return members;
+  }
+
+  function deleteOwnSects(tt, mod, ctx, run) {
+    let n = 0;
+    for (const s of ownSects(run)) { deleteSect(tt, mod, ctx, run, s.key, s.slot); n++; }
+    return n;
+  }
+
+  // Tên lập tông: còn thế lực NPC sống trùng tên thì thêm hậu tố đời.
+  function freeSectName(tt, ctx, run) {
+    const found = tt.core['admin/found'];
+    const taken = (name) => {
+      try {
+        if (found && typeof found.nameTaken === 'function') return found.nameTaken(ctx, name);
+      } catch (e) { /* xét tay bên dưới */ }
+      const ov = run.factionOverlay || {};
+      return Object.keys(ov).some((k) => ov[k] && ov[k].name === name
+        && !(run.factionLive && run.factionLive[k] && run.factionLive[k].fallen));
+    };
+    if (!taken(SECT_NAME)) return SECT_NAME;
+    const suffixes = [' Nhị', ' Tam', ' Tứ', ' Ngũ', ' Lục', ' Thất', ' Bát', ' Cửu'];
+    for (const suf of suffixes) {
+      if (!taken(SECT_NAME + suf)) return SECT_NAME + suf;
+    }
+    for (let i = 10; i < 100; i++) {
+      if (!taken(SECT_NAME + ' ' + i)) return SECT_NAME + ' ' + i;
+    }
+    return SECT_NAME;
   }
 
   function grantSeal(tt, mod, env, meta, run) {
@@ -118,7 +235,14 @@
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
     run.flags = run.flags || {};
     try {
-      if (!run.flags[FLAG_SECT]) foundSect(tt, mod, env, meta, run);
+      if (!run.flags[FLAG_SECT]) {
+        // Lưới đỡ: sơn trang kiếp trước còn sót thì xóa sạch, lập mới tinh.
+        const ctx = makeCtx(tt, env, meta, run);
+        if (deleteOwnSects(tt, mod, ctx, run) > 0) {
+          mod.log('Sơn trang kiếp trước đã tan theo chủ cũ; lập lại từ đầu.');
+        }
+        foundSect(tt, mod, env, meta, run, freeSectName(tt, ctx, run));
+      }
     } catch (e) {
       mod.log('Lập ' + SECT_NAME + ' lỗi: ' + e.message);
     } finally {
@@ -133,7 +257,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.1.0',
+    version: '2.1.1',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
@@ -153,6 +277,20 @@
         catch (e) { mod.log('Khởi tạo Vạn Thú Sơn Trang lỗi: ' + e.message); }
         return run;
       });
+
+      // Chết là sơn trang tan theo chủ: xóa ngay khi hết kiếp. Nếu lúc
+      // này không gọi được action (đã chuyển màn luân hồi), lưới đỡ lúc
+      // createRun kiếp sau vẫn xóa trước khi lập mới.
+      mod.addAction('xoa_son_trang', (ctx) => {
+        if (ctx && ctx.run) deleteOwnSects(tt, mod, ctx, ctx.run);
+        return 'khong_tick';
+      });
+      try {
+        tt.on('lifeEnd', () => {
+          try { tt.game.modAction(MOD_ID, 'xoa_son_trang', {}); }
+          catch (e) { mod.log('Xóa sơn trang khi hết kiếp chưa được: ' + e.message); }
+        });
+      } catch (e) { mod.log('Đăng ký lifeEnd lỗi: ' + e.message); }
 
       // Nhận lại Ấn nếu lỡ mất (bảo vật cá nhân của tông chủ).
       mod.addAction('nhan_an', (ctx) => {
@@ -187,7 +325,7 @@
             box.innerHTML =
               '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
               + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
-              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> và <b>Trứng Linh Miêu</b> trong túi đồ.</p>'
+              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> và <b>Trứng Linh Miêu</b> trong túi đồ. Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
               + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
               + 'Đã gộp sẵn Vạn Thú Ngự Ấn — hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm.</p>';
