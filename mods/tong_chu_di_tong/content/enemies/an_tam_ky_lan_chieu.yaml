@@ -1,0 +1,45 @@
+# Thánh Huyết Ấn Tâm Quyết — dòng chiêu độc nhất của Ấn Tâm Kỳ Lân,
+# mạnh dần theo cấp tiến hóa. Uy hạ tương ứng hệ số bản mệnh 2,5x.
+- id: chieu.tong_chu_di_tong_an_tam_giac
+  ten: Ấn Tâm Giác
+  dang: cong
+  uy: 0.9
+  hoi: 1
+  body: true
+- id: chieu.tong_chu_di_tong_ngoc_lan_ho_the
+  ten: Ngọc Lân Hộ Thể
+  dang: thu
+  uy: 0.7
+  hoi: 3
+  scope: allies
+- id: chieu.tong_chu_di_tong_van_thu_trieu_bai
+  ten: Vạn Thú Triều Bái
+  dang: khong_che
+  uy: 0.5
+  hoi: 4
+  scope: all
+- id: chieu.tong_chu_di_tong_son_ha_tran_ap
+  ten: Sơn Hà Trấn Áp
+  dang: cong
+  uy: 0.65
+  hoi: 4
+  he: tho
+  scope: all
+- id: chieu.tong_chu_di_tong_an_tam_hoi_xuan
+  ten: Ấn Tâm Hồi Xuân
+  dang: hoi_phuc
+  uy: 0.8
+  hoi: 5
+  he: moc
+  scope: allies
+  effects:
+    - { kind: regen, turns: 3, chance: 1, ratio: 0.3 }
+    - { kind: cleanse, chance: 1 }
+- id: chieu.tong_chu_di_tong_ky_lan_vuong_an
+  ten: Kỳ Lân Vương Ấn
+  dang: cong
+  uy: 1.1
+  hoi: 3
+  body: true
+  pierce: 0.3
+  bonusIf: { when: { targetHpBelow: 0.4 }, add: 0.35 }

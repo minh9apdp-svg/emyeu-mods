@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:45",
+  "updated": "2026-12-27 06:54",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -335,9 +335,24 @@
           "sha256": "0144023801140f7b7260b02fe7f829f9c9dde1836b3d33970515ad1833e145e3"
         },
         {
+          "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
+          "pack": "content/enemies/an_tam_ky_lan.yaml",
+          "sha256": "3aeea5866d49fcdba4de58ea8c500ad609296de679cddea447a9e067163374a1"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
+          "pack": "content/enemies/an_tam_ky_lan_chieu.yaml",
+          "sha256": "75af2e84a7e0bb78a2a92d4579b6431081c846d524f013cee74870625dbf3bb0"
+        },
+        {
           "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
           "pack": "content/enemies/ke_diet_tong.yaml",
           "sha256": "67c2c0e1dc1f20637f1158ea21d66e9198c7e4f12c3740c943d999fa8068cf96"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
+          "pack": "content/items/trung_an_tam_ky_lan.yaml",
+          "sha256": "f476baa809a1e4502e66f607d40c96699c5cfcc8c054975e29392c7b40c0e256"
         },
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
@@ -355,9 +370,29 @@
           "sha256": "e53ed7cf988ff00a67ab7fff0e657daa51296b3aa9af6df7620a30d44678ae41"
         },
         {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
+          "pack": "img/cot_truyen/an_tam_ky_lan.webp",
+          "sha256": "fd5dafa0ff56fab870bf55a161022b674bba69ecb452e3a474e5b614883561bc"
+        },
+        {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/de_tu.webp",
           "pack": "img/cot_truyen/de_tu.webp",
           "sha256": "9fb65e2f548ecc58b25053fe6b023343fb498536f9f92bba77e6dd3c324405e6"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_day_thu.webp",
+          "pack": "img/cot_truyen/hoi_tuong_day_thu.webp",
+          "sha256": "b91b4011163e5584e6c1b2e17fa78520614fd692bc02f1928c1141629e21c711"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "pack": "img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "sha256": "b8ff198a1b54649f4cc60721100a8704f3f76321a3b8b40d726f2dcfe8566f94"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "pack": "img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "sha256": "555e47619da52f4afbac860796b3b78ab0cb583097831918dc60ba680274ba88"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/ket_cuc.webp",
@@ -380,9 +415,49 @@
           "sha256": "f78f5327da4a0d0cec82456d9c6557c912ba531c35593a40fe212ab7f07f1ddd"
         },
         {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_trang_bi_diet.webp",
+          "pack": "img/cot_truyen/son_trang_bi_diet.webp",
+          "sha256": "84bfc42b171dd03b6200166b083cfca47c051d5b77bede6feb0594e765bb3ec5"
+        },
+        {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
           "pack": "img/cot_truyen/trao_an.webp",
           "sha256": "dbd30a559101c3c2e5748e1542aee4b4bc46018d7e7c30943fbe896982ee42a6"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap1.webp",
+          "pack": "img/ky_lan/cap1.webp",
+          "sha256": "7fb584766d26cf5558d42c9bb52c440901dcd67f3a1f7f1279e3acae40335ddb"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap2.webp",
+          "pack": "img/ky_lan/cap2.webp",
+          "sha256": "68f454b4a395ec719e515cfb92367fb224fb64b3212349dbc60000d06962678d"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap3.webp",
+          "pack": "img/ky_lan/cap3.webp",
+          "sha256": "34e8e8320bd7d5c9582560f683ae46d69a428f3b1eefab98ec8c97189cd3dffa"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap4.webp",
+          "pack": "img/ky_lan/cap4.webp",
+          "sha256": "a5a66b1b58c841faa0c50bc3c1a717104c362f41f2fabce5e7d79b3215b62675"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap5.webp",
+          "pack": "img/ky_lan/cap5.webp",
+          "sha256": "74e49373d0a78a94049d46f4d9c642871960f6de64ffc2aee0883febfebaa43e"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap6.webp",
+          "pack": "img/ky_lan/cap6.webp",
+          "sha256": "c25f756e27b506177c51826c91f95a028ce2025590a82ac404c522a0e24dd19c"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "sha256": "3c02c1e21e7f1c27f0f149f107e271753da63281d5223ba494d89dc40977a2c6"
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
@@ -397,55 +472,27 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "10a3c17cd8a49f49589d8552d8f1e3e4deb59accf1457e266cdd2c3c96374070"
+          "sha256": "7176eed9a60be0b5bea55751db363c80935f21ab721c6137525a739493083843"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "3e5cf5b8b557ff33fafcb3fbb0ec0e149a4dd695fb008664d0435e261786ebf2"
-        },
-        {
-          "pack": "img/cot_truyen/hoi_tuong_day_thu.webp",
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_day_thu.webp",
-          "sha256": "b91b4011163e5584e6c1b2e17fa78520614fd692bc02f1928c1141629e21c711"
-        },
-        {
-          "pack": "img/cot_truyen/hoi_tuong_thinh_thoi.webp",
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_thinh_thoi.webp",
-          "sha256": "555e47619da52f4afbac860796b3b78ab0cb583097831918dc60ba680274ba88"
-        },
-        {
-          "pack": "img/cot_truyen/hoi_tuong_dem_chay.webp",
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_dem_chay.webp",
-          "sha256": "b8ff198a1b54649f4cc60721100a8704f3f76321a3b8b40d726f2dcfe8566f94"
-        },
-        {
-          "pack": "img/cot_truyen/son_trang_bi_diet.webp",
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_trang_bi_diet.webp",
-          "sha256": "84bfc42b171dd03b6200166b083cfca47c051d5b77bede6feb0594e765bb3ec5"
-        },
-        {
-          "pack": "content/items/trung_an_tam_ky_lan.yaml",
-          "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
-          "sha256": "4a455bec3f043ae4774dad324a7de18438651e0e5dc739a13d6072a16047c4d8"
-        },
-        {
-          "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "4115ada6be9b69bb7c1baba71e6db45cb28ba06e0e80c48141ffc69c657893fc"
-        },
-        {
-          "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-          "sha256": "3c02c1e21e7f1c27f0f149f107e271753da63281d5223ba494d89dc40977a2c6"
-        },
-        {
-          "pack": "img/cot_truyen/an_tam_ky_lan.webp",
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
-          "sha256": "fd5dafa0ff56fab870bf55a161022b674bba69ecb452e3a474e5b614883561bc"
+          "sha256": "aeea38c83f5ae5abab504e9b8584300915bc43e24113892e59962f25839692dc"
         }
       ],
       "changes": [
+        {
+          "v": "2.8.0",
+          "notes": [
+            "Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp ứng Phàm Nhân tới Hóa Thần, đồng bộ cảnh giới chủ, tự tiến hóa không điều kiện, máu/công thường 2,5x người chơi, dòng chiêu Thánh Huyết Ấn Tâm Quyết, tranh riêng từng cấp."
+          ]
+        },
+        {
+          "v": "2.8.0",
+          "notes": [
+            "Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp ứng Phàm Nhân tới Hóa Thần, đồng bộ cảnh giới chủ, tự tiến hóa không điều kiện, máu/công thường 2,5x người chơi, dòng chiêu Thánh Huyết Ấn Tâm Quyết, tranh riêng từng cấp."
+          ]
+        },
         {
           "v": "2.7.0",
           "notes": [
