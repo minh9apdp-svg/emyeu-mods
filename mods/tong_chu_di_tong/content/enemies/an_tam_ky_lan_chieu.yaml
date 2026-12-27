@@ -53,4 +53,3 @@
   effects:
     - { kind: regen, turns: 3, chance: 1, ratio: 0.35 }
     - { kind: cleanse, chance: 1 }
-    - { kind: haste, turns: 1, chance: 1 }

@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.10.0",
+      "version": "2.10.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -342,7 +342,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
           "pack": "content/enemies/an_tam_ky_lan_chieu.yaml",
-          "sha256": "0f7e18b52b62ca6785b79bb057f5ff9669f6bf5425c2f235747016cc78c38463"
+          "sha256": "05557d7537e562bc774bbd0c269c5073c7c97a43275af2a79ceda0e10edd4152"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
@@ -477,12 +477,12 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "1f30b5e917d321b94c33970657cbe796351c86ceb4f2d3fb7155cbe8ed4df859"
+          "sha256": "563e50466944eb6d2830e1bf48e2c74e33310bfaed16ea30a7d5dd67e6b6f7ec"
         },
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
           "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
-          "sha256": "6e3fa3f7b9f96ab071ed1827128e107df1473ce694db34999ac00dc5b809c00a"
+          "sha256": "4f08e5c6b46dc7f3bd92d2d128839e83cd11da7a743c5a1128f6d37e1e88fc8f"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
@@ -516,6 +516,12 @@
         }
       ],
       "changes": [
+        {
+          "v": "2.10.1",
+          "notes": [
+            "Sửa validator: dòng thánh huyết dùng dung_day thay hoi_sinh, chiêu Tường Thụy Nhân Đức còn 2 hiệu ứng."
+          ]
+        },
         {
           "v": "2.10.0",
           "notes": [
