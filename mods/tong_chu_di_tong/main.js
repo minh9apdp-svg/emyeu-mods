@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.1.1 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.1.2 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -22,9 +22,12 @@
 // - Chết là sơn trang tan theo chủ: sự kiện lifeEnd xóa Vạn Thú Sơn Trang
 //   khỏi thế giới (finishDestroy gốc + dọn sạch bản ghi lớp phủ), kiếp sau
 //   lập mới tinh. Lưới đỡ: lúc tạo kiếp mới bằng xuất thân này, nếu sơn
-//   trang cũ của người chơi còn sót thì xóa trước khi lập. Chỉ xóa tông
-//   origin 'player' đúng tên này; tông NPC cùng tên không đụng (lập tông
-//   mới mang hậu tố đời). Tải save giữa kiếp không xóa/lập lại.
+//   trang cũ còn sót thì xóa trước khi lập. Nhận diện theo TÊN (kể cả hậu
+//   tố Nhị/Tam... do bản cũ lập nhầm): tên này không có trong dữ liệu tông
+//   gốc của game (đã kiểm CSV the_luc 0.3.5k) nên mọi thế lực mang tên này
+//   đều do mod tạo — bản 2.1.1 lọc thêm origin 'player' nên nhận diện hụt
+//   dữ liệu thật, sinh ra "Vạn Thú Sơn Trang Nhị". Tải save giữa kiếp
+//   không xóa/lập lại.
 (() => {
   'use strict';
   const MOD_ID = 'tong_chu_di_tong';
@@ -104,14 +107,25 @@
   }
 
 
-  // Tông sơn trang của chính người chơi còn trong thế giới (lớp phủ
-  // origin 'player', đúng tên, kind sect). Tông NPC cùng tên không tính.
-  function ownSects(run) {
+  // Sơn trang do mod tạo còn trong thế giới: nhận diện theo tên, kể cả
+  // hậu tố đời (Nhị/Tam/.../số) do bản cũ lập nhầm. Tên gốc không thuộc
+  // dữ liệu tông môn của game nên không sợ xóa nhầm tông NPC.
+  const SECT_NAME_RE = /^Vạn Thú Sơn Trang( (Nhị|Tam|Tứ|Ngũ|Lục|Thất|Bát|Cửu|\d+))?$/;
+  function ownSects(run, mod) {
     const ov = run.factionOverlay || {};
-    return Object.keys(ov).filter((k) => {
+    const found = [];
+    for (const k of Object.keys(ov)) {
       const e = ov[k];
-      return e && e.kind === 'sect' && e.origin === 'player' && e.name === SECT_NAME;
-    }).map((k) => ({ key: k, slot: ov[k].slot }));
+      if (!e || typeof e.name !== 'string') continue;
+      if (e.name.includes('Sơn Trang')) {
+        if (mod) mod.log('Quét sơn trang: khóa ' + k + ', tên "' + e.name
+          + '", kind ' + (e.kind || '?') + ', origin ' + (e.origin || '?')
+          + ', slot ' + (e.slot || '?') + '.');
+      }
+      if (SECT_NAME_RE.test(e.name.trim())) found.push({ key: k, slot: e.slot, name: e.name });
+    }
+    if (mod && !found.length) mod.log('Quét sơn trang: không thấy thế lực nào mang tên Vạn Thú Sơn Trang trong lớp phủ.');
+    return found;
   }
 
   // Xóa hẳn một sơn trang khỏi thế giới: finishDestroy gốc xử lý diệt vong
@@ -182,19 +196,19 @@
       const f = tt.core['world/faction'];
       if (f && typeof f.resetFactionChains === 'function') f.resetFactionChains(key);
     } catch (e) { /* bỏ qua */ }
-    mod.log('Đã xóa ' + SECT_NAME + ' khỏi thế giới (khóa ' + key
+    mod.log('Đã xóa sơn trang cũ khỏi thế giới (khóa ' + key
       + '); ' + members + ' thành viên cũ thành tán tu.');
     return members;
   }
 
   function deleteOwnSects(tt, mod, ctx, run) {
     let n = 0;
-    for (const s of ownSects(run)) { deleteSect(tt, mod, ctx, run, s.key, s.slot); n++; }
+    for (const s of ownSects(run, mod)) { deleteSect(tt, mod, ctx, run, s.key, s.slot); n++; }
     return n;
   }
 
   // Tên lập tông: còn thế lực NPC sống trùng tên thì thêm hậu tố đời.
-  function freeSectName(tt, ctx, run) {
+  function freeSectName(tt, ctx, run, mod0) {
     const found = tt.core['admin/found'];
     const taken = (name) => {
       try {
@@ -205,6 +219,9 @@
         && !(run.factionLive && run.factionLive[k] && run.factionLive[k].fallen));
     };
     if (!taken(SECT_NAME)) return SECT_NAME;
+    // Tên vẫn bị giữ dù đã dọn lớp phủ: ghi chẩn đoán để lần sau biết ngay
+    // bản ghi cũ nằm ở đâu (nameTaken xét cả tông gốc lẫn lớp phủ).
+    try { ownSects(run, mod0); } catch (e) { /* bỏ qua */ }
     const suffixes = [' Nhị', ' Tam', ' Tứ', ' Ngũ', ' Lục', ' Thất', ' Bát', ' Cửu'];
     for (const suf of suffixes) {
       if (!taken(SECT_NAME + suf)) return SECT_NAME + suf;
@@ -241,7 +258,7 @@
         if (deleteOwnSects(tt, mod, ctx, run) > 0) {
           mod.log('Sơn trang kiếp trước đã tan theo chủ cũ; lập lại từ đầu.');
         }
-        foundSect(tt, mod, env, meta, run, freeSectName(tt, ctx, run));
+        foundSect(tt, mod, env, meta, run, freeSectName(tt, ctx, run, mod));
       }
     } catch (e) {
       mod.log('Lập ' + SECT_NAME + ' lỗi: ' + e.message);
@@ -257,7 +274,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.1.1',
+    version: '2.1.2',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn

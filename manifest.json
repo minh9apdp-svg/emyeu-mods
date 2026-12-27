@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:07",
+  "updated": "2026-12-27 05:21",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -357,15 +357,22 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "1db423513b6ff4f7ec70d0ea7b8ef3fbcad72e3ea15a06a3eda6c34fe7b37f1c"
+          "sha256": "469aca885a0e320fba447f78f15a0d2f1778f643e11bcc1cd8a2b2a4a38acd5a"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "9178cacb967c96bdb59aaa0b53c25ca394d925fd657ea0b0d438c1b4bfaca1a7"
+          "sha256": "e08fb94cd953427db9fee253e84c031a239b4a47fe9230adac5b0c644e5f0fe1"
         }
       ],
       "changes": [
+        {
+          "v": "2.1.2",
+          "notes": [
+            "Sửa nhận diện sơn trang cũ theo tên (kể cả bản Nhị/Tam lập nhầm): đầu thai kiếp mới xóa sạch sơn trang cũ rồi lập đúng tên Vạn Thú Sơn Trang.",
+            "Thêm log chẩn đoán khi quét sơn trang cũ."
+          ]
+        },
         {
           "v": "2.1.1",
           "notes": [
