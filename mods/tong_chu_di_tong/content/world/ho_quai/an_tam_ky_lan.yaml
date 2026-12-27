@@ -12,7 +12,7 @@
   dong:
     thanh_huyet:
       ten: Nhân Đức Thánh Huyết
-      dung_day: { lan: 2, ti_le: 0.6, giam: 0.5 }
+      dung_day: { lan: 1, ti_le: 0.6, giam: 0.5 }
       net:
         - { on: battleStart, do: shield, ratio: 0.08 }
         - { on: turnStart, do: heal, to: owner, ratio: 0.02 }
