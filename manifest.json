@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 11:08",
+  "updated": "2026-12-27 11:13",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -518,10 +518,16 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "1977fb3e9841ef6d595965c3b55c2d0b25f6feb47c1953983dba1c25681310da"
+          "sha256": "8f688d58c3242826d0ba61ee2684f53a002eb2d145bc6aff440446cbe688fbf9"
         }
       ],
       "changes": [
+        {
+          "v": "1.1.1",
+          "notes": [
+            "Sửa lỗi YAML dòng author."
+          ]
+        },
         {
           "v": "1.1.0",
           "notes": [
