@@ -1,11 +1,11 @@
-// Tông chủ di tông 2.12.2 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.13.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
 // - Bọc core/kernel/run.createRun: công tắc đảm bảo bật thì ép xuất thân
 //   (trừ mã kiếp). Sau khi game tạo kiếp, nếu đúng xuất thân này thì gọi
 //   hàm lập tông GỐC core/admin/found.foundPlayerSect(ctx, 'wild',
-//   { name: 'Vạn Thú Sơn Trang', invite: [] }): tông môn mới hoàn toàn
+//   { name: 'Vạn Thú Sơn Trang', school: 'ngu_thu', invite: [] }): tông môn mới hoàn toàn
 //   (lớp phủ origin 'player', đời FOUND_P, người chơi ngồi leader.0, quản lý
 //   createAdmin, kho khởi đầu theo luật gốc), không kế thừa tông cũ nào.
 // - Bỏ điều kiện lập tông chỉ cho lần khởi tạo này (setBalance chỉ dùng
@@ -232,7 +232,7 @@
           tt.core['kernel/effects'].addStones(ctx, total - (nv.linhThach || 0));
         }
       } catch (e) { /* foundBlock đã được bỏ chặn, cứ gọi tiếp */ }
-      result = found.foundPlayerSect(ctx, 'wild', { name: name || SECT_NAME, invite: [] });
+      result = found.foundPlayerSect(ctx, 'wild', { name: name || SECT_NAME, school: 'ngu_thu', invite: [] });
     } finally {
       dangLapSonTrang = false;
       try { if (costTbl && costOld !== undefined) costTbl.wild = costOld; } catch (e) { /* bỏ qua */ }
@@ -246,13 +246,35 @@
     }
     if (result && result.key) {
       run.flags[FLAG_SECT] = result.key;
-      mod.log('Đã lập ' + (name || SECT_NAME) + ' (khóa ' + result.key + '), người chơi là tông chủ.');
+      ganNhanNguThu(run, mod);
+      mod.log('Đã lập ' + (name || SECT_NAME) + ' (khóa ' + result.key + '), người chơi là tông chủ, phái ngự thú.');
       return true;
     }
     mod.log('Chưa lập được ' + (name || SECT_NAME) + ': ' + ((result && result.why) || 'không rõ lý do'));
     return false;
   }
 
+
+
+  // Nhãn ngự thú tông: phái 'ngu_thu' (school.ngu_thu gốc) trên bản ghi
+  // lớp phủ quyết định Tàng Kinh Các/bảo khố phát công pháp ngự thú, trứng
+  // thú, liệu ngự linh (sectHandsOut: liệu ngự linh chỉ tông đúng phái mới
+  // có) và bảo khố nhận yêu tài; nét thế lực 'thu' (the_luc.net.thu "Ngự
+  // thú") trong factionLive.traits. Lập mới truyền school ngay từ đầu;
+  // save cũ gắn lại khi tải, giữ tên/tông chủ/dữ liệu, tông khác không đổi.
+  function ganNhanNguThu(run, mod) {
+    const key = run && run.flags ? run.flags[FLAG_SECT] : null;
+    const e = key && run.factionOverlay ? run.factionOverlay[key] : null;
+    if (!e || e.kind !== 'sect' || !SECT_NAME_RE.test(String(e.name || '').trim())) return false;
+    let changed = false;
+    if (e.phai !== 'ngu_thu') { e.phai = 'ngu_thu'; changed = true; }
+    const live = run.factionLive ? run.factionLive[key] : null;
+    if (live && Array.isArray(live.traits) && !live.traits.includes('thu')) {
+      live.traits.push('thu'); changed = true;
+    }
+    if (changed && mod) mod.log('Đã gắn nhãn ngự thú tông cho Vạn Thú Sơn Trang (phái ngu_thu, nét thu): Tàng Kinh Các/bảo khố hiện công pháp ngự thú, trứng thú và liệu ngự linh.');
+    return changed;
+  }
 
   // Sơn trang do mod tạo còn trong thế giới: nhận diện theo tên, kể cả
   // hậu tố đời (Nhị/Tam/.../số) do bản cũ lập nhầm. Tên gốc không thuộc
@@ -1282,6 +1304,11 @@
           } catch (e) { return scale; }
         });
       } catch (e) { mod.log('Vá bảng nhân sự lỗi: ' + e.message); }
+      mod.addAction('gan_nhan_ngu_thu', (ctx) => {
+        try { if (ctx && ctx.run) ganNhanNguThu(ctx.run, mod); }
+        catch (e) { mod.log('Gắn nhãn ngự thú lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
       mod.addAction('don_ghe', (ctx) => {
         try {
           if (ctx && ctx.run && repairOwnSeats(ctx.run)) {
@@ -1520,7 +1547,7 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
-      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
@@ -1542,7 +1569,7 @@
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
+      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');

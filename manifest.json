@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 08:01",
+  "updated": "2026-12-27 08:05",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.12.2",
+      "version": "2.13.0",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -472,12 +472,12 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "d5370e3f3c210f61063b6612223ebaf45bd11c3eb8320b5d2de12bc89dbd49d9"
+          "sha256": "aa394f4075b14ac5fe1069b82ba2530ed549e2c5b058eb254a02b1ba5cc1e4e2"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "a835e197f3a748315cbadcce60ac1a926d1908434f9c468ace7f7b9b567ddb39"
+          "sha256": "aec79605a866aa3b3e10f315cca0bf1e6d29f7ee5751f2571b660cc233fd1524"
         },
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
@@ -516,6 +516,12 @@
         }
       ],
       "changes": [
+        {
+          "v": "2.13.0",
+          "notes": [
+            "Gắn nhãn ngự thú tông cho Vạn Thú Sơn Trang (phái ngu_thu + nét thu): Tàng Kinh Các/bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh; save cũ tự gắn khi tải."
+          ]
+        },
         {
           "v": "2.12.2",
           "notes": [
