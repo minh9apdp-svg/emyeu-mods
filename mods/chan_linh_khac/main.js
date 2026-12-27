@@ -4,7 +4,7 @@
 // đã khắc từ meta.moKhoa (MetaState.moKhoa: id -> nấc).
 (() => {
   'use strict';
-  const P = 'mo_khoa.chan_linh_khac.';
+  const P = 'mo_khoa.chan_linh_khac_';
   let levels = {};
   const lv = (key) => levels[P + key] || 0;
 

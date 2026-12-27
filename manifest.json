@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 02:32",
+  "updated": "2026-12-27 02:59",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -275,27 +275,33 @@
     {
       "id": "chan_linh_khac",
       "name": "Chân Linh Khắc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "desc": "Thêm 8 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ, Tầm nhìn.",
       "rules": true,
       "files": [
         {
           "path": "mods/chan_linh_khac/content/meta/chan_linh_khac.yaml",
           "pack": "content/meta/chan_linh_khac.yaml",
-          "sha256": "cdfaac0fd078862fb262a0cd237592b7427cdbc64f7da879db887889b5a7ea5f"
+          "sha256": "2d32e5af4a71100037afd9b77b1288af1f7c0c2e899ca0239f8add4e8e85470a"
         },
         {
           "path": "mods/chan_linh_khac/main.js",
           "pack": "main.js",
-          "sha256": "a476c234440a2d22e9448758ae3c530cc1f5a85a9a0b23101d936137572bb24e"
+          "sha256": "b81cd7ff58f55054ed46cc650f2177c1787eccf35793351021d4ad3e46efa091"
         },
         {
           "path": "mods/chan_linh_khac/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "8bb5011743d69d0ed4c5f84837ce99b7e297617e8488295baaa72401bf87b3ae"
+          "sha256": "de134f2696e9f8d1557ed12b602a3b4f1ad8b462051a98698c6918679ef3261b"
         }
       ],
       "changes": [
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Sửa id dòng khắc thành mo_khoa.chan_linh_khac_<tên> đúng validator."
+          ]
+        },
         {
           "v": "1.0.0",
           "notes": [
