@@ -1,0 +1,191 @@
+{
+  "updated": "2026-12-27",
+  "hub": {
+    "id": "emyeu_hub",
+    "name": "Emyeu Hub",
+    "version": "1.0.0",
+    "files": [
+      {
+        "path": "mods/emyeu_hub/main.js",
+        "pack": "main.js",
+        "sha256": "9b65d2fc1ec49410e89fde8ebfb954c67d2ed4ce5bb67f4161b5488f4da286ae"
+      },
+      {
+        "path": "mods/emyeu_hub/mod.yaml",
+        "pack": "mod.yaml",
+        "sha256": "012d35c6dd5da0d35b1c6d0615622024d52b89a7983c8ad24ee6f2488f11e5cb"
+      }
+    ],
+    "desc": "Trình cài/cập nhật các mod của emyeu từ GitHub. Không đổi luật.",
+    "rules": false,
+    "changes": [
+      {
+        "v": "1.0.0",
+        "notes": [
+          "Bản đầu tiên: tick chọn mod, cài/cập nhật/gỡ, báo bản mới khi vào game."
+        ]
+      }
+    ]
+  },
+  "mods": [
+    {
+      "id": "dao_tam_ky",
+      "name": "Đạo Tâm Ký",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "mods/dao_tam_ky/main.js",
+          "pack": "main.js",
+          "sha256": "175be5de0b0a88b64a03338135da2f0049a21e8cb1a5b3d26495eda3122559f6"
+        },
+        {
+          "path": "mods/dao_tam_ky/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "67cada037a4cdbbc2b4368fbfc49cf567d5cc0d650a0c280ee02f54d03b532da"
+        }
+      ],
+      "desc": "Sổ tay tu tiên QoL không đổi luật: nhắc thọ nguyên/tu vi, lời khuyên theo cảnh giới, mục tiêu tự đặt, checklist đột phá, nhật ký theo kiếp.",
+      "rules": false,
+      "changes": [
+        {
+          "v": "1.0.0",
+          "notes": [
+            "Bản đầu tiên."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngu_canh_chan_tien",
+      "name": "Ngũ Cảnh Chân Tiên",
+      "version": "0.1.0",
+      "files": [
+        {
+          "path": "mods/ngu_canh_chan_tien/content/encounters/ngu_canh.yaml",
+          "pack": "content/encounters/ngu_canh.yaml",
+          "sha256": "18305ca76ce08dba9cd5a89e47d2f65ee980e2eeba91ee6ace58a3c71d17a9b4"
+        },
+        {
+          "path": "mods/ngu_canh_chan_tien/content/enemies/ngu_canh.yaml",
+          "pack": "content/enemies/ngu_canh.yaml",
+          "sha256": "831a9f8ccb309c39b81c4de3ef56054d902cbf00b9ffcce522fd8f0b4fe8b357"
+        },
+        {
+          "path": "mods/ngu_canh_chan_tien/content/items/ngu_canh.yaml",
+          "pack": "content/items/ngu_canh.yaml",
+          "sha256": "335edda803f9a4340e7cb4af414b47e5355e3c251ec11d394d6cc80b973cf1b6"
+        },
+        {
+          "path": "mods/ngu_canh_chan_tien/main.js",
+          "pack": "main.js",
+          "sha256": "c987143d54711091a0f98eee292b47ed8f5a49f7dbbbe1e63a1beb27f620aae3"
+        },
+        {
+          "path": "mods/ngu_canh_chan_tien/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "dd37872d0ae49e01fa2397f82a0f1652a845c3943d92928b16b3067fcaa8e267"
+        }
+      ],
+      "desc": "Thêm 5 cảnh giới sau Hóa Thần tới Chân Tiên, kèm yêu đan, đan đột phá, pháp bảo, phẩm cấp và cơ duyên riêng từng cảnh giới.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "0.1.0",
+          "notes": [
+            "Bản đầu tiên. Sao lưu tiến trình trước khi cài; gỡ mod thì nhân vật trên Hóa Thần bị kẹp về Hóa Thần."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tan_tu_di_san",
+      "name": "Tán Tu Di Sản",
+      "version": "1.0.1",
+      "files": [
+        {
+          "path": "mods/tan_tu_di_san/content/encounters/di_san.yaml",
+          "pack": "content/encounters/di_san.yaml",
+          "sha256": "2519f74fdbc68d687b5a1590e339db1256b7b063cfc47c2393ef9572ac493080"
+        },
+        {
+          "path": "mods/tan_tu_di_san/content/encounters/hub_test.yaml",
+          "pack": "content/encounters/hub_test.yaml",
+          "sha256": "1d08e65edff5c905245f3c2405eb8729327b14cbb06ce1e52a10519242d0ab55"
+        },
+        {
+          "path": "mods/tan_tu_di_san/content/enemies/di_san.yaml",
+          "pack": "content/enemies/di_san.yaml",
+          "sha256": "b8a0efaaec98e56988ec9374003c4efeb75cb6a02d9482f30bf7e3f06860be7d"
+        },
+        {
+          "path": "mods/tan_tu_di_san/content/items/di_san.yaml",
+          "pack": "content/items/di_san.yaml",
+          "sha256": "5ffaff5a67879b842dfcde4241e97b77fc79e14c68942e646e889f2af8dbe481"
+        },
+        {
+          "path": "mods/tan_tu_di_san/main.js",
+          "pack": "main.js",
+          "sha256": "9a5ec07b1b180f386f2f60a01863214d3ce3697a68524da8f4282225eb388a29"
+        },
+        {
+          "path": "mods/tan_tu_di_san/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "4fe0151ba3aac780713a7c76446c79fd762fbc32d956e594cb4320c754d7a95b"
+        }
+      ],
+      "desc": "DLC di sản tán tu: 15 vật phẩm, 10 địch thủ hộ/tàn hồn, 15 sự kiện ở 5 cảnh giới đầu. Kèm hub test nhận vật phẩm.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Thêm panel Di Sản — Hub Test để nhận vật phẩm vào túi đồ kiểm tra."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van_thu_ngu",
+      "name": "Vạn Thú Ngự Ấn",
+      "version": "1.0.1",
+      "files": [
+        {
+          "path": "mods/van_thu_ngu/content/encounters/van_thu_ngu_nhan.yaml",
+          "pack": "content/encounters/van_thu_ngu_nhan.yaml",
+          "sha256": "a16454e914c244333e0dd7b3134bb35ae4cc17b2b30088f06ed46c940b742c2a"
+        },
+        {
+          "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
+          "pack": "content/items/van_thu_ngu.yaml",
+          "sha256": "85b94d7acfe56647e016f28620b8870b9292c15a7f7524243c64bc8d3d5aee9a"
+        },
+        {
+          "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp.b64",
+          "pack": "img/vat/van_thu_ngu_an.webp",
+          "encoding": "base64",
+          "sha256": "c892ee37401f932241a9e43e9398232e2646547644d86019a2efd2a70ac62e4a"
+        },
+        {
+          "path": "mods/van_thu_ngu/main.js",
+          "pack": "main.js",
+          "sha256": "1499e67f54224b847fc1fb9be950742cf4dfbb4be635f9c7eb1737bc9d6dad04"
+        },
+        {
+          "path": "mods/van_thu_ngu/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "c7f545dd5df18f177de303b73c25262e2839d0d7b57111e4408f882832eaf729"
+        }
+      ],
+      "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Sửa khớp bản game 0.3.5j: loại sự kiện, mô tả cảnh giới, icon 128×128, hub bắt lỗi."
+          ]
+        }
+      ]
+    }
+  ]
+}

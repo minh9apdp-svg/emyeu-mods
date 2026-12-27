@@ -1,0 +1,32 @@
+# Vật phẩm của mod. Icon: img/vat/van_thu_ngu_an.webp (128×128 theo docs/api/images.md).
+# Phẩm 8 (Nghịch Thiên) nằm ngoài thang cân bằng: validator bỏ kiểm khoảng số,
+# chỉ kiểm khóa (tu-tien.d.ts, core/content/validate/quality: outOfScale).
+- id: item.van_thu_ngu_an
+  name: Vạn Thú Ngự Ấn
+  type: artifact
+  grade_level: 8          # Nghịch Thiên, bậc cao nhất (1–8)
+  realm: 2                # mọi món phẩm 8 gốc đều gắn realm 2 (Trúc Cơ)
+  element: [wood]
+  shape: ["X"]            # 1 ô kinh mạch
+  # Chiêu chủ động: hồi máu cả đội (scope allies = toàn bộ đồng minh)
+  skills:
+    name: Vạn Thú Hồi Xuân Lệnh
+    fee: 2
+    cooldown: 1
+    skill_power: 3
+    skill_type: healing
+    scope: allies
+  # Bị động: tốc độ tu luyện +80%
+  passives:
+    cultivation_speed: 0.8
+  # Dòng tính năng (net, tối đa 3 dòng theo combat.PERK_MAX_LINES)
+  net:
+    # Hộ giáp đồng minh: mỗi lần thi triển chiêu trên, mỗi đồng minh nhận lá chắn bằng 50% lượng hồi
+    - { "on": cast, own: true, do: shield, to: mates, base: skill, ratio: 0.5 }
+    # Hồi sinh lực cả đội: mỗi 2 lượt hồi 6% máu tối đa cho đồng minh
+    - { "on": turnStart, every: 2, do: heal, to: allies, ratio: 0.06 }
+    # Hồi liên tục cả đội: đầu trận, cả đội được hồi 30% máu tối đa mỗi lượt trong 3 lượt
+    - { "on": battleStart, do: effect, to: allies, effect: { kind: regen, turns: 3, chance: 1, ratio: 0.3 } }
+  price: 30000
+  hint: Ấn đồng còn sót lại hơi ấm của bầy thú, người nào nghe được tiếng gọi sẽ không đơn độc nơi chiến trận.
+  description: Ấn đồng khắc hình bách thú, đeo lên ngực thì linh khí bầy thú quanh thân. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực và khoác thêm lớp hộ giáp.

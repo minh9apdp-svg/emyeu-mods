@@ -1,0 +1,374 @@
+- id: enemy.ngu_canh_chan_tien_hu_khong_tan_nhan
+  name: Hư Không Tán Nhân
+  type: cultivator
+  realm: 6
+  element:
+  - neutral
+  skills:
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  - chieu.than_thuc_tran_ap
+  agility_stat: 22
+  enemy_rank: elite
+  description: Tán tu Luyện Hư không tông không phái, thân thể nửa hư nửa thực, đứng đó mà thần thức quét qua chỉ
+    thấy một khoảng trống. Hắn luyện thân ngoại hóa thân đã ba trăm năm.
+  drops:
+  - spirit_stones: 9000
+  - cultivation: 6
+  - rare_drop: item.ngu_canh_chan_tien_nguyen_than_hoa_hu_quyet
+- id: enemy.ngu_canh_chan_tien_ngu_hanh_lao_to
+  name: Ngũ Hành Lão Tổ
+  type: cultivator
+  realm: 6
+  element:
+  - metal
+  - wood
+  - water
+  - fire
+  - earth
+  skills:
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  - chieu.van_kiem_quy_tong
+  - chieu.kim_cuong_phuc_ma
+  agility_stat: 20
+  enemy_rank: boss
+  description: Lão tổ ngũ hành hợp nhất, một chưởng đánh ra đủ kim mộc thủy hỏa thổ tương sinh tương khắc. Người
+    đời chỉ biết hắn sống lâu hơn cả tông môn của chính hắn.
+  drops:
+  - spirit_stones: 15000
+  - cultivation: 6
+  - rare_drop: item.ngu_canh_chan_tien_hu_khong_kinh
+- id: enemy.ngu_canh_chan_tien_hu_khong_thu
+  name: Hư Không Thú
+  type: demon_beast
+  realm: 6
+  element:
+  - neutral
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 24
+  enemy_rank: elite
+  description: Yêu thú sống trong khe hở hư không, thân hình lúc ẩn lúc hiện. Nó cắn không phải vào thịt, mà cắn
+    vào khoảng không quanh con mồi.
+  drops:
+  - spirit_stones: 9000
+  - cultivation: 6
+  - rare_drop: item.ngu_canh_chan_tien_nguyen_than_hoa_hu_quyet
+- id: enemy.ngu_canh_chan_tien_ngu_hanh_linh_vien
+  name: Ngũ Hành Linh Viên
+  type: demon_beast
+  realm: 6
+  element:
+  - wood
+  - earth
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.ho_uy_ap
+  agility_stat: 21
+  enemy_rank: normal
+  description: Vượn già lông ngũ sắc, mỗi sợi lông là một tia thiên địa nguyên khí. Nó ngồi thiền trên đỉnh núi,
+    quanh thân ngũ hành tự xoay thành vòng.
+  drops:
+  - spirit_stones: 6000
+  - cultivation: 6
+  - rare_drop: item.ngu_canh_chan_tien_nguyen_than_hoa_hu_quyet
+- id: enemy.ngu_canh_chan_tien_phap_tac_lao_to
+  name: Pháp Tắc Lão Tổ
+  type: cultivator
+  realm: 7
+  element:
+  - earth
+  skills:
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  - chieu.than_thuc_tran_ap
+  - chieu.kim_cuong_phuc_ma
+  agility_stat: 24
+  enemy_rank: boss
+  description: Lão tổ Hợp Thể của một đại tộc, nguyên thần và thân xác đã hợp nhất, hư ảnh sau lưng cao trăm trượng.
+    Hắn nói một chữ, pháp tắc quanh đó tự đổi theo.
+  drops:
+  - spirit_stones: 45000
+  - cultivation: 7
+  - rare_drop: item.ngu_canh_chan_tien_phap_tac_kim_an
+- id: enemy.ngu_canh_chan_tien_ngon_xuat_phap_tuy_chan_quan
+  name: Ngôn Xuất Pháp Tùy Chân Quân
+  type: cultivator
+  realm: 7
+  element:
+  - wind
+  skills:
+  - chieu.van_kiem_quy_tong
+  - chieu.linh_vuc
+  - chieu.doat_bao_chi
+  agility_stat: 26
+  enemy_rank: elite
+  description: Chân quân Hợp Thể tu khẩu quyết thành đạo, mở miệng là pháp tắc giáng xuống. Người ta đồn hắn từng
+    nói chữ 'sụp' và một ngọn núi sụp thật.
+  drops:
+  - spirit_stones: 27000
+  - cultivation: 7
+  - rare_drop: item.ngu_canh_chan_tien_hop_the_chan_than_kinh
+- id: enemy.ngu_canh_chan_tien_hop_the_co_vien
+  name: Hợp Thể Cổ Viên
+  type: demon_beast
+  realm: 7
+  element:
+  - earth
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.kim_cuong_phuc_ma
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 23
+  enemy_rank: elite
+  description: Vượn cổ thân xác và nguyên thần hợp nhất, lông cứng như pháp bảo, một quyền đánh ra mang theo pháp
+    tắc chi lực, núi đá quanh đó tự nứt theo.
+  drops:
+  - spirit_stones: 27000
+  - cultivation: 7
+  - rare_drop: item.ngu_canh_chan_tien_hop_the_chan_than_kinh
+- id: enemy.ngu_canh_chan_tien_thien_dia_phap_tac_linh
+  name: Thiên Địa Pháp Tắc Linh
+  type: demon_beast
+  realm: 7
+  element:
+  - neutral
+  skills:
+  - chieu.linh_vuc
+  - chieu.than_thuc_tran_ap
+  - chieu.vo
+  agility_stat: 25
+  enemy_rank: normal
+  description: Linh thể sinh ra từ nơi pháp tắc giao nhau, không hình không dạng, chỉ có những đường vân sáng chạy
+    trong không khí. Nó không ghét ai, nhưng ai tới gần cũng bị pháp tắc đè ép.
+  drops:
+  - spirit_stones: 18000
+  - cultivation: 7
+  - rare_drop: item.ngu_canh_chan_tien_hop_the_chan_than_kinh
+- id: enemy.ngu_canh_chan_tien_dai_thua_lao_to
+  name: Đại Thừa Lão Tổ
+  type: cultivator
+  realm: 8
+  element:
+  - neutral
+  skills:
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  - chieu.van_kiem_quy_tong
+  - chieu.than_thuc_tran_ap
+  agility_stat: 27
+  enemy_rank: boss
+  description: Lão tổ Đại Thừa, đỉnh Linh giới, nguyên anh cố hóa, thân thể đúc lại như tiên kim. Hắn ít khi ra
+    tay, vì mỗi lần ra tay hư không quanh đó lại nứt thêm một vệt.
+  drops:
+  - spirit_stones: 135000
+  - cultivation: 8
+  - rare_drop: item.ngu_canh_chan_tien_pha_gioi_kiem
+- id: enemy.ngu_canh_chan_tien_pha_toai_hu_khong_kiem_tu
+  name: Phá Toái Hư Không Kiếm Tu
+  type: cultivator
+  realm: 8
+  element:
+  - metal
+  skills:
+  - chieu.van_kiem_quy_tong
+  - chieu.doat_bao_chi
+  - chieu.linh_vuc
+  agility_stat: 30
+  enemy_rank: elite
+  description: Kiếm tu Đại Thừa, kiếm ý chạm tới pháp tắc không gian. Kiếm của hắn chưa rút khỏi vỏ, khoảng không
+    trước mặt đối thủ đã tự tách ra.
+  drops:
+  - spirit_stones: 81000
+  - cultivation: 8
+  - rare_drop: item.ngu_canh_chan_tien_dai_thua_phap_tac_quyet
+- id: enemy.ngu_canh_chan_tien_linh_gioi_co_thu
+  name: Linh Giới Cổ Thú
+  type: demon_beast
+  realm: 8
+  element:
+  - earth
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.ho_uy_ap
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 26
+  enemy_rank: elite
+  description: Cổ thú sống từ thời Linh giới mới thành hình, thân thể đúc lại qua vạn năm, da dày như vách giới.
+    Nó ngủ một giấc là mấy trăm năm.
+  drops:
+  - spirit_stones: 81000
+  - cultivation: 8
+  - rare_drop: item.ngu_canh_chan_tien_dai_thua_phap_tac_quyet
+- id: enemy.ngu_canh_chan_tien_phap_tac_chi_linh
+  name: Pháp Tắc Chi Linh
+  type: demon_beast
+  realm: 8
+  element:
+  - lightning
+  skills:
+  - chieu.thien_loi_giang
+  - chieu.linh_vuc
+  - chieu.vo
+  agility_stat: 28
+  enemy_rank: normal
+  description: Linh thể ngưng tụ từ pháp tắc chi lực thuần túy, quanh thân lôi điện tự sinh. Nó là kiếp nạn biết
+    đi của những kẻ sắp đột phá.
+  drops:
+  - spirit_stones: 54000
+  - cultivation: 8
+  - rare_drop: item.ngu_canh_chan_tien_dai_thua_phap_tac_quyet
+- id: enemy.ngu_canh_chan_tien_cuu_trong_loi_kiep_hanh_gia
+  name: Cửu Trọng Lôi Kiếp Hành Giả
+  type: cultivator
+  realm: 9
+  element:
+  - lightning
+  skills:
+  - chieu.thien_loi_giang
+  - chieu.cau_loi_lien_bao
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  agility_stat: 31
+  enemy_rank: boss
+  description: Tu sĩ Độ Kiếp đi khắp thiên hạ tìm nơi lôi kiếp mạnh nhất để tôi thân. Trên người hắn không chỗ nào
+    không có vết sét, mà càng bị sét đánh hắn càng cười.
+  drops:
+  - spirit_stones: 400000
+  - cultivation: 9
+  - rare_drop: item.ngu_canh_chan_tien_cuu_trong_loi_thap
+- id: enemy.ngu_canh_chan_tien_tranh_kiep_lao_quai
+  name: Tránh Kiếp Lão Quái
+  type: cultivator
+  realm: 9
+  element:
+  - earth
+  skills:
+  - chieu.kim_cuong_phuc_ma
+  - chieu.linh_vuc
+  - chieu.than_thuc_tran_ap
+  agility_stat: 29
+  enemy_rank: elite
+  description: Lão quái Độ Kiếp trốn kiếp nạn định kỳ đã mấy nghìn năm, trận pháp tránh kiếp giăng khắp người. Hắn
+    không sợ người, chỉ sợ trời.
+  drops:
+  - spirit_stones: 240000
+  - cultivation: 9
+  - rare_drop: item.ngu_canh_chan_tien_cuu_trong_loi_kiep_quyet
+- id: enemy.ngu_canh_chan_tien_loi_kiep_co_long
+  name: Lôi Kiếp Cổ Long
+  type: demon_beast
+  realm: 9
+  element:
+  - lightning
+  skills:
+  - chieu.can_xe
+  - chieu.thien_loi_giang
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 30
+  enemy_rank: elite
+  description: Cổ long lấy lôi kiếp làm thức ăn, mỗi lần thiên kiếp giáng xuống nơi nào là nó bay tới nơi đó há
+    miệng nuốt sét. Vảy của nó là pháp bảo tránh kiếp thượng hạng.
+  drops:
+  - spirit_stones: 240000
+  - cultivation: 9
+  - rare_drop: item.ngu_canh_chan_tien_cuu_trong_loi_kiep_quyet
+- id: enemy.ngu_canh_chan_tien_thien_kiep_loi_thu
+  name: Thiên Kiếp Lôi Thú
+  type: demon_beast
+  realm: 9
+  element:
+  - lightning
+  skills:
+  - chieu.thien_loi_giang
+  - chieu.can_xe
+  - chieu.vo
+  agility_stat: 32
+  enemy_rank: normal
+  description: Lôi thú sinh ra trong mây kiếp, thân thể là lôi điện ngưng tụ. Nó xuất hiện ở đâu, ở đó sắp có người
+    độ kiếp — hoặc sắp có người chết vì kiếp.
+  drops:
+  - spirit_stones: 160000
+  - cultivation: 9
+  - rare_drop: item.ngu_canh_chan_tien_cuu_trong_loi_kiep_quyet
+- id: enemy.ngu_canh_chan_tien_chan_tien_su_gia
+  name: Chân Tiên Sứ Giả
+  type: cultivator
+  realm: 10
+  element:
+  - neutral
+  skills:
+  - chieu.phap_tuong
+  - chieu.linh_vuc
+  - chieu.than_thuc_tran_ap
+  - chieu.van_kiem_quy_tong
+  agility_stat: 34
+  enemy_rank: boss
+  description: Sứ giả từ Tiên giới hạ phàm, tiên linh lực quấn quanh thân, tiên khiếu đã đả thông. Hắn nhìn tu sĩ
+    Linh giới như nhìn kiến hôi, mà kiến hôi này lại dám nhìn lại.
+  drops:
+  - spirit_stones: 1200000
+  - cultivation: 10
+  - rare_drop: item.ngu_canh_chan_tien_tien_linh_bao_an
+- id: enemy.ngu_canh_chan_tien_tien_khieu_chan_quan
+  name: Tiên Khiếu Chân Quân
+  type: cultivator
+  realm: 10
+  element:
+  - wind
+  skills:
+  - chieu.van_kiem_quy_tong
+  - chieu.linh_vuc
+  - chieu.doat_bao_chi
+  agility_stat: 36
+  enemy_rank: elite
+  description: Chân quân Chân Tiên đả thông ba mươi sáu tiên khiếu, mỗi khiếu là một dòng tiên linh lực. Ra tay
+    nhẹ như gió, mà pháp tắc theo tay mà động.
+  drops:
+  - spirit_stones: 720000
+  - cultivation: 10
+  - rare_drop: item.ngu_canh_chan_tien_chan_tien_phap_tac_kinh
+- id: enemy.ngu_canh_chan_tien_tien_linh_co_thu
+  name: Tiên Linh Cổ Thú
+  type: demon_beast
+  realm: 10
+  element:
+  - neutral
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  - chieu.ho_uy_ap
+  agility_stat: 33
+  enemy_rank: elite
+  description: Cổ thú ăn tiên linh lực mà lớn, thân thể trong suốt như ngọc, trong bụng có một ngôi sao nhỏ tự xoay.
+    Nó không thuộc Linh giới này.
+  drops:
+  - spirit_stones: 720000
+  - cultivation: 10
+  - rare_drop: item.ngu_canh_chan_tien_chan_tien_phap_tac_kinh
+- id: enemy.ngu_canh_chan_tien_thien_nhan_tam_suy_ma_anh
+  name: Thiên Nhân Tam Suy Ma Ảnh
+  type: demon_beast
+  realm: 10
+  element:
+  - dark
+  skills:
+  - chieu.than_thuc_tran_ap
+  - chieu.linh_vuc
+  - chieu.vo
+  agility_stat: 35
+  enemy_rank: normal
+  description: 'Ma ảnh sinh ra từ thiên nhân tam suy của một Chân Tiên đã ngã xuống: thân suy, tiên suy, khiếu suy
+    ngưng thành hình. Nó tìm những kẻ sắp thành tiên mà kéo xuống.'
+  drops:
+  - spirit_stones: 480000
+  - cultivation: 10
+  - rare_drop: item.ngu_canh_chan_tien_chan_tien_phap_tac_kinh

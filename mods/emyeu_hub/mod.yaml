@@ -1,0 +1,12 @@
+id: emyeu_hub
+name: Emyeu Hub
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5j"
+author: emyeu
+description: |
+  Cài, cập nhật và gỡ các mod của emyeu từ một repo GitHub công khai.
+  Mở bảng "Emyeu Hub", tick mod muốn dùng, bấm Cài / cập nhật rồi tải lại trang.
+  Có bản mới thì báo khi vào game. Mỗi mod vẫn là một dòng riêng trong
+  Cấu hình → Mods của game. Hub không đổi luật, không tự cập nhật ngầm.
+script: main.js

@@ -1,0 +1,325 @@
+- id: ev.tan_tu_di_san_thanh_lang_canh_mo
+  kind: battle
+  name: Thanh lang canh mộ
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 0
+    - 0
+  weight: 2
+  text: Ngoài {dia_danh}, một gò đất nhỏ phủ cỏ xanh, trước gò có con sói già nằm im như tượng. Thấy ngươi tới gần,
+    nó chậm rãi đứng dậy, chắn ngang lối vào mộ.
+  choices:
+  - text: Nghênh chiến, mở đường vào di sản
+    effects:
+    - combat: enemy.tan_tu_di_san_mo_thu_thanh_lang
+  - text: Không tranh với thủ hộ, lặng lẽ rút lui
+    effects:
+    - time: 0.05
+    - log: Ngươi chắp tay với thủ hộ thú rồi lui ra. Di sản của người xưa, không phải cứ muốn là lấy được.
+- id: ev.tan_tu_di_san_ngoc_gian_duoi_go
+  kind: event
+  name: Ngọc giản dưới gò đất
+  tags:
+    place:
+    - ruins
+    realm:
+    - 0
+    - 0
+  weight: 2
+  text: 'Trong phế tích gần {dia_danh}, ngươi đào được một hộp gỗ mục. Bên trong là ngọc giản và một thanh kiếm
+    trúc, kèm mảnh giấy: ''Ta không có đệ tử, ai nhặt được thì là duyên.'''
+  choices:
+  - text: Cúi đầu bái tạ rồi nhận di sản
+    effects:
+    - time: 0.5
+    - add_item: item.tan_tu_di_san_tan_tu_nhap_mon_quyet
+    - add_item: item.tan_tu_di_san_duong_khi_tan
+    - log: Ngươi bái ba bái trước di vật của tiền nhân vô danh. Đường tu tiên này, ngươi đi tiếp phần của ông ta.
+  - text: Không động vào di vật của người xưa
+    effects:
+    - time: 0.01
+    - log: Ngươi đặt lại mọi thứ như cũ. Có những cơ duyên, để lại cho người sau cũng là một cách tu.
+- id: ev.tan_tu_di_san_bia_da_khong_ten
+  kind: event
+  name: Bia đá không tên
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 0
+    - 0
+  weight: 2
+  text: 'Bên đường ngoài {dia_danh} có tấm bia đá không khắc tên, chỉ khắc một câu: ''Tu tiên không tông môn, đường
+    nào cũng là đường.'' Gió thổi qua, lòng ngươi bỗng tĩnh lại.'
+  choices:
+  - text: Ngồi xuống cảm ngộ
+    effects:
+    - time: 1
+    - cultivation: 1
+    - log: Cảm ngộ qua đi, đạo tâm của ngươi vững thêm một phần. Tiền nhân vô danh, cảm tạ.
+  - text: Chắp tay rồi tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ rồi đi tiếp. Lời của tiền nhân, ngươi đã ghi trong lòng.
+- id: ev.tan_tu_di_san_han_dam_co_chu
+  kind: battle
+  name: Hàn đàm có chủ
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 1
+    - 1
+  weight: 2
+  text: Linh mạch ở {dia_danh} tụ thành một hàn đàm trong vắt. Ngươi vừa cúi xuống, mặt nước bỗng dựng lên một cái
+    đầu rắn lớn, hơi lạnh phả thẳng vào mặt.
+  choices:
+  - text: Nghênh chiến, mở đường vào di sản
+    effects:
+    - combat: enemy.tan_tu_di_san_han_dam_xa
+  - text: Không tranh với thủ hộ, lặng lẽ rút lui
+    effects:
+    - time: 0.05
+    - log: Ngươi chắp tay với thủ hộ thú rồi lui ra. Di sản của người xưa, không phải cứ muốn là lấy được.
+- id: ev.tan_tu_di_san_thuyen_muc_ben_song
+  kind: event
+  name: Thuyền mục bên sông
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 1
+    - 1
+  weight: 2
+  text: Ngoài {dia_danh}, một chiếc thuyền mục mắc cạn trong cỏ, khoang thuyền còn nguyên hộp ngọc giản bọc vải
+    dầu. Chủ thuyền chắc đã không còn trở lại.
+  choices:
+  - text: Cúi đầu bái tạ rồi nhận di sản
+    effects:
+    - time: 0.5
+    - add_item: item.tan_tu_di_san_ngu_thuy_tan_quyet
+    - add_item: item.tan_tu_di_san_truc_co_du_tan
+    - log: Ngươi bái ba bái trước di vật của tiền nhân vô danh. Đường tu tiên này, ngươi đi tiếp phần của ông ta.
+  - text: Không động vào di vật của người xưa
+    effects:
+    - time: 0.01
+    - log: Ngươi đặt lại mọi thứ như cũ. Có những cơ duyên, để lại cho người sau cũng là một cách tu.
+- id: ev.tan_tu_di_san_nghe_song_luan_dao
+  kind: event
+  name: Nghe sóng luận đạo
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 1
+    - 1
+  weight: 2
+  text: Đêm ở {dia_danh}, sóng vỗ bờ từng đợt đều như nhịp thở. Ngươi ngồi nghe tới sáng, chợt hiểu thêm một tầng
+    về chữ 'nhu' trong đạo.
+  choices:
+  - text: Ngồi xuống cảm ngộ
+    effects:
+    - time: 1
+    - cultivation: 2
+    - log: Cảm ngộ qua đi, đạo tâm của ngươi vững thêm một phần. Tiền nhân vô danh, cảm tạ.
+  - text: Chắp tay rồi tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ rồi đi tiếp. Lời của tiền nhân, ngươi đã ghi trong lòng.
+- id: ev.tan_tu_di_san_dong_phu_co_chu_moi
+  kind: battle
+  name: Động phủ có chủ mới
+  tags:
+    place:
+    - ruins
+    realm:
+    - 2
+    - 2
+  weight: 2
+  text: Động phủ bỏ hoang gần {dia_danh} bỗng có hơi nóng phả ra từ cửa động. Một con yêu thú lông đỏ bước ra, miệng
+    còn ngậm nửa viên đan dược.
+  choices:
+  - text: Nghênh chiến, mở đường vào di sản
+    effects:
+    - combat: enemy.tan_tu_di_san_hoa_dong_thu
+  - text: Không tranh với thủ hộ, lặng lẽ rút lui
+    effects:
+    - time: 0.05
+    - log: Ngươi chắp tay với thủ hộ thú rồi lui ra. Di sản của người xưa, không phải cứ muốn là lấy được.
+- id: ev.tan_tu_di_san_lo_dan_nguoi_lanh
+  kind: event
+  name: Lò đan nguội lạnh
+  tags:
+    place:
+    - ruins
+    realm:
+    - 2
+    - 2
+  weight: 2
+  text: Trong phế tích gần {dia_danh}, một lò đan cũ còn nguyên, bên cạnh là ngọc giản ghi chép cả đời luyện đan
+    của một tán tu không tên tuổi.
+  choices:
+  - text: Cúi đầu bái tạ rồi nhận di sản
+    effects:
+    - time: 0.5
+    - add_item: item.tan_tu_di_san_phan_tam_quyet
+    - add_item: item.tan_tu_di_san_ket_dan_tan_dan
+    - log: Ngươi bái ba bái trước di vật của tiền nhân vô danh. Đường tu tiên này, ngươi đi tiếp phần của ông ta.
+  - text: Không động vào di vật của người xưa
+    effects:
+    - time: 0.01
+    - log: Ngươi đặt lại mọi thứ như cũ. Có những cơ duyên, để lại cho người sau cũng là một cách tu.
+- id: ev.tan_tu_di_san_tro_tan_con_am
+  kind: event
+  name: Tro tàn còn ấm
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 2
+    - 2
+  weight: 2
+  text: Ở {dia_danh}, ngươi tìm thấy vết tích một lần luyện đan thất bại trăm năm trước. Tro đã nguội, nhưng đạo
+    lý trong đó thì chưa.
+  choices:
+  - text: Ngồi xuống cảm ngộ
+    effects:
+    - time: 1
+    - cultivation: 3
+    - log: Cảm ngộ qua đi, đạo tâm của ngươi vững thêm một phần. Tiền nhân vô danh, cảm tạ.
+  - text: Chắp tay rồi tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ rồi đi tiếp. Lời của tiền nhân, ngươi đã ghi trong lòng.
+- id: ev.tan_tu_di_san_kiem_trung_co_thu
+  kind: battle
+  name: Kiếm trủng có thú
+  tags:
+    place:
+    - ruins
+    realm:
+    - 3
+    - 3
+  weight: 2
+  text: Kiếm trủng ngoài {dia_danh} cắm đầy kiếm gãy. Ngươi vừa bước vào, một con yêu thú vuốt sắc như kiếm đã lao
+    ra từ sau bia đá.
+  choices:
+  - text: Nghênh chiến, mở đường vào di sản
+    effects:
+    - combat: enemy.tan_tu_di_san_kiem_trung_thu
+  - text: Không tranh với thủ hộ, lặng lẽ rút lui
+    effects:
+    - time: 0.05
+    - log: Ngươi chắp tay với thủ hộ thú rồi lui ra. Di sản của người xưa, không phải cứ muốn là lấy được.
+- id: ev.tan_tu_di_san_kiem_y_trong_bia
+  kind: event
+  name: Kiếm ý trong bia đá
+  tags:
+    place:
+    - old_ruins
+    realm:
+    - 3
+    - 3
+  weight: 2
+  text: Trong cổ tích gần {dia_danh}, một tấm bia đá bị kiếm ý chém làm đôi, vết chém trăm năm vẫn còn sắc. Dưới
+    bia chôn ngọc giản của vị kiếm tu ấy.
+  choices:
+  - text: Cúi đầu bái tạ rồi nhận di sản
+    effects:
+    - time: 0.5
+    - add_item: item.tan_tu_di_san_kiem_tam_tan_quyet
+    - add_item: item.tan_tu_di_san_nguyen_anh_duong_than_dan
+    - log: Ngươi bái ba bái trước di vật của tiền nhân vô danh. Đường tu tiên này, ngươi đi tiếp phần của ông ta.
+  - text: Không động vào di vật của người xưa
+    effects:
+    - time: 0.01
+    - log: Ngươi đặt lại mọi thứ như cũ. Có những cơ duyên, để lại cho người sau cũng là một cách tu.
+- id: ev.tan_tu_di_san_mot_chieu_van_lan
+  kind: event
+  name: Một chiêu vạn lần
+  tags:
+    place:
+    - hermitage
+    realm:
+    - 3
+    - 3
+  weight: 2
+  text: Ẩn cư ở {dia_danh} chỉ có một gốc cây và vô số vết kiếm trên thân cây, tất cả cùng một góc độ. Ngươi đứng
+    nhìn hồi lâu, lòng chợt sáng.
+  choices:
+  - text: Ngồi xuống cảm ngộ
+    effects:
+    - time: 1
+    - cultivation: 4
+    - log: Cảm ngộ qua đi, đạo tâm của ngươi vững thêm một phần. Tiền nhân vô danh, cảm tạ.
+  - text: Chắp tay rồi tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ rồi đi tiếp. Lời của tiền nhân, ngươi đã ghi trong lòng.
+- id: ev.tan_tu_di_san_co_thu_canh_mo
+  kind: battle
+  name: Cổ thú canh mộ
+  tags:
+    place:
+    - old_ruins
+    realm:
+    - 4
+    - 4
+  weight: 2
+  text: Trước cổ mộ gần {dia_danh}, một ngọn đồi nhỏ bỗng cựa mình đứng dậy. Đó là cổ thú giáp đá đã canh mộ này
+    mấy trăm năm, mắt nhìn ngươi không chút thiện ý.
+  choices:
+  - text: Nghênh chiến, mở đường vào di sản
+    effects:
+    - combat: enemy.tan_tu_di_san_thach_giap_co_thu
+  - text: Không tranh với thủ hộ, lặng lẽ rút lui
+    effects:
+    - time: 0.05
+    - log: Ngươi chắp tay với thủ hộ thú rồi lui ra. Di sản của người xưa, không phải cứ muốn là lấy được.
+- id: ev.tan_tu_di_san_mo_phu_laotan_tu
+  kind: event
+  name: Mộ phủ lão tán tu
+  tags:
+    place:
+    - old_ruins
+    realm:
+    - 4
+    - 4
+  weight: 2
+  text: 'Cổ mộ gần {dia_danh} không bia không tên, chỉ có một câu khắc trên cửa đá: ''Cả đời không lạy ai, chết
+    cũng không cần ai lạy.'' Bên trong là di sản của lão.'
+  choices:
+  - text: Cúi đầu bái tạ rồi nhận di sản
+    effects:
+    - time: 0.5
+    - add_item: item.tan_tu_di_san_hau_tho_tan_quyet
+    - add_item: item.tan_tu_di_san_hoa_than_tan_dan
+    - log: Ngươi bái ba bái trước di vật của tiền nhân vô danh. Đường tu tiên này, ngươi đi tiếp phần của ông ta.
+  - text: Không động vào di vật của người xưa
+    effects:
+    - time: 0.01
+    - log: Ngươi đặt lại mọi thứ như cũ. Có những cơ duyên, để lại cho người sau cũng là một cách tu.
+- id: ev.tan_tu_di_san_ngan_nam_mot_cau
+  kind: event
+  name: Ngàn năm một câu
+  tags:
+    place:
+    - hermitage
+    realm:
+    - 4
+    - 4
+  weight: 2
+  text: 'Ẩn cư của lão tán tu ở {dia_danh} chỉ còn nền đá và một câu khắc trên vách: ''Đường tu tiên, đi một mình
+    cũng tới.'' Ngươi ngồi lặng rất lâu.'
+  choices:
+  - text: Ngồi xuống cảm ngộ
+    effects:
+    - time: 1
+    - cultivation: 5
+    - log: Cảm ngộ qua đi, đạo tâm của ngươi vững thêm một phần. Tiền nhân vô danh, cảm tạ.
+  - text: Chắp tay rồi tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ rồi đi tiếp. Lời của tiền nhân, ngươi đã ghi trong lòng.

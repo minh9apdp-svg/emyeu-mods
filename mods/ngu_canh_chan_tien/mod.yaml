@@ -1,0 +1,293 @@
+id: ngu_canh_chan_tien
+name: Ngũ Cảnh Chân Tiên
+version: 0.1.0
+api_version: 1
+content_keys: en
+author: DLY2FR
+description: 'Thêm 5 cảnh giới sau Hóa Thần: Luyện Hư, Hợp Thể, Đại Thừa, Độ Kiếp, Chân Tiên — đúng chất truyện
+  tu tiên cổ điển, kèm yêu đan, đan đột phá/tránh kiếp, pháp bảo, công pháp, phẩm cấp mới, địch và cơ duyên riêng
+  từng cảnh giới. Mod đổi luật: khóa Tỉ thí.'
+realms:
+- id: nct_luyen_hu
+  ten: Luyện Hư
+  thoNguyen: 4000
+  tuViMoiTieu: 30000
+  tiLeDotPha: 0.04
+  namXungKich: 20
+  mocBeQuan:
+  - 50
+  - 200
+  - 500
+  - 1000
+  - 2000
+  tocDoDiLai: 40
+  tamDiLai: 600
+  cachDi: Phá không thuấn di
+  yeuDan: item.ngu_canh_chan_tien_yeu_dan_luc_giai
+- id: nct_hop_the
+  ten: Hợp Thể
+  thoNguyen: 8000
+  tuViMoiTieu: 60000
+  tiLeDotPha: 0.03
+  namXungKich: 30
+  mocBeQuan:
+  - 100
+  - 400
+  - 1000
+  - 2000
+  - 4000
+  tocDoDiLai: 60
+  tamDiLai: 800
+  cachDi: Thuấn di pháp tắc
+  yeuDan: item.ngu_canh_chan_tien_yeu_dan_that_giai
+- id: nct_dai_thua
+  ten: Đại Thừa
+  thoNguyen: 16000
+  tuViMoiTieu: 120000
+  tiLeDotPha: 0.02
+  namXungKich: 50
+  mocBeQuan:
+  - 200
+  - 800
+  - 2000
+  - 4000
+  - 8000
+  tocDoDiLai: 90
+  tamDiLai: 1000
+  cachDi: Phá toái hư không
+  yeuDan: item.ngu_canh_chan_tien_yeu_dan_bat_giai
+- id: nct_do_kiep
+  ten: Độ Kiếp
+  thoNguyen: 32000
+  tuViMoiTieu: 240000
+  tiLeDotPha: 0.012
+  namXungKich: 80
+  mocBeQuan:
+  - 400
+  - 1600
+  - 4000
+  - 8000
+  - 16000
+  tocDoDiLai: 130
+  tamDiLai: 1200
+  cachDi: Ngự lôi phi hành
+  yeuDan: item.ngu_canh_chan_tien_yeu_dan_cuu_giai
+- id: nct_chan_tien
+  ten: Chân Tiên
+  thoNguyen: 100000
+  tuViMoiTieu: 500000
+  tiLeDotPha: 0.008
+  namXungKich: 120
+  mocBeQuan:
+  - 1000
+  - 4000
+  - 10000
+  - 20000
+  - 40000
+  tocDoDiLai: 200
+  tamDiLai: 1500
+  cachDi: Tiên linh độn quang
+  yeuDan: item.ngu_canh_chan_tien_yeu_dan_thap_giai
+grades:
+- id: ngu_canh_hu_pham
+  ten: Hư phẩm
+  mau: '#5b8fb9'
+  canhGioi: 6
+  heSo: 9
+  hoiPhanTram: 0.65
+  gia:
+  - 25000
+  - 90000
+  namLinhNgo: 30
+  batchYears: 3
+  rarity: 2
+- id: ngu_canh_hop_pham
+  ten: Hợp phẩm
+  mau: '#7a5fb0'
+  canhGioi: 7
+  heSo: 11
+  hoiPhanTram: 0.68
+  gia:
+  - 60000
+  - 220000
+  namLinhNgo: 45
+  batchYears: 4
+  rarity: 2
+- id: ngu_canh_thua_pham
+  ten: Thừa phẩm
+  mau: '#b05f7a'
+  canhGioi: 8
+  heSo: 13.5
+  hoiPhanTram: 0.7
+  gia:
+  - 150000
+  - 550000
+  namLinhNgo: 65
+  batchYears: 5
+  rarity: 2
+- id: ngu_canh_kiep_pham
+  ten: Kiếp phẩm
+  mau: '#b08a3e'
+  canhGioi: 9
+  heSo: 16.5
+  hoiPhanTram: 0.72
+  gia:
+  - 380000
+  - 1400000
+  namLinhNgo: 90
+  batchYears: 7
+  rarity: 2
+- id: ngu_canh_tien_pham
+  ten: Tiên phẩm
+  mau: '#3ea88a'
+  canhGioi: 10
+  heSo: 20
+  hoiPhanTram: 0.75
+  gia:
+  - 950000
+  - 3500000
+  namLinhNgo: 130
+  batchYears: 10
+  rarity: 2
+balance:
+  breakthrough.REALM_BREAKTHROUGH_BASE.6: 0.04
+  breakthrough.REALM_BREAKTHROUGH_BASE.7: 0.03
+  breakthrough.REALM_BREAKTHROUGH_BASE.8: 0.02
+  breakthrough.REALM_BREAKTHROUGH_BASE.9: 0.012
+  breakthrough.REALM_BREAKTHROUGH_BASE.10: 0.008
+  breakthrough.PREV_FAIL_PENALTY.6: 0.1
+  breakthrough.PREV_FAIL_PENALTY.7: 0.12
+  breakthrough.PREV_FAIL_PENALTY.8: 0.12
+  breakthrough.PREV_FAIL_PENALTY.9: 0.15
+  breakthrough.PREV_FAIL_PENALTY.10: 0.15
+  breakthrough.FAIL_DEATH_BELOW.6: 0.18
+  breakthrough.FAIL_DEATH_BELOW.7: 0.2
+  breakthrough.FAIL_DEATH_BELOW.8: 0.22
+  breakthrough.FAIL_DEATH_BELOW.9: 0.25
+  breakthrough.FAIL_DEATH_BELOW.10: 0.3
+  breakthrough.THIEU_DOT.tiLe.6: 0.05
+  breakthrough.THIEU_DOT.tiLe.7: 0.045
+  breakthrough.THIEU_DOT.tiLe.8: 0.04
+  breakthrough.THIEU_DOT.tiLe.9: 0.035
+  breakthrough.THIEU_DOT.tiLe.10: 0.03
+  social.NPC_BREAKTHROUGH_DEATH.6: 0.08
+  social.NPC_BREAKTHROUGH_DEATH.7: 0.1
+  social.NPC_BREAKTHROUGH_DEATH.8: 0.12
+  social.NPC_BREAKTHROUGH_DEATH.9: 0.15
+  social.NPC_BREAKTHROUGH_DEATH.10: 0.18
+  cultivation.REALM_CULTIVATION_PER_STAGE.6: 30000
+  cultivation.REALM_CULTIVATION_PER_STAGE.7: 60000
+  cultivation.REALM_CULTIVATION_PER_STAGE.8: 120000
+  cultivation.REALM_CULTIVATION_PER_STAGE.9: 240000
+  cultivation.REALM_CULTIVATION_PER_STAGE.10: 500000
+  cultivation.DAN_DIEN.6: 24
+  cultivation.DAN_DIEN.7: 34
+  cultivation.DAN_DIEN.8: 46
+  cultivation.DAN_DIEN.9: 60
+  cultivation.DAN_DIEN.10: 76
+  cultivation.LINH_LUC_CHUAN.6: 75
+  cultivation.LINH_LUC_CHUAN.7: 110
+  cultivation.LINH_LUC_CHUAN.8: 160
+  cultivation.LINH_LUC_CHUAN.9: 230
+  cultivation.LINH_LUC_CHUAN.10: 320
+  combat.PHAP_LUC_SPIRIT_STANDARD.6: 105
+  combat.PHAP_LUC_SPIRIT_STANDARD.7: 154
+  combat.PHAP_LUC_SPIRIT_STANDARD.8: 224
+  combat.PHAP_LUC_SPIRIT_STANDARD.9: 322
+  combat.PHAP_LUC_SPIRIT_STANDARD.10: 448
+  combat.ENEMY_BASE_STAT.6: 34
+  combat.ENEMY_BASE_STAT.7: 38
+  combat.ENEMY_BASE_STAT.8: 42
+  combat.ENEMY_BASE_STAT.9: 46
+  combat.ENEMY_BASE_STAT.10: 50
+  combat.ENEMY_PIECE_FACTOR_BY_REALM.6: 2.1
+  combat.ENEMY_PIECE_FACTOR_BY_REALM.7: 2.2
+  combat.ENEMY_PIECE_FACTOR_BY_REALM.8: 2.3
+  combat.ENEMY_PIECE_FACTOR_BY_REALM.9: 2.4
+  combat.ENEMY_PIECE_FACTOR_BY_REALM.10: 2.5
+  combat.ENEMY_GEAR_STANDARD_CHANCE.6: 0.88
+  combat.ENEMY_GEAR_STANDARD_CHANCE.7: 0.9
+  combat.ENEMY_GEAR_STANDARD_CHANCE.8: 0.92
+  combat.ENEMY_GEAR_STANDARD_CHANCE.9: 0.94
+  combat.ENEMY_GEAR_STANDARD_CHANCE.10: 0.96
+  combat.ENEMY_SKILL_GEAR_BY_REALM.6: 3
+  combat.ENEMY_SKILL_GEAR_BY_REALM.7: 4
+  combat.ENEMY_SKILL_GEAR_BY_REALM.8: 4
+  combat.ENEMY_SKILL_GEAR_BY_REALM.9: 5
+  combat.ENEMY_SKILL_GEAR_BY_REALM.10: 5
+  combat.AI_LEVEL_UP.6: 0.6
+  combat.AI_LEVEL_UP.7: 0.65
+  combat.AI_LEVEL_UP.8: 0.7
+  combat.AI_LEVEL_UP.9: 0.75
+  combat.AI_LEVEL_UP.10: 0.8
+  cultivation.QI_SENSE_BY_REALM.6: 1.75
+  cultivation.QI_SENSE_BY_REALM.7: 2.0
+  cultivation.QI_SENSE_BY_REALM.8: 2.25
+  cultivation.QI_SENSE_BY_REALM.9: 2.5
+  cultivation.QI_SENSE_BY_REALM.10: 3.0
+  cultivation.EXPERIENCE_CAP.6: 45
+  cultivation.EXPERIENCE_CAP.7: 50
+  cultivation.EXPERIENCE_CAP.8: 55
+  cultivation.EXPERIENCE_CAP.9: 60
+  cultivation.EXPERIENCE_CAP.10: 70
+  cultivation.SO_DONG_PHU.6: 5
+  cultivation.SO_DONG_PHU.7: 5
+  cultivation.SO_DONG_PHU.8: 6
+  cultivation.SO_DONG_PHU.9: 6
+  cultivation.SO_DONG_PHU.10: 7
+  travel.REALM_TRAVEL_SPEED.6: 40
+  travel.REALM_TRAVEL_SPEED.7: 60
+  travel.REALM_TRAVEL_SPEED.8: 90
+  travel.REALM_TRAVEL_SPEED.9: 130
+  travel.REALM_TRAVEL_SPEED.10: 200
+  travel.TELEPORT_REALM_FEE_MULT.6: 0.2
+  travel.TELEPORT_REALM_FEE_MULT.7: 0.15
+  travel.TELEPORT_REALM_FEE_MULT.8: 0.1
+  travel.TELEPORT_REALM_FEE_MULT.9: 0.08
+  travel.TELEPORT_REALM_FEE_MULT.10: 0.05
+  social.GIFT_REALM_DIVISOR.6: 32
+  social.GIFT_REALM_DIVISOR.7: 64
+  social.GIFT_REALM_DIVISOR.8: 128
+  social.GIFT_REALM_DIVISOR.9: 256
+  social.GIFT_REALM_DIVISOR.10: 512
+  economy.HE_SO_CONG_HIEN.6: 32
+  economy.HE_SO_CONG_HIEN.7: 64
+  economy.HE_SO_CONG_HIEN.8: 128
+  economy.HE_SO_CONG_HIEN.9: 256
+  economy.HE_SO_CONG_HIEN.10: 512
+  familiar.FAMILIAR_FEED_PRICE.6: 11000
+  familiar.FAMILIAR_FEED_PRICE.7: 32000
+  familiar.FAMILIAR_FEED_PRICE.8: 90000
+  familiar.FAMILIAR_FEED_PRICE.9: 260000
+  familiar.FAMILIAR_FEED_PRICE.10: 750000
+  familiar.FAMILIAR_REVIVE_STONE.6: 36000
+  familiar.FAMILIAR_REVIVE_STONE.7: 100000
+  familiar.FAMILIAR_REVIVE_STONE.8: 300000
+  familiar.FAMILIAR_REVIVE_STONE.9: 850000
+  familiar.FAMILIAR_REVIVE_STONE.10: 2400000
+  familiar.NPC_SENSE_BY_REALM.6: 34
+  familiar.NPC_SENSE_BY_REALM.7: 38
+  familiar.NPC_SENSE_BY_REALM.8: 42
+  familiar.NPC_SENSE_BY_REALM.9: 46
+  familiar.NPC_SENSE_BY_REALM.10: 50
+  combat.ENEMY_PHYSIQUE.thuong.6: 70
+  combat.ENEMY_PHYSIQUE.thuong.7: 90
+  combat.ENEMY_PHYSIQUE.thuong.8: 115
+  combat.ENEMY_PHYSIQUE.thuong.9: 145
+  combat.ENEMY_PHYSIQUE.thuong.10: 185
+  combat.ENEMY_PHYSIQUE.tinh_anh.6: 85
+  combat.ENEMY_PHYSIQUE.tinh_anh.7: 110
+  combat.ENEMY_PHYSIQUE.tinh_anh.8: 140
+  combat.ENEMY_PHYSIQUE.tinh_anh.9: 175
+  combat.ENEMY_PHYSIQUE.tinh_anh.10: 220
+  combat.ENEMY_PHYSIQUE.boss.6: 105
+  combat.ENEMY_PHYSIQUE.boss.7: 135
+  combat.ENEMY_PHYSIQUE.boss.8: 170
+  combat.ENEMY_PHYSIQUE.boss.9: 215
+  combat.ENEMY_PHYSIQUE.boss.10: 270
+  economy.STOCK_BY_GRADE.9: 1
+  economy.STOCK_BY_GRADE.10: 1
+  economy.STOCK_BY_GRADE.11: 1
+  economy.STOCK_BY_GRADE.12: 1
+  economy.STOCK_BY_GRADE.13: 1
+script: main.js

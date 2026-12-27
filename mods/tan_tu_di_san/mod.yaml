@@ -1,0 +1,11 @@
+id: tan_tu_di_san
+name: Tán Tu Di Sản
+version: 1.0.1
+api_version: 1
+content_keys: en
+author: emyeu
+description: 'DLC nội dung: di sản của những tán tu vô danh rải từ đầu tới giữa game — mộ phủ, ngọc giản, thủ hộ
+  thú và tàn hồn ở 5 cảnh giới đầu. 15 vật phẩm, 10 địch, 15 sự kiện mới, cân bằng theo thang gốc 0.3.5j. Bản 1.0.1
+  thêm panel ''Di Sản — Hub Test'' để nhận thẳng vật phẩm vào túi đồ kiểm tra (nhận miễn phí, phá cân bằng, chỉ
+  để test). Mod có nội dung mới: khóa Tỉ thí khi bật, sao lưu tiến trình trước khi cài.'
+script: main.js

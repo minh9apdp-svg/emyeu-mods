@@ -1,0 +1,240 @@
+# Sự kiện hub test (weight 0: không tự xuất hiện, chỉ mở từ panel Di Sản — Hub Test).
+# Nhận miễn phí để test, phá cân bằng; không đụng 15 sự kiện gameplay trong di_san.yaml.
+- id: ev.tan_tu_di_san_hub_thanh_mang_kiem
+  kind: event
+  weight: 0
+  name: '[Hub Test] Thanh Mang Kiếm'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Thanh Mang Kiếm (Pháp khí, cảnh giới Luyện Khí) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_thanh_mang_kiem
+    - log: '[Hub Test] Đã nhận Thanh Mang Kiếm.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_tan_tu_nhap_mon_quyet
+  kind: event
+  weight: 0
+  name: '[Hub Test] Tán Tu Nhập Môn Quyết'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Tán Tu Nhập Môn Quyết (Công pháp, cảnh giới Luyện Khí) vào
+    túi đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_tan_tu_nhap_mon_quyet
+    - log: '[Hub Test] Đã nhận Tán Tu Nhập Môn Quyết.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_duong_khi_tan
+  kind: event
+  weight: 0
+  name: '[Hub Test] Dưỡng Khí Tán'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Dưỡng Khí Tán (Đan dược, cảnh giới Luyện Khí) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_duong_khi_tan
+    - log: '[Hub Test] Đã nhận Dưỡng Khí Tán.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_han_thuy_cham
+  kind: event
+  weight: 0
+  name: '[Hub Test] Hàn Thủy Châm'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Hàn Thủy Châm (Pháp khí, cảnh giới Trúc Cơ) vào túi đồ để
+    kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_han_thuy_cham
+    - log: '[Hub Test] Đã nhận Hàn Thủy Châm.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_ngu_thuy_tan_quyet
+  kind: event
+  weight: 0
+  name: '[Hub Test] Ngự Thủy Tán Quyết'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Ngự Thủy Tán Quyết (Công pháp, cảnh giới Trúc Cơ) vào túi
+    đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_ngu_thuy_tan_quyet
+    - log: '[Hub Test] Đã nhận Ngự Thủy Tán Quyết.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_truc_co_du_tan
+  kind: event
+  weight: 0
+  name: '[Hub Test] Trúc Cơ Dư Tán'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Trúc Cơ Dư Tán (Đan dược, cảnh giới Trúc Cơ) vào túi đồ để
+    kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_truc_co_du_tan
+    - log: '[Hub Test] Đã nhận Trúc Cơ Dư Tán.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_xich_diem_phien
+  kind: event
+  weight: 0
+  name: '[Hub Test] Xích Diễm Phiên'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Xích Diễm Phiên (Pháp khí, cảnh giới Kết Đan) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_xich_diem_phien
+    - log: '[Hub Test] Đã nhận Xích Diễm Phiên.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_phan_tam_quyet
+  kind: event
+  weight: 0
+  name: '[Hub Test] Phần Tâm Quyết'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Phần Tâm Quyết (Công pháp, cảnh giới Kết Đan) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_phan_tam_quyet
+    - log: '[Hub Test] Đã nhận Phần Tâm Quyết.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_ket_dan_tan_dan
+  kind: event
+  weight: 0
+  name: '[Hub Test] Kết Đan Tàn Đan'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Kết Đan Tàn Đan (Đan dược, cảnh giới Kết Đan) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_ket_dan_tan_dan
+    - log: '[Hub Test] Đã nhận Kết Đan Tàn Đan.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_co_kiem_tan_phien
+  kind: event
+  weight: 0
+  name: '[Hub Test] Cổ Kiếm Tàn Phiến'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Cổ Kiếm Tàn Phiến (Pháp khí, cảnh giới Nguyên Anh) vào túi
+    đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_co_kiem_tan_phien
+    - log: '[Hub Test] Đã nhận Cổ Kiếm Tàn Phiến.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_kiem_tam_tan_quyet
+  kind: event
+  weight: 0
+  name: '[Hub Test] Kiếm Tâm Tán Quyết'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Kiếm Tâm Tán Quyết (Công pháp, cảnh giới Nguyên Anh) vào
+    túi đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_kiem_tam_tan_quyet
+    - log: '[Hub Test] Đã nhận Kiếm Tâm Tán Quyết.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_nguyen_anh_duong_than_dan
+  kind: event
+  weight: 0
+  name: '[Hub Test] Nguyên Anh Dưỡng Thần Đan'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Nguyên Anh Dưỡng Thần Đan (Đan dược, cảnh giới Nguyên Anh)
+    vào túi đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_nguyen_anh_duong_than_dan
+    - log: '[Hub Test] Đã nhận Nguyên Anh Dưỡng Thần Đan.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_huyen_tho_an
+  kind: event
+  weight: 0
+  name: '[Hub Test] Huyền Thổ Ấn'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Huyền Thổ Ấn (Pháp khí, cảnh giới Hóa Thần) vào túi đồ để
+    kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_huyen_tho_an
+    - log: '[Hub Test] Đã nhận Huyền Thổ Ấn.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_hau_tho_tan_quyet
+  kind: event
+  weight: 0
+  name: '[Hub Test] Hậu Thổ Tán Quyết'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Hậu Thổ Tán Quyết (Công pháp, cảnh giới Hóa Thần) vào túi
+    đồ để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_hau_tho_tan_quyet
+    - log: '[Hub Test] Đã nhận Hậu Thổ Tán Quyết.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_hoa_than_tan_dan
+  kind: event
+  weight: 0
+  name: '[Hub Test] Hóa Thần Tàn Đan'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí Hóa Thần Tàn Đan (Đan dược, cảnh giới Hóa Thần) vào túi đồ
+    để kiểm tra. Nhận miễn phí phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận vào túi đồ
+    effects:
+    - add_item: item.tan_tu_di_san_hoa_than_tan_dan
+    - log: '[Hub Test] Đã nhận Hóa Thần Tàn Đan.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'
+- id: ev.tan_tu_di_san_hub_tat_ca
+  kind: event
+  weight: 0
+  name: '[Hub Test] Nhận tất cả 15 vật phẩm di sản'
+  text: 'Hub test của mod Tán Tu Di Sản: nhận miễn phí cả 15 vật phẩm di sản vào túi đồ để kiểm tra. Nhận miễn phí
+    phá cân bằng, chỉ dùng để test.'
+  choices:
+  - text: Nhận tất cả
+    effects:
+    - add_item: item.tan_tu_di_san_thanh_mang_kiem
+    - add_item: item.tan_tu_di_san_tan_tu_nhap_mon_quyet
+    - add_item: item.tan_tu_di_san_duong_khi_tan
+    - add_item: item.tan_tu_di_san_han_thuy_cham
+    - add_item: item.tan_tu_di_san_ngu_thuy_tan_quyet
+    - add_item: item.tan_tu_di_san_truc_co_du_tan
+    - add_item: item.tan_tu_di_san_xich_diem_phien
+    - add_item: item.tan_tu_di_san_phan_tam_quyet
+    - add_item: item.tan_tu_di_san_ket_dan_tan_dan
+    - add_item: item.tan_tu_di_san_co_kiem_tan_phien
+    - add_item: item.tan_tu_di_san_kiem_tam_tan_quyet
+    - add_item: item.tan_tu_di_san_nguyen_anh_duong_than_dan
+    - add_item: item.tan_tu_di_san_huyen_tho_an
+    - add_item: item.tan_tu_di_san_hau_tho_tan_quyet
+    - add_item: item.tan_tu_di_san_hoa_than_tan_dan
+    - log: '[Hub Test] Đã nhận cả 15 vật phẩm di sản.'
+  - text: Thôi, không nhận
+    effects:
+    - log: '[Hub Test] Không nhận vật phẩm.'

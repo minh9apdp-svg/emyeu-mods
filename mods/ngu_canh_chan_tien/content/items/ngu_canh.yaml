@@ -1,0 +1,377 @@
+- id: item.ngu_canh_chan_tien_yeu_dan_luc_giai
+  name: Lục Giai Yêu Đan
+  type: beast_material
+  grade_level: ngu_canh_hu_pham
+  realm: 6
+  price: 15000
+  description: Nội đan của yêu thú Luyện Hư, trong đan có một vùng hư không nhỏ tự xoay. Nguyên thần chạm vào nghe
+    tiếng gió từ nơi không có gió.
+  refine:
+    canh_gioi: 6
+    nam: 20
+- id: item.ngu_canh_chan_tien_ngu_hanh_hop_nhat_dan
+  name: Ngũ Hành Hợp Nhất Đan
+  type: pill
+  grade_level: ngu_canh_hu_pham
+  realm: 5
+  price: 60000
+  description: Đan ngũ sắc xoay vòng không dứt, kim mộc thủy hỏa thổ sinh khắc thành một. Hóa Thần viên mãn uống
+    vào, ngũ hành trong thân hợp nhất, nguyên anh mới có đường hóa nguyên thần.
+  breakthrough:
+    canh_gioi: 6
+    ti_le: 0.03
+    tam_ma: 20
+- id: item.ngu_canh_chan_tien_hu_khong_kinh
+  name: Hư Không Kính
+  type: artifact
+  grade_level: ngu_canh_hu_pham
+  realm: 6
+  element:
+  - neutral
+  shape:
+  - XX
+  - XX
+  price: 55000
+  description: Mặt kính không phản chiếu người, chỉ phản chiếu khoảng không sau lưng người. Chiếu một cái, hư không
+    nứt thành khe, kẻ địch bị hút lệch khỏi chỗ đứng.
+  skills:
+    ten: Hư Không Liệt Phùng
+    phi: 33
+    hoi: 3
+    uy: 0.7
+    dang: crowd_control
+  passives:
+    phap_luc: 0.18
+    ho_the: 0.108
+- id: item.ngu_canh_chan_tien_nguyen_than_hoa_hu_quyet
+  name: Nguyên Thần Hóa Hư Quyết
+  type: technique
+  grade_level: ngu_canh_hu_pham
+  realm: 6
+  element:
+  - neutral
+  shape:
+  - XXX
+  - XXX
+  price: 58000
+  description: Pháp quyết dạy nguyên anh thoát khỏi hình hài, hóa nguyên thần, thân thể thành hư ảnh. Luyện thành
+    thì điều động được thiên địa nguyên khí, chạm tay vào sức mạnh không gian.
+  spiritual_power: 9
+  passives:
+    phap_luc: 0.162
+    toc_do: 1.08
+    khang_tam_ma: 0.135
+- id: item.ngu_canh_chan_tien_than_ngoai_hoa_than_dan
+  name: Thân Ngoại Hóa Thân Đan
+  type: pill
+  grade_level: ngu_canh_hu_pham
+  realm: 6
+  price: 45000
+  description: Đan dưỡng nguyên thần, giúp phân ra một tia thần niệm luyện thân ngoại hóa thân. Ba trăm năm ngồi
+    đầu, tu luyện nhanh thêm năm phần.
+  cultivate:
+    canh_gioi: 6
+    toc_do: 0.5
+    nam: 300
+- id: item.ngu_canh_chan_tien_yeu_dan_that_giai
+  name: Thất Giai Yêu Đan
+  type: beast_material
+  grade_level: ngu_canh_hop_pham
+  realm: 7
+  price: 45000
+  description: Nội đan yêu thú Hợp Thể, nguyên thần và thân xác của nó đã hợp làm một trong đan. Cầm lên nghe tiếng
+    tim đập cùng nhịp với tim mình.
+  refine:
+    canh_gioi: 7
+    nam: 40
+- id: item.ngu_canh_chan_tien_chan_loi_tranh_kiep_dan
+  name: Chân Lôi Tránh Kiếp Đan
+  type: pill
+  grade_level: ngu_canh_hop_pham
+  realm: 6
+  price: 180000
+  description: Đan luyện từ chân lôi bị phong ấn, vỏ đan có tia sét chạy không ngừng. Luyện Hư viên mãn phải qua
+    ngũ hành chi kiếp, chân lôi kiếp và tâm ma chi kiếp mới lên được Hợp Thể; viên đan này gánh bớt một phần lôi
+    kiếp, tâm ma cũng khó lay.
+  breakthrough:
+    canh_gioi: 7
+    ti_le: 0.025
+    tam_ma: 30
+- id: item.ngu_canh_chan_tien_phap_tac_kim_an
+  name: Pháp Tắc Kim Ấn
+  type: artifact
+  grade_level: ngu_canh_hop_pham
+  realm: 7
+  element:
+  - metal
+  shape:
+  - XX
+  - XX
+  price: 170000
+  description: Kim ấn khắc một chữ 'định' bằng pháp tắc chi lực. Ấn hạ xuống, lời nói thành luật, kẻ địch bị thiên
+    địa pháp tắc đè chặt không nhúc nhích.
+  skills:
+    ten: Ngôn Xuất Pháp Tùy
+    phi: 41
+    hoi: 3
+    uy: 0.75
+    dang: crowd_control
+  passives:
+    phap_luc: 0.22
+    ho_the: 0.132
+- id: item.ngu_canh_chan_tien_hop_the_chan_than_kinh
+  name: Hợp Thể Chân Thân Kinh
+  type: technique
+  grade_level: ngu_canh_hop_pham
+  realm: 7
+  element:
+  - earth
+  shape:
+  - XXX
+  - XXX
+  price: 175000
+  description: Kinh dạy nguyên thần và thân xác hợp làm một, hư ảnh hiện chân thân. Luyện thành thì mượn được thiên
+    địa pháp tắc chi lực, một lời nói ra, pháp tắc theo đó mà vận hành.
+  spiritual_power: 11
+  passives:
+    phap_luc: 0.198
+    toc_do: 1.32
+    khang_tam_ma: 0.165
+- id: item.ngu_canh_chan_tien_thien_dia_nguyen_khi_dan
+  name: Thiên Địa Nguyên Khí Đan
+  type: pill
+  grade_level: ngu_canh_hop_pham
+  realm: 7
+  price: 140000
+  description: Nguyên khí thiên địa ngưng thành đan, không qua tay người luyện. Uống vào, pháp tắc quanh thân rõ
+    ràng như đường vân trên lá. Năm trăm năm tu luyện nhanh thêm năm phần.
+  cultivate:
+    canh_gioi: 7
+    toc_do: 0.5
+    nam: 500
+- id: item.ngu_canh_chan_tien_yeu_dan_bat_giai
+  name: Bát Giai Yêu Đan
+  type: beast_material
+  grade_level: ngu_canh_thua_pham
+  realm: 8
+  price: 130000
+  description: Nội đan yêu thú Đại Thừa, nguyên anh trong đan đã cố hóa thành hình thú nhỏ ngồi xếp bằng. Uy áp
+    tỏa ra khiến yêu thú cấp thấp phủ phục từ xa.
+  refine:
+    canh_gioi: 8
+    nam: 80
+- id: item.ngu_canh_chan_tien_nguyen_anh_loi_kiep_dan
+  name: Nguyên Anh Lôi Kiếp Đan
+  type: pill
+  grade_level: ngu_canh_thua_pham
+  realm: 7
+  price: 520000
+  description: Đan dẫn nguyên anh lôi kiếp vào thân một cách có kiểm soát, lấy lôi điện cường hóa thân thể trước
+    khi kiếp nạn thật giáng xuống. Hợp Thể viên mãn lên Đại Thừa, không có viên này thì chín phần chết dưới lôi
+    kiếp.
+  breakthrough:
+    canh_gioi: 8
+    ti_le: 0.02
+    tam_ma: 35
+- id: item.ngu_canh_chan_tien_pha_gioi_kiem
+  name: Phá Giới Kiếm
+  type: artifact
+  grade_level: ngu_canh_thua_pham
+  realm: 8
+  element:
+  - metal
+  shape:
+  - XX
+  - XX
+  price: 500000
+  description: Kiếm không lưỡi, chỉ có một vệt nứt hư không kéo dài. Chém xuống là không gian tự tách ra, pháp bảo
+    hộ thân của đối thủ cũng bị cắt ngọt như giấy.
+  skills:
+    ten: Phá Toái Hư Không
+    phi: 50
+    hoi: 3
+    uy: 1.05
+    dang: attack
+  passives:
+    phap_luc: 0.27
+    ho_the: 0.162
+- id: item.ngu_canh_chan_tien_dai_thua_phap_tac_quyet
+  name: Đại Thừa Pháp Tắc Quyết
+  type: technique
+  grade_level: ngu_canh_thua_pham
+  realm: 8
+  element:
+  - neutral
+  shape:
+  - XXX
+  - XXX
+  price: 510000
+  description: 'Quyết của bậc đỉnh Linh giới: nguyên anh cố hóa, thân thể đúc lại, mượn pháp tắc chi lực mà đi.
+    Luyện tới viên mãn, một bước phá toái hư không.'
+  spiritual_power: 13.5
+  passives:
+    phap_luc: 0.243
+    toc_do: 1.62
+    khang_tam_ma: 0.202
+- id: item.ngu_canh_chan_tien_co_hoa_nguyen_anh_dan
+  name: Cố Hóa Nguyên Anh Đan
+  type: pill
+  grade_level: ngu_canh_thua_pham
+  realm: 8
+  price: 420000
+  description: Đan làm nguyên anh cố hóa sớm một bước, thân thể theo đó đúc lại cứng như pháp bảo. Tám trăm năm
+    tu luyện nhanh thêm sáu phần.
+  cultivate:
+    canh_gioi: 8
+    toc_do: 0.6
+    nam: 800
+- id: item.ngu_canh_chan_tien_yeu_dan_cuu_giai
+  name: Cửu Giai Yêu Đan
+  type: beast_material
+  grade_level: ngu_canh_kiep_pham
+  realm: 9
+  price: 400000
+  description: Nội đan yêu thú Độ Kiếp, trên vỏ đan có chín vết sét cháy xém xếp thành vòng. Đó là dấu của cửu trọng
+    lôi kiếp nó từng gánh.
+  refine:
+    canh_gioi: 9
+    nam: 160
+- id: item.ngu_canh_chan_tien_phi_thang_dan_kiep_dan
+  name: Phi Thăng Dẫn Kiếp Đan
+  type: pill
+  grade_level: ngu_canh_kiep_pham
+  realm: 8
+  price: 1500000
+  description: 'Đan không tránh kiếp mà dẫn kiếp: uống vào, phi thăng chi kiếp giáng xuống có trật tự, từng trọng
+    lôi kiếp một, thay vì ập đến cùng lúc. Đại Thừa viên mãn muốn bước vào Độ Kiếp, đây là viên đan giữ mạng.'
+  breakthrough:
+    canh_gioi: 9
+    ti_le: 0.015
+    tam_ma: 40
+- id: item.ngu_canh_chan_tien_cuu_trong_loi_thap
+  name: Cửu Trọng Lôi Tháp
+  type: artifact
+  grade_level: ngu_canh_kiep_pham
+  realm: 9
+  element:
+  - lightning
+  shape:
+  - XX
+  - XX
+  price: 1450000
+  description: Tháp chín tầng, mỗi tầng phong ấn một trọng lôi kiếp. Tế tháp lên, chín tầng lôi điện lần lượt giáng
+    xuống đầu kẻ địch, như thiên kiếp thu nhỏ.
+  skills:
+    ten: Cửu Trọng Lôi Kiếp
+    phi: 61
+    hoi: 3
+    uy: 1.1
+    dang: attack
+  passives:
+    phap_luc: 0.33
+    ho_the: 0.198
+- id: item.ngu_canh_chan_tien_cuu_trong_loi_kiep_quyet
+  name: Cửu Trọng Lôi Kiếp Quyết
+  type: technique
+  grade_level: ngu_canh_kiep_pham
+  realm: 9
+  element:
+  - lightning
+  shape:
+  - XXX
+  - XXX
+  price: 1480000
+  description: 'Quyết lấy thân độ kiếp: dẫn cửu trọng lôi kiếp tôi luyện thân thể và nguyên thần, qua mỗi trọng
+    lại mạnh thêm một phần. Kẻ luyện quyết này không sợ kiếp, chỉ sợ kiếp không tới.'
+  spiritual_power: 16.5
+  passives:
+    phap_luc: 0.297
+    toc_do: 1.98
+    khang_tam_ma: 0.247
+- id: item.ngu_canh_chan_tien_tan_tien_nguyen_than_dan
+  name: Tán Tiên Nguyên Thần Đan
+  type: pill
+  grade_level: ngu_canh_kiep_pham
+  realm: 9
+  price: 1200000
+  description: Đan của những tán tiên độ kiếp thất bại mà nguyên thần còn nguyên, gửi gắm một đời tu vi vào đan.
+    Uống vào như nghe tiếng thở dài của kẻ suýt phi thăng. Một nghìn hai trăm năm tu luyện nhanh thêm sáu phần.
+  cultivate:
+    canh_gioi: 9
+    toc_do: 0.6
+    nam: 1200
+- id: item.ngu_canh_chan_tien_yeu_dan_thap_giai
+  name: Thập Giai Yêu Đan
+  type: beast_material
+  grade_level: ngu_canh_tien_pham
+  realm: 10
+  price: 1200000
+  description: Nội đan yêu thú Chân Tiên, trong đan không còn yêu khí mà là tiên linh lực thuần khiết, sáng như
+    một ngôi sao nhỏ. Vật này ở Linh giới là truyền thuyết.
+  refine:
+    canh_gioi: 10
+    nam: 320
+- id: item.ngu_canh_chan_tien_tien_linh_chuyen_hoa_dan
+  name: Tiên Linh Chuyển Hóa Đan
+  type: pill
+  grade_level: ngu_canh_tien_pham
+  realm: 9
+  price: 4200000
+  description: Đan giúp pháp lực chuyển hóa thành tiên linh lực, đả thông tiên khiếu đầu tiên. Độ Kiếp viên mãn
+    qua cửu trọng lôi kiếp mà không có viên này, tiên linh lực nhập thể sẽ xé nát kinh mạch phàm nhân.
+  breakthrough:
+    canh_gioi: 10
+    ti_le: 0.012
+    tam_ma: 45
+- id: item.ngu_canh_chan_tien_tien_linh_bao_an
+  name: Tiên Linh Bảo Ấn
+  type: artifact
+  grade_level: ngu_canh_tien_pham
+  realm: 10
+  element:
+  - neutral
+  shape:
+  - XX
+  - XX
+  price: 4000000
+  description: Bảo ấn của Tiên giới, khắc pháp tắc chi lực thành văn tự tiên gia. Ấn hạ xuống, tiên linh lực khóa
+    chặt một vùng trời đất, kẻ địch như bị cả Tiên giới đè lên vai.
+  skills:
+    ten: Pháp Tắc Tiên Ấn
+    phi: 74
+    hoi: 3
+    uy: 0.8
+    dang: crowd_control
+  passives:
+    phap_luc: 0.4
+    ho_the: 0.24
+- id: item.ngu_canh_chan_tien_chan_tien_phap_tac_kinh
+  name: Chân Tiên Pháp Tắc Kinh
+  type: technique
+  grade_level: ngu_canh_tien_pham
+  realm: 10
+  element:
+  - neutral
+  shape:
+  - XXX
+  - XXX
+  price: 4100000
+  description: 'Kinh của Chân Tiên: đả thông tiên khiếu, chuyển hóa tiên linh lực, lĩnh ngộ pháp tắc chi lực. Luyện
+    kinh này phải qua thiên nhân tam suy — thân suy, tiên suy, khiếu suy.'
+  spiritual_power: 20
+  passives:
+    phap_luc: 0.36
+    toc_do: 2.4
+    khang_tam_ma: 0.3
+- id: item.ngu_canh_chan_tien_thien_nhan_tam_suy_dan
+  name: Thiên Nhân Tam Suy Đan
+  type: pill
+  grade_level: ngu_canh_tien_pham
+  realm: 10
+  price: 3400000
+  description: 'Đan chống thiên nhân tam suy: giữ thân không suy, tiên lực không suy, tiên khiếu không suy. Chân
+    Tiên nào cũng phải chuẩn bị viên này trước kỳ tam suy. Hai nghìn năm tu luyện nhanh thêm bảy phần.'
+  cultivate:
+    canh_gioi: 10
+    toc_do: 0.7
+    nam: 2000

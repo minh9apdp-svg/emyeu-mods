@@ -1,0 +1,18 @@
+# Mod Vạn Thú Ngự Ấn: một vật phẩm phẩm Nghịch Thiên, chiếm 1 ô kinh mạch.
+# Đã đối chiếu với bản game 0.3.5j (docs mod mẫu + bảng CSV 0.3.5j).
+id: van_thu_ngu
+name: Vạn Thú Ngự Ấn
+version: 1.0.1
+api_version: 1
+# Khóa và giá trị trong content/ dùng tên tiếng Anh (docs/api/keys.md của mod mẫu). Giữ dòng này.
+content_keys: en
+author: Ninh
+description: |
+  Một ấn pháp khí phẩm Nghịch Thiên. Hồi máu cho cả đội bằng chiêu Vạn Thú Hồi Xuân Lệnh,
+  mỗi lần thi triển còn hộ giáp cho đồng minh, và mỗi 2 lượt hồi sinh lực cho cả đội.
+  Chỉ chiếm 1 ô kinh mạch. Vật phẩm phẩm Nghịch Thiên gắn cảnh giới Trúc Cơ như các món
+  cùng phẩm của game gốc.
+  Kèm một hub: bấm nút trong bảng Mod để nhận thẳng vật phẩm vào túi đồ.
+
+# Mã JS (hub nhận vật phẩm)
+script: main.js

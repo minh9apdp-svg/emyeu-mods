@@ -1,0 +1,240 @@
+- id: item.tan_tu_di_san_thanh_mang_kiem
+  name: Thanh Mang Kiếm
+  type: artifact
+  grade_level: 2
+  realm: 0
+  element:
+  - wood
+  shape:
+  - XX
+  price: 70
+  description: 'Kiếm vót từ thanh mang trăm năm, lưỡi mỏng như lá cỏ mà chém đá không mẻ. Chủ cũ khắc dưới chuôi:
+    ''Kiếm này theo ta ba mươi năm, chưa từng phụ ai.'''
+  skills:
+    name: Kiếm Trúc Ảnh
+    fee: 1
+    cooldown: 2
+    skill_power: 0.9
+    skill_type: attack
+  passives:
+    phap_luc: 0.02
+- id: item.tan_tu_di_san_tan_tu_nhap_mon_quyet
+  name: Tán Tu Nhập Môn Quyết
+  type: technique
+  grade_level: 2
+  realm: 0
+  element:
+  - wood
+  shape:
+  - XXX
+  price: 70
+  description: Pháp quyết nhập môn do một tán tu vô danh tự viết cho kẻ không tông không phái. Lời lẽ thô vụng,
+    nhưng từng bước đều là đường sống ông ta tự mò ra.
+  spiritual_power: 1.0
+  passives:
+    phap_luc: 0.018
+    toc_do: 0.05
+- id: item.tan_tu_di_san_duong_khi_tan
+  name: Dưỡng Khí Tán
+  type: pill
+  grade_level: 2
+  realm: 0
+  price: 40
+  description: Thuốc bột tán tu tự bào chế, đắng tới mức tê lưỡi. Uống vào linh khí trong kinh mạch ấm lên, tu luyện
+    nhanh thêm một đoạn.
+  cultivate:
+    canh_gioi: 0
+    toc_do: 0.3
+    nam: 10
+- id: item.tan_tu_di_san_han_thuy_cham
+  name: Hàn Thủy Châm
+  type: artifact
+  grade_level: 3
+  realm: 1
+  element:
+  - water
+  shape:
+  - XX
+  price: 270
+  description: Kim châm ngâm trong hàn đàm bảy năm, lạnh tới mức sương kết trên đầu ngón tay. Tán tu dùng nó phá
+    hộ giáp của kẻ mạnh hơn mình.
+  skills:
+    name: Hàn Châm Phá Giáp
+    fee: 2
+    cooldown: 2
+    skill_power: 1.0
+    skill_type: attack
+  passives:
+    phap_luc: 0.04
+- id: item.tan_tu_di_san_ngu_thuy_tan_quyet
+  name: Ngự Thủy Tán Quyết
+  type: technique
+  grade_level: 3
+  realm: 1
+  element:
+  - water
+  shape:
+  - XXX
+  price: 270
+  description: Công pháp ngự thủy của một tán tu chèo đò trên sông lớn. Ông ta nói nước không tranh với ai, nhưng
+    nước mài mòn được cả núi.
+  spiritual_power: 2.5
+  passives:
+    phap_luc: 0.036
+    toc_do: 0.08
+- id: item.tan_tu_di_san_truc_co_du_tan
+  name: Trúc Cơ Dư Tán
+  type: pill
+  grade_level: 3
+  realm: 1
+  price: 160
+  description: Phần thuốc còn thừa sau lần Trúc Cơ của một tán tu, ông ta không nỡ bỏ, gói lại để cho người sau.
+    Dược lực còn nguyên, chỉ thiếu một người dám uống.
+  cultivate:
+    canh_gioi: 1
+    toc_do: 0.3
+    nam: 20
+- id: item.tan_tu_di_san_xich_diem_phien
+  name: Xích Diễm Phiên
+  type: artifact
+  grade_level: 4
+  realm: 2
+  element:
+  - fire
+  shape:
+  - XX
+  price: 1050
+  description: Cờ lửa luyện từ lông yêu điểu, phất một cái lửa đỏ cuộn thành vòng. Chủ cũ là tán tu Kết Đan nổi
+    tiếng một vùng, chết vì tranh một gốc linh dược.
+  skills:
+    name: Xích Diễm Phần Thiên
+    fee: 4
+    cooldown: 2
+    skill_power: 1.1
+    skill_type: attack
+  passives:
+    phap_luc: 0.06
+- id: item.tan_tu_di_san_phan_tam_quyet
+  name: Phần Tâm Quyết
+  type: technique
+  grade_level: 4
+  realm: 2
+  element:
+  - fire
+  shape:
+  - XXX
+  price: 1050
+  description: 'Công pháp hỏa hệ của tán tu lấy tâm hỏa luyện đan, luyện khí, luyện cả đạo tâm. Trang cuối viết:
+    ''Lửa trong lòng tắt thì người cũng tắt.'''
+  spiritual_power: 4.0
+  passives:
+    phap_luc: 0.054
+    toc_do: 0.11
+- id: item.tan_tu_di_san_ket_dan_tan_dan
+  name: Kết Đan Tàn Đan
+  type: pill
+  grade_level: 4
+  realm: 2
+  price: 650
+  description: Viên đan Kết Đan luyện hỏng một nửa, dược lực cuồng bạo không thuần. Tán tu nghèo không có đan tốt,
+    chỉ có thứ này để liều một phen.
+  cultivate:
+    canh_gioi: 2
+    toc_do: 0.3
+    nam: 30
+- id: item.tan_tu_di_san_co_kiem_tan_phien
+  name: Cổ Kiếm Tàn Phiến
+  type: artifact
+  grade_level: 5
+  realm: 3
+  element:
+  - metal
+  shape:
+  - XX
+  price: 3250
+  description: Mảnh vỡ của cổ kiếm Nguyên Anh, kiếm ý chưa tan. Cầm trong tay nghe tiếng kiếm ngân như người xưa
+    vẫn đang múa kiếm đâu đây.
+  skills:
+    name: Tàn Kiếm Quy Tông
+    fee: 7
+    cooldown: 2
+    skill_power: 1.2
+    skill_type: attack
+  passives:
+    phap_luc: 0.09
+- id: item.tan_tu_di_san_kiem_tam_tan_quyet
+  name: Kiếm Tâm Tán Quyết
+  type: technique
+  grade_level: 5
+  realm: 3
+  element:
+  - metal
+  shape:
+  - XXX
+  price: 3250
+  description: 'Kiếm quyết của kiếm tu tán tu cả đời chỉ luyện một chiêu. Ông ta viết: ''Kiếm pháp vạn chiêu không
+    bằng một chiêu luyện vạn lần.'''
+  spiritual_power: 5.5
+  passives:
+    phap_luc: 0.081
+    toc_do: 0.14
+- id: item.tan_tu_di_san_nguyen_anh_duong_than_dan
+  name: Nguyên Anh Dưỡng Thần Đan
+  type: pill
+  grade_level: 5
+  realm: 3
+  price: 2000
+  description: Đan dưỡng nguyên thần của tán tu Nguyên Anh để lại, hương thuốc trăm năm không tan. Uống vào thần
+    thức trong trẻo như mặt gương.
+  cultivate:
+    canh_gioi: 3
+    toc_do: 0.3
+    nam: 40
+- id: item.tan_tu_di_san_huyen_tho_an
+  name: Huyền Thổ Ấn
+  type: artifact
+  grade_level: 6
+  realm: 4
+  element:
+  - earth
+  shape:
+  - XX
+  price: 8650
+  description: Ấn đá đen của tán tu Hóa Thần, nặng như một ngọn núi nhỏ. Ấn rơi xuống đâu, mặt đất nơi đó lún xuống
+    ba thước.
+  skills:
+    name: Huyền Thổ Trấn Sơn
+    fee: 11
+    cooldown: 2
+    skill_power: 1.3
+    skill_type: attack
+  passives:
+    phap_luc: 0.12
+- id: item.tan_tu_di_san_hau_tho_tan_quyet
+  name: Hậu Thổ Tán Quyết
+  type: technique
+  grade_level: 6
+  realm: 4
+  element:
+  - earth
+  shape:
+  - XXX
+  price: 8650
+  description: Công pháp thổ hệ của lão tán tu sống gần ngàn năm. Ông ta nói đất không nói gì, nhưng đất nuôi tất
+    cả, đó mới là đạo lớn.
+  spiritual_power: 7.0
+  passives:
+    phap_luc: 0.108
+    toc_do: 0.17
+- id: item.tan_tu_di_san_hoa_than_tan_dan
+  name: Hóa Thần Tàn Đan
+  type: pill
+  grade_level: 6
+  realm: 4
+  price: 5200
+  description: Viên đan Hóa Thần còn sót lại sau lần xung kích thất bại của một lão tán tu. Dược lực hùng hậu mà
+    bi thương, như cả đời người gói trong một viên thuốc.
+  cultivate:
+    canh_gioi: 4
+    toc_do: 0.3
+    nam: 50

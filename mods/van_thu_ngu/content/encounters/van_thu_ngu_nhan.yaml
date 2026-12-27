@@ -1,0 +1,11 @@
+# Sự kiện nhận Vạn Thú Ngự Ấn: hub mở sự kiện này, bấm Nhận là vật phẩm vào túi đồ.
+# content_keys: en nên kind dùng giá trị tiếng Anh "event" (keys.md: event = su_kien).
+- id: ev.van_thu_ngu_nhan
+  kind: event
+  weight: 0                # không tự xuất hiện, chỉ mở từ hub
+  name: Vạn Thú Ngự Ấn
+  text: "Một chiếc ấn đồng khắc bách thú nằm trước mặt bạn, lá mộc xanh vẫn còn ấm."
+  choices:
+    - text: Nhận
+      effects:
+        - add_item: item.van_thu_ngu_an

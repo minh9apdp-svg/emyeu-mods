@@ -1,0 +1,11 @@
+id: dao_tam_ky
+name: Đạo Tâm Ký
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5j"
+author: emyeu
+description: |
+  Sổ tay tu tiên QoL không đổi luật: nhắc thọ nguyên và tu vi theo trạng thái thật,
+  lời nhắc đạo tâm theo cảnh giới, mục tiêu tự đặt, checklist chuẩn bị đột phá
+  và nhật ký đạo tâm lưu theo từng kiếp. Mở từ nút Mod nổi, mục Đạo Tâm Ký.
+script: main.js

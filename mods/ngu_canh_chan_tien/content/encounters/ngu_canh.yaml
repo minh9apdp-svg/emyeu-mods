@@ -1,0 +1,215 @@
+- id: ev.ngu_canh_chan_tien_hu_khong_liet_phung
+  kind: battle
+  name: Hư không liệt phùng
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 6
+    - 6
+  weight: 2
+  text: Ngoài {dia_danh}, không gian bỗng nứt ra một khe đen dài, gió từ hư không thổi ngược vào mặt. Một con Hư
+    Không Thú thò đầu ra khỏi khe, mắt nhìn ngươi như nhìn con mồi đã định.
+  choices:
+  - text: Nghênh chiến
+    effects:
+    - combat: enemy.ngu_canh_chan_tien_hu_khong_thu
+  - text: Thu liễm khí tức, tránh đi
+    effects:
+    - time: 0.05
+    - log: Ngươi thu liễm toàn bộ khí tức, lặng lẽ vòng qua. Sau lưng, uy áp kia dần tan vào hư không.
+- id: ev.ngu_canh_chan_tien_nguyen_than_xuat_khieu
+  kind: event
+  name: Nguyên thần xuất khiếu
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 6
+    - 6
+  weight: 2
+  text: Đêm tĩnh ở {dia_danh}, thiên địa nguyên khí tụ thành một dòng sáng mỏng. Nguyên thần của ngươi bỗng nhẹ
+    bẫng, như sắp thoát khỏi thân thể mà du ngoạn hư không.
+  choices:
+  - text: Ngồi xuống cảm ngộ cơ duyên
+    effects:
+    - time: 1
+    - cultivation: 6
+    - add_item: item.ngu_canh_chan_tien_than_ngoai_hoa_than_dan
+    - log: Cơ duyên qua đi, trong lòng ngươi sáng thêm một tầng, tay áo còn vương một viên đan dược.
+  - text: Không tham cơ duyên, tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ trời đất rồi đi tiếp. Cơ duyên không cưỡng cầu được.
+- id: ev.ngu_canh_chan_tien_ngu_hanh_chi_kiep
+  kind: battle
+  name: Ngũ hành chi kiếp
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 7
+    - 7
+  weight: 2
+  text: Trên đầu {dia_danh}, ngũ hành nguyên khí bỗng đảo ngược, kim mộc thủy hỏa thổ cùng lúc giáng xuống như một
+    trận kiếp nạn nhỏ. Trong cơn hỗn loạn, một linh thể pháp tắc hiện hình.
+  choices:
+  - text: Nghênh chiến
+    effects:
+    - combat: enemy.ngu_canh_chan_tien_thien_dia_phap_tac_linh
+  - text: Thu liễm khí tức, tránh đi
+    effects:
+    - time: 0.05
+    - log: Ngươi thu liễm toàn bộ khí tức, lặng lẽ vòng qua. Sau lưng, uy áp kia dần tan vào hư không.
+- id: ev.ngu_canh_chan_tien_lao_to_luan_dao
+  kind: event
+  name: Lão tổ luận đạo
+  tags:
+    place:
+    - sect
+    realm:
+    - 7
+    - 7
+  weight: 2
+  text: Một vị lão tổ Hợp Thể ghé qua {dia_danh}, ngồi dưới gốc cây già luận đạo ba ngày. Lời ông ta nói ra, lá
+    cây quanh đó tự xếp thành hình pháp tắc.
+  choices:
+  - text: Ngồi xuống cảm ngộ cơ duyên
+    effects:
+    - time: 1
+    - cultivation: 7
+    - add_item: item.ngu_canh_chan_tien_thien_dia_nguyen_khi_dan
+    - log: Cơ duyên qua đi, trong lòng ngươi sáng thêm một tầng, tay áo còn vương một viên đan dược.
+  - text: Không tham cơ duyên, tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ trời đất rồi đi tiếp. Cơ duyên không cưỡng cầu được.
+- id: ev.ngu_canh_chan_tien_pha_toai_hu_khong
+  kind: battle
+  name: Phá toái hư không
+  tags:
+    place:
+    - ruins
+    realm:
+    - 8
+    - 8
+  weight: 2
+  text: Trong phế tích gần {dia_danh}, hư không mỏng như tờ giấy, thỉnh thoảng lại nứt ra tiếng răng rắc. Một linh
+    thể pháp tắc từ vết nứt bước ra, lôi điện quấn quanh thân.
+  choices:
+  - text: Nghênh chiến
+    effects:
+    - combat: enemy.ngu_canh_chan_tien_phap_tac_chi_linh
+  - text: Thu liễm khí tức, tránh đi
+    effects:
+    - time: 0.05
+    - log: Ngươi thu liễm toàn bộ khí tức, lặng lẽ vòng qua. Sau lưng, uy áp kia dần tan vào hư không.
+- id: ev.ngu_canh_chan_tien_dinh_linh_gioi_co_duyen
+  kind: event
+  name: Cơ duyên đỉnh Linh giới
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 8
+    - 8
+  weight: 2
+  text: Linh mạch ở {dia_danh} bỗng phun trào nguyên khí, trong dòng khí có lẫn một tia pháp tắc chi lực mà chỉ
+    bậc Đại Thừa mới cảm nhận được.
+  choices:
+  - text: Ngồi xuống cảm ngộ cơ duyên
+    effects:
+    - time: 1
+    - cultivation: 8
+    - add_item: item.ngu_canh_chan_tien_co_hoa_nguyen_anh_dan
+    - log: Cơ duyên qua đi, trong lòng ngươi sáng thêm một tầng, tay áo còn vương một viên đan dược.
+  - text: Không tham cơ duyên, tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ trời đất rồi đi tiếp. Cơ duyên không cưỡng cầu được.
+- id: ev.ngu_canh_chan_tien_cuu_trong_loi_kiep_giang
+  kind: battle
+  name: Cửu trọng lôi kiếp giáng
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 9
+    - 9
+  weight: 2
+  text: Mây kiếp tụ trên đầu {dia_danh}, chín tầng lôi điện chồng lên nhau đen kịt. Trong mây, một con Thiên Kiếp
+    Lôi Thú mở mắt, nhìn ngươi như nhìn kẻ sắp độ kiếp.
+  choices:
+  - text: Nghênh chiến
+    effects:
+    - combat: enemy.ngu_canh_chan_tien_thien_kiep_loi_thu
+  - text: Thu liễm khí tức, tránh đi
+    effects:
+    - time: 0.05
+    - log: Ngươi thu liễm toàn bộ khí tức, lặng lẽ vòng qua. Sau lưng, uy áp kia dần tan vào hư không.
+- id: ev.ngu_canh_chan_tien_tan_tien_nguyen_than
+  kind: event
+  name: Nguyên thần tán tiên
+  tags:
+    place:
+    - ruins
+    realm:
+    - 9
+    - 9
+  weight: 2
+  text: Trong phế tích gần {dia_danh}, một nguyên thần mờ ảo ngồi xếp bằng trên bia đá. Đó là tán tiên độ kiếp thất
+    bại, thân thể tan dưới lôi kiếp, nguyên thần còn lưu lại chờ người hữu duyên.
+  choices:
+  - text: Ngồi xuống cảm ngộ cơ duyên
+    effects:
+    - time: 1
+    - cultivation: 9
+    - add_item: item.ngu_canh_chan_tien_tan_tien_nguyen_than_dan
+    - log: Cơ duyên qua đi, trong lòng ngươi sáng thêm một tầng, tay áo còn vương một viên đan dược.
+  - text: Không tham cơ duyên, tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ trời đất rồi đi tiếp. Cơ duyên không cưỡng cầu được.
+- id: ev.ngu_canh_chan_tien_thien_nhan_tam_suy
+  kind: battle
+  name: Thiên nhân tam suy
+  tags:
+    place:
+    - wilderness
+    realm:
+    - 10
+    - 10
+  weight: 2
+  text: Trên bầu trời {dia_danh}, tiên linh lực bỗng trở nên nặng nề, thân thể ngươi như già đi trong chốc lát.
+    Đó là dấu hiệu thiên nhân tam suy — và trong bóng tối, một ma ảnh đang thành hình.
+  choices:
+  - text: Nghênh chiến
+    effects:
+    - combat: enemy.ngu_canh_chan_tien_thien_nhan_tam_suy_ma_anh
+  - text: Thu liễm khí tức, tránh đi
+    effects:
+    - time: 0.05
+    - log: Ngươi thu liễm toàn bộ khí tức, lặng lẽ vòng qua. Sau lưng, uy áp kia dần tan vào hư không.
+- id: ev.ngu_canh_chan_tien_da_thong_tien_khieu
+  kind: event
+  name: Đả thông tiên khiếu
+  tags:
+    place:
+    - spirit_vein
+    realm:
+    - 10
+    - 10
+  weight: 2
+  text: Linh mạch ở {dia_danh} phun ra một tia tiên linh lực hiếm hoi lạc xuống Linh giới. Tiên khiếu trong thân
+    ngươi rung lên, như cánh cửa sắp mở.
+  choices:
+  - text: Ngồi xuống cảm ngộ cơ duyên
+    effects:
+    - time: 1
+    - cultivation: 10
+    - add_item: item.ngu_canh_chan_tien_thien_nhan_tam_suy_dan
+    - log: Cơ duyên qua đi, trong lòng ngươi sáng thêm một tầng, tay áo còn vương một viên đan dược.
+  - text: Không tham cơ duyên, tiếp tục lên đường
+    effects:
+    - time: 0.01
+    - log: Ngươi chắp tay cảm tạ trời đất rồi đi tiếp. Cơ duyên không cưỡng cầu được.

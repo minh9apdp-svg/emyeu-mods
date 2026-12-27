@@ -1,0 +1,172 @@
+- id: enemy.tan_tu_di_san_mo_thu_thanh_lang
+  name: Mộ Thủ Thanh Lang
+  type: demon_beast
+  realm: 0
+  element:
+  - wood
+  skills:
+  - chieu.can_xe
+  agility_stat: 12
+  enemy_rank: elite
+  description: Sói xanh già nằm canh mộ chủ cũ mấy chục năm, lông bạc trắng mà mắt vẫn sáng. Nó không rời mộ nửa
+    bước, ai tới gần cũng bị nó nhìn như kẻ trộm.
+  drops:
+  - spirit_stones: 8
+  - cultivation: 1
+  - rare_drop: item.tan_tu_di_san_thanh_mang_kiem
+- id: enemy.tan_tu_di_san_tan_hon_vo_danh
+  name: Tàn Hồn Vô Danh
+  type: cultivator
+  realm: 0
+  element:
+  - wood
+  skills:
+  - chieu.nhiep_hon
+  agility_stat: 11
+  enemy_rank: elite
+  description: Tàn hồn của tán tu chết ngoài hoang dã, không ai lập bia, không ai nhớ tên. Oán niệm chưa tan khiến
+    nó cứ quanh quẩn nơi mình ngã xuống.
+  drops:
+  - spirit_stones: 8
+  - cultivation: 1
+  - rare_drop: item.tan_tu_di_san_tan_tu_nhap_mon_quyet
+- id: enemy.tan_tu_di_san_han_dam_xa
+  name: Hàn Đàm Xà
+  type: demon_beast
+  realm: 1
+  element:
+  - water
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  agility_stat: 13
+  enemy_rank: elite
+  description: Rắn lớn sống trong hàn đàm nơi tán tu tọa hóa, nuốt linh khí của chủ cũ mấy chục năm mà thành tinh.
+    Nó coi đầm nước này là lãnh địa của mình.
+  drops:
+  - spirit_stones: 30
+  - cultivation: 2
+  - rare_drop: item.tan_tu_di_san_han_thuy_cham
+- id: enemy.tan_tu_di_san_thuy_quy_tan_tu
+  name: Thủy Quỷ Tán Tu
+  type: cultivator
+  realm: 1
+  element:
+  - water
+  skills:
+  - chieu.nhiep_hon
+  - chieu.hai_vu_me_chu
+  agility_stat: 12
+  enemy_rank: elite
+  description: Tán tu chết đuối khi độ kiếp trên mặt sông, hồn không tan, đêm đêm vẫn ngồi trên mặt nước chờ người
+    qua đò.
+  drops:
+  - spirit_stones: 30
+  - cultivation: 2
+  - rare_drop: item.tan_tu_di_san_ngu_thuy_tan_quyet
+- id: enemy.tan_tu_di_san_hoa_dong_thu
+  name: Hỏa Động Thú
+  type: demon_beast
+  realm: 2
+  element:
+  - fire
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 13
+  enemy_rank: elite
+  description: Yêu thú chiếm động phủ của tán tu đã chết, ăn đan dược còn sót trong động mà lớn nhanh bất thường,
+    lông đỏ như than hồng.
+  drops:
+  - spirit_stones: 110
+  - cultivation: 3
+  - rare_drop: item.tan_tu_di_san_xich_diem_phien
+- id: enemy.tan_tu_di_san_dan_si_tan_hon
+  name: Đan Sư Tàn Hồn
+  type: cultivator
+  realm: 2
+  element:
+  - fire
+  skills:
+  - chieu.nhiep_hon
+  - chieu.duoc_huong_me_than
+  agility_stat: 12
+  enemy_rank: elite
+  description: Tàn hồn đan sư chết trong lúc luyện đan, lò nổ, người tan, chỉ còn một tia thần niệm quanh quẩn bên
+    lò thuốc nguội lạnh.
+  drops:
+  - spirit_stones: 110
+  - cultivation: 3
+  - rare_drop: item.tan_tu_di_san_phan_tam_quyet
+- id: enemy.tan_tu_di_san_kiem_trung_thu
+  name: Kiếm Trủng Thú
+  type: demon_beast
+  realm: 3
+  element:
+  - metal
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 14
+  enemy_rank: elite
+  description: Yêu thú sống trong kiếm trủng, ngày ngày mài vuốt lên kiếm gãy, vuốt sắc như kiếm, tính tình cũng
+    sắc như kiếm.
+  drops:
+  - spirit_stones: 400
+  - cultivation: 4
+  - rare_drop: item.tan_tu_di_san_co_kiem_tan_phien
+- id: enemy.tan_tu_di_san_kiem_tu_tan_hon
+  name: Kiếm Tu Tàn Hồn
+  type: cultivator
+  realm: 3
+  element:
+  - metal
+  skills:
+  - chieu.nhiep_hon
+  - chieu.thien_am_chan_hon
+  agility_stat: 13
+  enemy_rank: elite
+  description: Tàn hồn kiếm tu Nguyên Anh, chết mà kiếm ý không tan, hóa thành một bóng người cầm kiếm đứng giữa
+    phế tích, chờ người đủ tư cách rút kiếm.
+  drops:
+  - spirit_stones: 400
+  - cultivation: 4
+  - rare_drop: item.tan_tu_di_san_kiem_tam_tan_quyet
+- id: enemy.tan_tu_di_san_thach_giap_co_thu
+  name: Thạch Giáp Cổ Thú
+  type: demon_beast
+  realm: 4
+  element:
+  - earth
+  skills:
+  - chieu.can_xe
+  - chieu.vo
+  - chieu.yeu_huyet_tai_sinh
+  agility_stat: 15
+  enemy_rank: boss
+  description: Cổ thú giáp đá canh mộ lão tán tu Hóa Thần mấy trăm năm, thân hình như một ngọn đồi nhỏ biết đi,
+    da đá kiếm chém không thủng.
+  drops:
+  - spirit_stones: 1200
+  - cultivation: 5
+  - rare_drop: item.tan_tu_di_san_huyen_tho_an
+- id: enemy.tan_tu_di_san_lao_tan_tu_tan_hon
+  name: Lão Tán Tu Tàn Hồn
+  type: cultivator
+  realm: 4
+  element:
+  - earth
+  skills:
+  - chieu.nhiep_hon
+  - chieu.than_thuc_tran_ap
+  - chieu.linh_vuc
+  agility_stat: 14
+  enemy_rank: boss
+  description: Tàn hồn lão tán tu Hóa Thần, sống gần ngàn năm không tông môn, chết cũng không ai hay. Thần thức
+    còn sót vẫn đủ trấn áp kẻ yếu vía.
+  drops:
+  - spirit_stones: 1200
+  - cultivation: 5
+  - rare_drop: item.tan_tu_di_san_hau_tho_tan_quyet
