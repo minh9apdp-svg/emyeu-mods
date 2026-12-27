@@ -38,63 +38,28 @@
     {
       "id": "thien_menh_nghich_thien",
       "name": "Thiên Mệnh Nghịch Thiên",
-      "version": "2.7.3",
+      "version": "2.8.0",
       "files": [
         {
+          "path": "mods/thien_menh_nghich_thien/main.js",
           "pack": "main.js",
-          "sha256": "80983b0470e69b7bead59d4eef7daf54d0390307d51c18cb1202c24b03dbe667",
-          "parts": [
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part01",
-              "sha256": "eeca9ea9eb1411a4d004ef8be644408d4148f2d6a54d97c083961d67c10b33ed"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part02",
-              "sha256": "9454988ef9773c6ddf318191d96b28675d0092044c37fe72ffb3b96c4616396e"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part03",
-              "sha256": "41fbe178280f4dece94dad678881b09cd0f6b6abe67589977c9aafd66f662269"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part04",
-              "sha256": "c3b12aa3a674837b89d82a1c907b4830d94763fc6b69a17c7499e56d4e53c969"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part05",
-              "sha256": "9337128a2baf876eb051f3498f41e69ee3d633028552210939b5dd875b2d176b"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part06",
-              "sha256": "9b851816734cf437a32ac94e69e35578fa4ffc726d9bf5283543b2e825ed3ee5"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part07",
-              "sha256": "d9508369184958af1e0c3cac7a55e8623a1d27df9e5493483d9f9424c89d01a8"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part08",
-              "sha256": "0c1d8c373f572a9a38fc577e6a5d0306b87c3974ae8c8f52a2fae0cae005d006"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part09",
-              "sha256": "57a22e520a261fe03226b33573c8c3ffbdb8225e53960e125d29f8dca81e94df"
-            },
-            {
-              "path": "mods/thien_menh_nghich_thien/main.js.part10",
-              "sha256": "60952073725ee429c73974382ab3dce29a6fefbba1b833dfef09a110e2ecf880"
-            }
-          ]
+          "sha256": "aaef6a72defec7c2a0eafbdbeb0f046ac817589831ab9c72eae07e82e46efed5"
         },
         {
           "path": "mods/thien_menh_nghich_thien/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "1c38d44fa2da0689f9b7df5d184cbf900a3311fba949896233e3343eda7b0a11"
+          "sha256": "d0a9daa56913863bdaa0733acc04dfedc71f53a14d6b8a22c9c054163e235675"
         }
       ],
-      "desc": "Đại tu endgame của Phạm Lê Hoàng Nam: bảy nhánh Thiên Mệnh, Luyện Hư → Hợp Thể → Độ Kiếp → Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. Sao lưu tiến trình trước khi cài/cập nhật.",
+      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.0 mở rộng content Đại Thừa + nhánh Thư/Giáp.",
       "rules": true,
       "changes": [
+        {
+          "v": "2.8.0",
+          "notes": [
+            "Mở rộng theo thiết kế gốc (emyeu): 10 vật phẩm, 4 địch, 10 sự kiện mới cho Đại Thừa, Độ Kiếp và hai nhánh Thư/Giáp."
+          ]
+        },
         {
           "v": "2.7.3",
           "notes": [

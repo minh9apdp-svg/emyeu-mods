@@ -1,8 +1,8 @@
 id: thien_menh_nghich_thien
 name: "Thiên Mệnh Nghịch Thiên"
-version: "2.7.3"
+version: "2.8.0"
 api_version: 1
 game_version: "0.3.5j"
 author: "Phạm Lê Hoàng Nam & Chat Gpt"
-description: "PUBLIC 2.7.3 — bản vá tương thích VKTT 0.3.5j (guard replaceScreen/modifier, chuẩn hóa đường dẫn addContent); bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. Sao lưu tiến trình trước khi cập nhật."
+description: "PUBLIC 2.8.0 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. Bản 2.8.0 do emyeu mở rộng theo thiết kế gốc: thêm content Đại Thừa, nhánh Vô Tự Thiên Thư/Chiến Thần Giáp và đan chuẩn bị Độ Kiếp. Sao lưu tiến trình trước khi cập nhật."
 script: main.js
