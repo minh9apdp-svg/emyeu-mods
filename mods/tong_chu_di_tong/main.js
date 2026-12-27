@@ -386,9 +386,9 @@
   const STORY_BEATS = [
     null,
     { id: 'ev.tong_chu_di_tong_de_tu_dau', chuong: 'Chương 1 · Đệ tử đầu tiên',
-      muc: 'Đạt Luyện Khí, rồi về sơn môn xem mục Trước mắt: có đứa trẻ dắt nai què tới xin ở lại.' },
+      muc: 'Đạt Luyện Khí, rồi về sơn môn xem mục Trước mắt: có cô bé mười hai tuổi dắt nai què tới xin ở lại.' },
     { id: 'ev.tong_chu_di_tong_de_tu_dau', chuong: 'Chương 1 · Đệ tử đầu tiên',
-      muc: 'Đạt Luyện Khí, rồi về sơn môn xem mục Trước mắt: có đứa trẻ dắt nai què tới xin ở lại.' },
+      muc: 'Đạt Luyện Khí, rồi về sơn môn xem mục Trước mắt: có cô bé mười hai tuổi dắt nai què tới xin ở lại.' },
     { id: 'ev.tong_chu_di_tong_mieu_ky_uc', chuong: 'Chương 2 · Ký ức của linh miêu',
       muc: 'Ấp nở Trứng Linh Miêu để nó cho thấy ký ức đêm diệt môn.' },
     { id: 'ev.tong_chu_di_tong_lan_can', chuong: 'Chương 3 · Tông lân cận dòm ngó',
@@ -487,10 +487,12 @@
     if (oldId && run.npc && run.npc[oldId] && run.npc[oldId].song) return;
     if (!h || typeof h.createNpc !== 'function') return;
     const slot = sectSlot(run) || run.viTri;
-    const gender = h.random() < 0.5 ? 'nam' : 'nu';
+    const gender = 'nu'; // đệ tử đầu tiên cố định nữ 12 tuổi
     const id = h.createNpc({ realm: 0, gender, place: slot, template: 'npc.tre_linh_can' });
     const n = run.npc && run.npc[id];
     if (!n) return;
+    n.gioiTinh = 'nu';
+    n.namSinh = (run.nam || 0) - 12; // tuổi NPC = năm hiện tại - namSinh
     const heList = ['kim', 'moc', 'thuy', 'hoa', 'tho'];
     n.spiritRoot = { pham: 'thien', he: [heList[Math.floor(h.random() * heList.length)]] };
     n.phamChat = 'thien_kieu';
@@ -504,6 +506,7 @@
       const disc = storyTt && storyTt.core['character/disciple'];
       if (disc && typeof disc.takeDisciple === 'function') disc.takeDisciple(ctx, id, true);
     } catch (e) { /* gán tay bên dưới */ }
+    n.gioiTinh = 'nu'; n.namSinh = (run.nam || 0) - 12;
     n.danhPhan = 'de_tu';
     n.namDanhPhan = run.nam || 0;
     n.master = 'player';
@@ -527,7 +530,7 @@
     run.flags[FLAG_DE_TU_ID] = id;
     run.flags[FLAG_DE_TU_TEN] = n.ten || '';
     if (storyMod) storyMod.log('Đệ tử đầu tiên ' + (n.ten || id)
-      + ' (thiên linh căn) đã nhập Vạn Thú Sơn Trang, ghế ' + n.seat
+      + ' (nữ, 12 tuổi, thiên linh căn) đã nhập Vạn Thú Sơn Trang, ghế ' + n.seat
       + ', hảo cảm ' + n.haoCam + '.');
   }
   let storyTt = null;
@@ -560,7 +563,7 @@
       : f.tong_chu_di_tong_story_de_tu_thu
         ? tenDeTu + ' qua ba tháng thử thách bằng đôi tay chai sần; từ đó gọi sơn trang là nhà, gọi ngươi là sư phụ không chút do dự.'
         : f.tong_chu_di_tong_story_de_tu_lo
-          ? 'Đứa trẻ thiên linh căn năm ấy đã rời núi khi không ai mở sơn môn đón nó. Sơn trang vẫn chỉ mình ngươi, và một cơ duyên đã lỡ.'
+          ? 'Cô bé thiên linh căn năm ấy đã rời núi khi không ai mở sơn môn đón nàng. Sơn trang vẫn chỉ mình ngươi, và một cơ duyên đã lỡ.'
           : '';
     return { lc_lua: lua, lc_lan_can: lanCan, lc_gian_te: gianTe, lc_de_tu: deTu };
   }
@@ -573,9 +576,9 @@
   }
   const STORY_CUTS = {
     2: { img: 'img/cot_truyen/chuong2_de_tu.webp', btn: 'Nhận đệ tử',
-      lines: ['Một buổi sớm sương, trước sơn môn có đứa trẻ mồ côi dắt con nai què, áo vải vá chằng vá đụp, mắt sáng như thú hoang.',
+      lines: ['Một buổi sớm sương, trước sơn môn có cô bé mồ côi mười hai tuổi dắt con nai què, áo vải vá chằng vá đụp, mắt sáng như thú hoang.',
         '“Con không có nhà. Thú ở đây không cắn con. Cho con ở lại trông thú, con ăn ít lắm.”',
-        'Ngươi đặt tay lên cổ tay nó trắc linh căn, rồi lặng đi: một hệ thuần khiết, sáng như ngọc. Thiên linh căn, trăm năm khó gặp.',
+        'Ngươi đặt tay lên cổ tay nàng trắc linh căn, rồi lặng đi: một hệ thuần khiết, sáng như ngọc. Thiên linh căn, trăm năm khó gặp.',
         'Lão tông chủ từng nói: tông môn không nằm ở điện đài, nằm ở người còn nhớ nó.'] },
     3: { img: 'img/cot_truyen/chuong3_ky_uc.webp', btn: 'Nhìn vào ký ức',
       lines: ['Mặc Ngọc ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài không giống tiếng mèo.',
@@ -921,14 +924,14 @@
           const years = (run.nam || 0) - (run.flags[FLAG_STORY_NAM] || run.nam || 0);
           if (realm >= 1 && !run.flags[FLAG_DE_TU_HAN]) {
             run.flags[FLAG_DE_TU_HAN] = (run.nam || 0) + 5;
-            mod.log('Đứa trẻ thiên linh căn đã tới sơn môn: sự kiện "Đệ tử đầu tiên" '
+            mod.log('Cô bé thiên linh căn mười hai tuổi đã tới sơn môn: sự kiện "Đệ tử đầu tiên" '
               + 'ở mục Trước mắt, biến mất sau năm ' + run.flags[FLAG_DE_TU_HAN] + '.');
           }
           const han = run.flags[FLAG_DE_TU_HAN];
           if ((han && (run.nam || 0) > han) || (realm < 1 && years >= 15)) {
             run.flags[FLAG_STORY] = 3;
             run.flags.tong_chu_di_tong_story_de_tu_lo = 1;
-            mod.log('Cơ duyên đệ tử đầu tiên đã lỡ: đứa trẻ thiên linh căn rời núi. '
+            mod.log('Cơ duyên đệ tử đầu tiên đã lỡ: cô bé thiên linh căn rời núi. '
               + 'Cốt truyện đi tiếp chương sau.');
           }
         }

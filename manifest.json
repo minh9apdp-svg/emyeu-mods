@@ -325,14 +325,14 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.4.2",
+      "version": "2.4.3",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, cutscene tranh từng chương, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "db7e36dc9921e4d90c1b019bc5bf1daf516e77c804c4148868560f2ddd88d0a2"
+          "sha256": "810ccc74169185da4cf936d694845b065d6e641bb44957f20d6c4d1a6de5bb57"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
@@ -362,7 +362,7 @@
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong2_de_tu.webp",
           "pack": "img/cot_truyen/chuong2_de_tu.webp",
-          "sha256": "84039afc64c3a231c59cf5b065a1692f0d40f186c341811856d7a2881c01a883"
+          "sha256": "9fb65e2f548ecc58b25053fe6b023343fb498536f9f92bba77e6dd3c324405e6"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong3_ky_uc.webp",
@@ -427,15 +427,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "af8290736be6f03d6dff5c452dd016b72134868ca89ff2dc2eb612b1cb90bfa3"
+          "sha256": "4829a4b20a3df44ed8684950651eeb3eb3333719028f4122af0393982ac4cbf7"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "178ef11b8a347c923ebff63e4088eefe68f683778d462f94b818b05d443caaf3"
+          "sha256": "67207014ecb390612e9a9310d091dd5694ac954b408b71e01e45d123527c4f10"
         }
       ],
       "changes": [
+        {
+          "v": "2.4.3",
+          "notes": [
+            "Đệ tử đầu tiên cố định nữ 12 tuổi, tranh chương đệ tử vẽ lại."
+          ]
+        },
         {
           "v": "2.4.2",
           "notes": [
