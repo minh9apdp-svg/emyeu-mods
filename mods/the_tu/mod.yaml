@@ -1,0 +1,37 @@
+id: the_tu
+name: Thể Tu
+version: 1.2.0
+api_version: 1
+author: Kyori
+description: |
+  Mod hỗ trợ lối chơi Thể Tu: ưu tiên Thiên linh căn hệ Thổ và thể chất Thiết Cốt khi tạo nhân vật,
+  trang bị khởi đầu, luyện thể qua chiến đấu và tùy chọn cân bằng sức mạnh Thể Tu.
+
+options:
+  - key: thuong_chien_dau
+    label: Luyện thể qua chiến đấu
+    hint: "Thắng: Căn cốt +10, Thân pháp +10. Thua: Căn cốt +10. Bỏ chạy: Thân pháp +10."
+    type: bool
+    default: true
+  - key: trang_bi_khoi_dau
+    label: Trang bị khởi đầu
+    hint: Nhận Thiết Bố Sam và một cặp Ngưu Bì Hộ Uyển khi bắt đầu kiếp mới.
+    type: bool
+    default: true
+  - key: can_bang_the_tu
+    label: Cân bằng Thể Tu
+    hint: Buff mạnh lối chơi Thể Tu (Khoá Tỉ thí)
+    type: bool
+    default: false
+  - key: thien_linh_can_tho
+    label: Thiên linh căn hệ Thổ
+    hint: Tăng mạnh trọng số Thiên linh căn và ưu tiên hệ Thổ (có thể Tắt sau khi tạo nhân vật)
+    type: bool
+    default: false
+  - key: thiet_cot
+    label: Thể chất Thiết Cốt
+    hint: Tăng mạnh trọng số Thiết cốt (có thể Tắt sau khi tạo nhân vật)
+    type: bool
+    default: false
+
+script: main.js
