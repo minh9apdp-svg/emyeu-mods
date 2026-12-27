@@ -1,0 +1,11 @@
+id: chan_linh_khac
+name: Chân Linh Khắc
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5k"
+author: emyeu
+description: |
+  Thêm 8 dòng khắc mới vào chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo,
+  Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ, Tầm nhìn.
+  Khắc bằng điểm luân hồi như các dòng gốc, hiệu lực mọi kiếp sau.
+script: main.js

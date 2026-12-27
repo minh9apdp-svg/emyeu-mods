@@ -1,0 +1,81 @@
+- id: mo_khoa.chan_linh_khac.khi_van
+  ten: Khí vận
+  nhom: can_cot
+  mo_ta: Chân linh mang theo một sợi khí vận không tan. Chỉ số Khí vận cao thêm ở mọi kiếp.
+  nac:
+    - { gia: 30, mo_ta: "Khí vận +1" }
+    - { gia: 90, mo_ta: "Khí vận +2" }
+    - { gia: 200, mo_ta: "Khí vận +3" }
+  loi: "Lão Đò nheo mắt nhìn sợi chỉ đỏ quấn quanh hồn ngươi: \"Cái này ta không gỡ được. Thôi, cứ mang theo mà đi.\""
+
+- id: mo_khoa.chan_linh_khac.ngo_dao
+  ten: Ngộ đạo
+  nhom: can_cot
+  mo_ta: Đạo lý đã ngộ ở kiếp trước, kiếp sau chỉ cần chạm nhẹ là nhớ. Chỉ số Ngộ tính cao thêm ở mọi kiếp.
+  nac:
+    - { gia: 40, mo_ta: "Ngộ tính +1" }
+    - { gia: 120, mo_ta: "Ngộ tính +2" }
+    - { gia: 260, mo_ta: "Ngộ tính +3" }
+  loi: "Lão Đò gõ nhẹ lên trán ngươi: \"Chữ đã khắc vào hồn thì canh Mạnh Bà cũng chỉ làm mờ, không xoá nổi.\""
+
+- id: mo_khoa.chan_linh_khac.than_thuc
+  ten: Thần thức
+  nhom: can_cot
+  mo_ta: Thần thức rèn qua nhiều kiếp không còn mỏng như giấy. Chỉ số Thần thức cao thêm ở mọi kiếp.
+  nac:
+    - { gia: 30, mo_ta: "Thần thức +1" }
+    - { gia: 90, mo_ta: "Thần thức +2" }
+    - { gia: 200, mo_ta: "Thần thức +3" }
+  loi: "Lão Đò hạ giọng: \"Sông này sâu lắm. Hồn nào nhìn thấu đáy sông, kiếp sau mắt cũng sáng hơn người.\""
+
+- id: mo_khoa.chan_linh_khac.thuong_duyen
+  ten: Thương duyên
+  nhom: can_cot
+  mo_ta: Kiếp trước buôn bán có tín, kiếp sau người ta vẫn muốn nhường ngươi một phần. Mua rẻ hơn, bán được giá hơn.
+  nac:
+    - { gia: 25, mo_ta: "Mua -3%, bán +3%" }
+    - { gia: 70, mo_ta: "Mua -6%, bán +6%" }
+    - { gia: 160, mo_ta: "Mua -10%, bán +10%" }
+  loi: "Lão Đò cười khục khục: \"Qua sông bao nhiêu chuyến, ngươi là kẻ duy nhất ta không nỡ lấy đủ tiền đò.\""
+
+- id: mo_khoa.chan_linh_khac.phuc_duyen
+  ten: Phúc duyên
+  nhom: can_cot
+  mo_ta: Phúc đức tích qua nhiều kiếp. Vật phẩm hiếm rơi ra dễ hơn.
+  nac:
+    - { gia: 35, mo_ta: "Tỉ lệ rơi vật hiếm +10%" }
+    - { gia: 100, mo_ta: "Tỉ lệ rơi vật hiếm +20%" }
+    - { gia: 220, mo_ta: "Tỉ lệ rơi vật hiếm +35%" }
+  loi: "Lão Đò vớt một chiếc lá vàng trôi trên mặt sông, đặt vào tay ngươi: \"Của trời cho, đừng hỏi vì sao.\""
+
+- id: mo_khoa.chan_linh_khac.chien_y
+  ten: Chiến ý
+  nhom: can_cot
+  mo_ta: Kẻ từng trúc cơ, sát khí đã ngấm vào hồn. Sát thương gây ra cao thêm ở mọi kiếp.
+  nac:
+    - { gia: 40, mo_ta: "Sát thương +3%" }
+    - { gia: 110, mo_ta: "Sát thương +6%" }
+    - { gia: 240, mo_ta: "Sát thương +10%" }
+  loi: "Lão Đò nhìn vết sẹo mờ trên chân linh ngươi: \"Đánh nhau nhiều quá rồi. Kiếp sau tay sẽ tự biết đường.\""
+  goi_y: Phải từng trúc cơ.
+  can: thanh_tuu.canh_gioi.truc_co
+
+- id: mo_khoa.chan_linh_khac.thu_nghe
+  ten: Thủ nghệ
+  nhom: can_cot
+  mo_ta: Tay nghề kiếp trước còn trong đầu ngón tay. Luyện chế ít hỏng hơn, dễ ra mẻ tốt hơn.
+  nac:
+    - { gia: 45, mo_ta: "Một phần mẻ hỏng chuyển thành mẻ tốt" }
+    - { gia: 130, mo_ta: "Phần mẻ hỏng chuyển thành mẻ tốt nhiều hơn" }
+    - { gia: 280, mo_ta: "Phần mẻ hỏng chuyển thành mẻ tốt nhiều nhất" }
+  loi: "Lão Đò xoa hai bàn tay chai sạn: \"Nghề gì cũng vậy, làm đủ lâu thì tay tự nhớ, đầu không cần nhớ.\""
+
+- id: mo_khoa.chan_linh_khac.tam_nhin
+  ten: Tầm nhìn
+  nhom: can_cot
+  mo_ta: Mắt hồn đã quen nhìn xuyên sương sông Vong Xuyên. Sương mù quanh nơi đứng tan rộng hơn.
+  nac:
+    - { gia: 15, mo_ta: "Tầm nhìn qua sương +8" }
+    - { gia: 45, mo_ta: "Tầm nhìn qua sương +16" }
+    - { gia: 110, mo_ta: "Tầm nhìn qua sương +28" }
+  loi: "Lão Đò chỉ về phía bờ bên kia mờ mịt: \"Nhìn lâu rồi thì sương cũng mỏng đi.\""
