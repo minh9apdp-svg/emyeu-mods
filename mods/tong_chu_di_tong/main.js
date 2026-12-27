@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.1.2 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.1.3 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -232,6 +232,60 @@
     return SECT_NAME;
   }
 
+
+  // Gỡ nhân vật kiếp mới khỏi mọi thế lực cũ trước khi lập sơn trang.
+  // Thế giới sống giữ ghế PLAYER_SEAT ('player') trong factionSeats và
+  // tongMon/mon_phai qua các kiếp: tông người chơi tự lập kiếp trước
+  // (ví dụ Thái Long Phái) vẫn trỏ ghế Trưởng lão vào nhân vật mới.
+  // Chỉ gỡ nhân vật khỏi tông cũ — tông cũ sống tiếp với NPC, ghế trống
+  // ghi { resumeYear } để chuỗi người ảo nối lại theo luật gốc.
+  function detachFromOldFactions(tt, mod, ctx, run) {
+    const nameOf = (key) => {
+      const ov = (run.factionOverlay || {})[key];
+      return (ov && ov.name) || key;
+    };
+    let detached = false;
+    const ranks = ['Tạp dịch', 'Ngoại môn', 'Nội môn', 'Chân truyền', 'Trưởng lão'];
+    if (run.tongMon) {
+      mod.log('Vào kiếp còn dính tông cũ: ' + nameOf(run.tongMon.slot)
+        + ' (slot ' + run.tongMon.slot + ', bậc '
+        + (ranks[run.tongMon.capBac] || run.tongMon.capBac) + '). Đang gỡ…');
+      try {
+        const tm = tt.core['progress/tong_mon'];
+        if (tm && typeof tm.roiMonPhai === 'function') tm.roiMonPhai(ctx, true);
+      } catch (e) { mod.log('roiMonPhai lỗi: ' + e.message); }
+      if (run.tongMon) delete run.tongMon;
+      detached = true;
+    }
+    if (run.flags && run.flags.mon_phai) {
+      mod.log('Gỡ cờ mon_phai cũ: ' + run.flags.mon_phai + '.');
+      delete run.flags.mon_phai;
+    }
+    let seats = 0;
+    const fs = run.factionSeats || {};
+    for (const key of Object.keys(fs)) {
+      const table = fs[key] || {};
+      for (const seat of Object.keys(table)) {
+        if (table[seat] === 'player') {
+          table[seat] = { resumeYear: run.nam || 0 };
+          seats++;
+          mod.log('Gỡ ghế ' + seat + ' của người chơi tại ' + nameOf(key)
+            + ' (khóa ' + key + '); tông cũ sống tiếp, ghế chờ người khác lấp.');
+        }
+      }
+    }
+    // Quyền quản lý thế lực cũ (admin = người chơi đứng đầu) cũng gỡ,
+    // để chỉ còn ghế tông chủ sơn trang mới sau khi lập.
+    if (run.admin) {
+      for (const key of Object.keys(run.admin)) {
+        mod.log('Gỡ quyền quản lý thế lực cũ: ' + nameOf(key) + ' (khóa ' + key + ').');
+        delete run.admin[key];
+      }
+    }
+    if (!seats && !detached) mod.log('Kiểm tra quan hệ cũ: nhân vật sạch, không dính thế lực nào.');
+    return seats;
+  }
+
   function grantSeal(tt, mod, env, meta, run) {
     if (run.flags[FLAG_SEAL]) return;
     const ctx = makeCtx(tt, env, meta, run);
@@ -255,6 +309,7 @@
       if (!run.flags[FLAG_SECT]) {
         // Lưới đỡ: sơn trang kiếp trước còn sót thì xóa sạch, lập mới tinh.
         const ctx = makeCtx(tt, env, meta, run);
+        detachFromOldFactions(tt, mod, ctx, run);
         if (deleteOwnSects(tt, mod, ctx, run) > 0) {
           mod.log('Sơn trang kiếp trước đã tan theo chủ cũ; lập lại từ đầu.');
         }
@@ -274,7 +329,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.1.2',
+    version: '2.1.3',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
