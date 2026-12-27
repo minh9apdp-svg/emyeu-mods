@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 08:30",
+  "updated": "2026-12-27 08:45",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.16.0",
+      "version": "2.17.0",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -368,6 +368,11 @@
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
           "pack": "content/player/tong_chu_di_tong.yaml",
           "sha256": "a3cc8ac9ee3cfbfdd55dfecbce91ac644af17214b183897af4cce4038600afdf"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
+          "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
+          "sha256": "6e7190b7242b419ea9fec1eb445427b2e0864acd871e0dbcb90747e4f241c008"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
@@ -455,36 +460,6 @@
           "sha256": "5210fb24a8fa109ac496168c61ca61d4b7feef5513a84829d6026f680eeba007"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-          "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-          "sha256": "20abc3b8d5351852d9501829166809d31edd5388aa488dc247e2a7a4ba3dc305"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
-          "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
-          "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
-          "pack": "img/vat/van_thu_ngu_an.webp",
-          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/main.js",
-          "pack": "main.js",
-          "sha256": "0028a1c09709b07b836da811ec8e87e65509b9bb6cd6fc6b44cf2c6fc6667feb"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/mod.yaml",
-          "pack": "mod.yaml",
-          "sha256": "543730202b24972196c15a6bd49c4f34bb5ba9b8f15f7e3bc30d2a63f3a2504d"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
-          "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
-          "sha256": "6e7190b7242b419ea9fec1eb445427b2e0864acd871e0dbcb90747e4f241c008"
-        },
-        {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
           "pack": "img/ky_lan/chan_dung_cap1.webp",
           "sha256": "5847705c41a144585c9537dd25bcfb4999df882c3f3bbcaef1489790b0df57ef"
@@ -515,69 +490,39 @@
           "sha256": "ece440a912c5e57a9f3d9574a232706dd5125bad86a82b387e08d2fc5f6c0ce3"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_1.webp",
-          "sha256": "f27e08c757a62e9b34f808712112f33502381a9df3fdb4d5dcd98ed398c7b29b"
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "sha256": "20abc3b8d5351852d9501829166809d31edd5388aa488dc247e2a7a4ba3dc305"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_2.webp",
-          "sha256": "7fd125cd56b689ff82b7edb9f3ab9ca9bedcc5f3a41386333ea8a0672e216298"
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_3.webp",
-          "sha256": "2153b3a45eb47a4006a185e178fcd28ef0c4d556fbc21d918fec6a85ef689a3d"
+          "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
+          "pack": "img/vat/van_thu_ngu_an.webp",
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_4.webp",
-          "sha256": "06eb43b1e1b51f09e39f2128fc6874d1fa2395253db0251d2947e6e997c52a20"
+          "path": "mods/tong_chu_di_tong/main.js",
+          "pack": "main.js",
+          "sha256": "79d140376b682d9e84ab71b6a764c7eaaaff58e81a0956275ff4d56b8752618d"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_1.mp4",
-          "sha256": "1ffa984eaa68ece718e5d4c6301cfd532ca86305cd209b1fa44d2f30866491f3"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_2.mp4",
-          "sha256": "1d5717f2d04e9990fd858e4ce06dee4af2d1b8c378b1c3f3e6e87737afcc88c6"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_3.mp4",
-          "sha256": "f30ed1299bc8d0c984e357d3188933bfbbc7b0e75cd07beabcb51deb1f624487"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/mo_dau_4.mp4",
-          "sha256": "cf62025b2d5824408df034c14046f9a98ff4ce5eff047fb8cf72bb5a536d2379"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_1.mp3",
-          "pack": "audio/thuyet_minh_1.mp3",
-          "sha256": "934e4f3f237c2aa4c07b3f00019582bd3902e901b3b57b7cd354316e41a48083"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_2.mp3",
-          "pack": "audio/thuyet_minh_2.mp3",
-          "sha256": "fe51b3ad69952cfef5b1637d30baeb2a6d03507fb2e7b7ca9c59c06377562c24"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_3.mp3",
-          "pack": "audio/thuyet_minh_3.mp3",
-          "sha256": "2978608b4e7e15be40209cc7021670811c31abbf1ee900255c98da4b61ed7799"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_4.mp3",
-          "pack": "audio/thuyet_minh_4.mp3",
-          "sha256": "d3b7f1861170425bdd2e2d3db126addb79aa5d9b0f2848527cbde35b2050139b"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_5.mp3",
-          "pack": "audio/thuyet_minh_5.mp3",
-          "sha256": "f96f8ee0ed5ba7f2990b96ad997d7e4d131d7c03dc8d68bf525bdcbfafd6df79"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/audio/thuyet_minh_6.mp3",
-          "pack": "audio/thuyet_minh_6.mp3",
-          "sha256": "70eb33de1668c0fc8685065eaaddeeafec400e765e6317137d168686981320e5"
+          "path": "mods/tong_chu_di_tong/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "23f1120e3a16dc01810cbed89c626f49767b10e4f355dfa7317027ed7bc2a521"
         }
       ],
       "changes": [
+        {
+          "v": "2.17.0",
+          "notes": [
+            "Cutscene mở đầu ghép thành một video duy nhất lồng tiếng thuyết minh giọng trầm buồn, chữ in sẵn lên tranh hiện dần theo lời đọc.",
+            "Video nhúng thẳng trong main.js: hết lỗi tranh/video/thuyết minh rời không tải được, chỉ load một file."
+          ]
+        },
         {
           "v": "2.16.0",
           "notes": [
