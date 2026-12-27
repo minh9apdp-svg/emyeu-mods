@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.0.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.0.1 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -8,11 +8,13 @@
 //   { name: 'Vạn Thú Sơn Trang', invite: [] }): tông môn mới hoàn toàn
 //   (lớp phủ origin 'player', đời FOUND_P, người chơi ngồi leader.0, quản lý
 //   createAdmin, kho khởi đầu theo luật gốc), không kế thừa tông cũ nào.
-// - Chỉ riêng lúc khởi tạo này, tạm hạ các hằng cân bằng lập tông
-//   (FOUND_REALM, FOUND_GAP, FOUND_COST.wild, FOUND_YEARS.wild) bằng
-//   mod.setBalance rồi khôi phục ngay sau khi gọi, để không cần Nguyên Anh,
-//   không tốn linh thạch/năm dựng; xuất thân khác và lần lập tông thường
-//   không bị ảnh hưởng.
+// - Bỏ điều kiện lập tông chỉ cho lần khởi tạo này (setBalance chỉ dùng
+//   được ở pha boot nên không dùng): bọc core/admin/found.foundBlock và
+//   canFoundSect bằng cờ nội bộ dangLapSonTrang — cờ bật mới trả không
+//   chặn (bỏ Nguyên Anh, khoảng cách, vị trí, linh thạch), ngoài ra gọi
+//   hàm gốc nguyên trạng. Chi phí/năm dựng: tạm hạ FOUND_COST.wild và
+//   FOUND_YEARS.wild trong bảng cân bằng rồi khôi phục, kèm hoàn lại mọi
+//   linh thạch bị trừ và trừ tuổi đã trôi nếu bảng bị đóng băng.
 // - Vạn Thú Ngự Ấn (gộp từ mod van_thu_ngu, giữ nguyên id/hiệu ứng) trao
 //   thẳng vào túi người chơi qua applyEffects add_item: bảo vật cá nhân của
 //   tông chủ, không vào kho tông môn, không cấp đệ tử, cờ sở hữu lưu trong
@@ -27,6 +29,7 @@
   const LS_KEY = 'tong_chu_di_tong:dam-bao';
   const FLAG_SECT = 'tong_chu_di_tong_sect';
   const FLAG_SEAL = 'tong_chu_di_tong_an';
+  let dangLapSonTrang = false; // cờ bỏ chặn lập tông, chỉ bật lúc khởi tạo sơn trang
 
   const guaranteeOn = () => {
     try { return localStorage.getItem(LS_KEY) === '1'; } catch (e) { return false; }
@@ -51,25 +54,38 @@
     const found = tt.core['admin/found'];
     const bal = tt.core['balance/admin'] || {};
     const ctx = makeCtx(tt, env, meta, run);
-    const saved = {
-      'admin.FOUND_REALM': bal.FOUND_REALM,
-      'admin.FOUND_GAP': bal.FOUND_GAP,
-      'admin.FOUND_COST.wild': bal.FOUND_COST && bal.FOUND_COST.wild,
-      'admin.FOUND_YEARS.wild': bal.FOUND_YEARS && bal.FOUND_YEARS.wild,
-    };
+    const nv = run.nhanVat;
+    const stonesBefore = nv.linhThach || 0;
+    const tuoiBefore = nv.tuoi || 0;
+    // Tạm hạ chi phí/năm dựng đường wild (khôi phục ngay sau); nếu bảng
+    // cân bằng bị đóng băng thì phần hoàn linh thạch/tuổi bên dưới đỡ.
+    const costTbl = bal.FOUND_COST || null;
+    const yearsTbl = bal.FOUND_YEARS || null;
+    const costOld = costTbl ? costTbl.wild : undefined;
+    const yearsOld = yearsTbl ? yearsTbl.wild : undefined;
     let result;
+    dangLapSonTrang = true;
     try {
-      mod.setBalance({
-        'admin.FOUND_REALM': 0,
-        'admin.FOUND_GAP': 0,
-        'admin.FOUND_COST.wild': 0,
-        'admin.FOUND_YEARS.wild': 0,
-      });
+      try { if (costTbl) costTbl.wild = 0; } catch (e) { /* đóng băng */ }
+      try { if (yearsTbl) yearsTbl.wild = 0; } catch (e) { /* đóng băng */ }
+      // Đủ linh thạch cho tổng lập tông để hàm gốc không trừ âm.
+      try {
+        const total = typeof found.foundTotal === 'function' ? found.foundTotal('wild') : 0;
+        if (total > (nv.linhThach || 0)) {
+          tt.core['kernel/effects'].addStones(ctx, total - (nv.linhThach || 0));
+        }
+      } catch (e) { /* foundBlock đã được bỏ chặn, cứ gọi tiếp */ }
       result = found.foundPlayerSect(ctx, 'wild', { name: SECT_NAME, invite: [] });
     } finally {
-      const restore = {};
-      for (const [k, v] of Object.entries(saved)) if (v !== undefined) restore[k] = v;
-      try { mod.setBalance(restore); } catch (e) { mod.log('Khôi phục cân bằng lập tông lỗi: ' + e.message); }
+      dangLapSonTrang = false;
+      try { if (costTbl && costOld !== undefined) costTbl.wild = costOld; } catch (e) { /* bỏ qua */ }
+      try { if (yearsTbl && yearsOld !== undefined) yearsTbl.wild = yearsOld; } catch (e) { /* bỏ qua */ }
+      // Hoàn linh thạch đã bị trừ và tuổi đã trôi trong lúc dựng.
+      try {
+        const spent = stonesBefore - (nv.linhThach || 0);
+        if (spent > 0) tt.core['kernel/effects'].addStones(ctx, spent);
+      } catch (e) { mod.log('Hoàn linh thạch lập tông lỗi: ' + e.message); }
+      if ((nv.tuoi || 0) > tuoiBefore) nv.tuoi = tuoiBefore;
     }
     if (result && result.key) {
       run.flags[FLAG_SECT] = result.key;
@@ -91,16 +107,29 @@
   function initLife(tt, mod, env, meta, run) {
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
     run.flags = run.flags || {};
-    if (!run.flags[FLAG_SECT]) foundSect(tt, mod, env, meta, run);
-    grantSeal(tt, mod, env, meta, run);
+    try {
+      if (!run.flags[FLAG_SECT]) foundSect(tt, mod, env, meta, run);
+    } catch (e) {
+      mod.log('Lập ' + SECT_NAME + ' lỗi: ' + e.message);
+    } finally {
+      // Ấn trao độc lập: lập tông lỗi vẫn nhận Ấn đúng 1 lần.
+      try { grantSeal(tt, mod, env, meta, run); }
+      catch (e) { mod.log('Trao Vạn Thú Ngự Ấn lỗi: ' + e.message); }
+    }
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.0.0',
+    version: '2.0.1',
     overrides: [ITEM_ID],
     boot(tt, mod) {
+      // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
+      // trang); ngoài ra gọi hàm gốc nguyên trạng.
+      mod.patch('core/admin/found', 'foundBlock', (goc) => (ctx, route, skipCost) =>
+        dangLapSonTrang ? undefined : goc(ctx, route, skipCost));
+      mod.patch('core/admin/found', 'canFoundSect', (goc) => (ctx, route) =>
+        dangLapSonTrang ? true : goc(ctx, route));
       mod.patch('core/kernel/run', 'createRun', (goc) => (env, meta, opts) => {
         let o = opts || {};
         if (guaranteeOn() && !o.fromCode) {
@@ -139,7 +168,7 @@
               + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> trong túi đồ.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
               + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
-              + 'Đã gộp sẵn Vạn Thú Ngự Ấn, không cần bật mod Vạn Thú Ngự Ấn riêng.</p>';
+              + 'Đã gộp sẵn Vạn Thú Ngự Ấn — hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm.</p>';
             const label = document.createElement('label');
             label.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600';
             const input = document.createElement('input');

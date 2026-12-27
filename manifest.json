@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 04:32",
+  "updated": "2026-12-27 04:38",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -347,15 +347,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "34ef257b83dca54e9498ef8155ad60bb5086170ed9463dee51577880de94d3a4"
+          "sha256": "550eda5592190974d5bd41fb11f92b6e73573d37a3cb40100b1fa22e5340d942"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "55d0278ca7f43b31c2d0dfd5738ca5c0ec6472784f3ca69e9f11da2d9906301c"
+          "sha256": "cf3d0e6ed02967eb3fa0330a22aef68ffec084ee5306eb335ca4f35b16bdb447"
         }
       ],
       "changes": [
+        {
+          "v": "2.0.1",
+          "notes": [
+            "Bỏ setBalance ngoài pha boot: bọc foundBlock/canFoundSect bằng cờ nội bộ để lập Vạn Thú Sơn Trang không cần Nguyên Anh/chi phí.",
+            "Trao Vạn Thú Ngự Ấn độc lập, lập tông lỗi vẫn nhận Ấn.",
+            "Hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm."
+          ]
+        },
         {
           "v": "2.0.0",
           "notes": [
