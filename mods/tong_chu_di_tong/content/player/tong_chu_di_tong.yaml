@@ -1,0 +1,12 @@
+- id: origin.tong_chu_di_tong_tong_chu
+  ten: Tông chủ di tông
+  mo_ta: "Sinh ra nơi sơn môn đã thành phế tích giữa rừng sâu. Tông môn diệt vong từ đời trước, chỉ còn bia đá, nền điện cũ và một lời dặn: có ngày dựng lại sơn môn."
+  birth:
+    father: { job: "thủ lăng tông môn cũ" }
+    mother: {}
+    siblings: [0, 1]
+  khoi_dau:
+    - stat: { than_thuc: 2 }
+    - stat: { khi_van: 1 }
+  xuat_phat_theo: { loai: [rung] }
+  trong_so: 0.5

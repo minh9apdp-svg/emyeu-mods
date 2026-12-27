@@ -1,0 +1,12 @@
+id: tong_chu_di_tong
+name: Tông chủ di tông
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5k"
+author: emyeu
+description: |
+  Xuất thân mới "Tông chủ di tông": bắt đầu tại phế tích một tông môn đã
+  diệt vong giữa rừng, lập lại tông môn bằng cơ chế lập tông gốc (đường
+  phế tích). Xuất thân tham gia pool bốc ngẫu nhiên như xuất thân gốc.
+  Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
+script: main.js

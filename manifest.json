@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 03:05",
+  "updated": "2026-12-27 04:19",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -318,6 +318,38 @@
           "v": "1.0.0",
           "notes": [
             "Bản đầu: 8 dòng khắc mới ở Bến Vong Xuyên."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tong_chu_di_tong",
+      "name": "Tông chủ di tông",
+      "version": "1.0.0",
+      "desc": "Xuất thân bắt đầu tại phế tích tông môn giữa rừng, lập lại sơn môn bằng cơ chế lập tông gốc. Có công tắc đảm bảo nhận xuất thân.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
+          "pack": "content/player/tong_chu_di_tong.yaml",
+          "sha256": "a80592831cba2182954eb749cb07d4170f54f543ff5385c0aeaee92121a91090"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/main.js",
+          "pack": "main.js",
+          "sha256": "ab75fccba2e3b0ba74ebe071bef8c5bf0d935cff020ac1b741a9583d92614a4f"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "1f39a1a9f1dbad75a6e01dc25e1a20b209b08ef73d0dcf65c84e29d55d04eaf8"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.0.0",
+          "notes": [
+            "Bản đầu: xuất thân Tông chủ di tông + công tắc đảm bảo."
           ]
         }
       ]
