@@ -11,7 +11,9 @@
   mo_ta: Tộc kỳ lân thánh huyết chỉ còn một huyết mạch, phong trong núm kỳ lân của Vạn Thú Ngự Ấn, bản mệnh đồng sinh cùng tông chủ Vạn Thú Sơn Trang. Không ăn sinh vật sống, dấu chân qua đâu cỏ ngọc mọc theo đó.
   dong:
     thanh_huyet:
-      ten: Thánh Huyết
+      ten: Nhân Đức Thánh Huyết
+      dac_tinh: [hoi_sinh]
       net:
         - { on: battleStart, do: shield, ratio: 0.08 }
         - { on: turnStart, do: heal, to: owner, ratio: 0.02 }
+        - { on: ownerStruck, chance: 0.5, do: shield, to: owner, ratio: 0.05 }

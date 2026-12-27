@@ -43,3 +43,14 @@
   body: true
   pierce: 0.3
   bonusIf: { when: { targetHpBelow: 0.4 }, add: 0.35 }
+- id: chieu.tong_chu_di_tong_tuong_thuy_nhan_duc
+  ten: Tường Thụy Nhân Đức
+  dang: hoi_phuc
+  uy: 0.85
+  hoi: 5
+  he: moc
+  scope: allies
+  effects:
+    - { kind: regen, turns: 3, chance: 1, ratio: 0.35 }
+    - { kind: cleanse, chance: 1 }
+    - { kind: haste, turns: 1, chance: 1 }

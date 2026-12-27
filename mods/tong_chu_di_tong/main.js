@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.8.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.10.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -46,22 +46,22 @@
   const FLAG_KY_LAN = 'tong_chu_di_tong_ky_lan_id';
   const KY_LAN_TIERS = [
     { template: 'enemy.tong_chu_di_tong_an_tam_au_lan', ten: 'Thánh Huyết Ấu Lân', canh: 'Phàm Nhân', img: 'img/ky_lan/cap1.webp', skillSlots: 2, traitSlots: 1,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.can_xe'],
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Trứng nứt, thánh huyết ấu lân bước ra, ấn văn mờ sáng trên trán. Từ nay nó là bản mệnh linh thú của ngươi, ngươi lên cảnh giới nào nó theo cảnh giới ấy.' },
-    { template: 'enemy.tong_chu_di_tong_thanh_ngoc_ky_lan', ten: 'Thanh Ngọc Linh Lân', canh: 'Luyện Khí', img: 'img/ky_lan/cap2.webp', skillSlots: 2, traitSlots: 1,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the'],
+    { template: 'enemy.tong_chu_di_tong_thanh_ngoc_ky_lan', ten: 'Thanh Ngọc Linh Lân', canh: 'Luyện Khí', img: 'img/ky_lan/cap2.webp', skillSlots: 3, traitSlots: 1,
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Ngươi bước vào Luyện Khí, kỳ lân rùng mình lớn lên thành Thanh Ngọc Linh Lân, bờm vàng như tơ lửa, khói linh quấn quanh móng.' },
-    { template: 'enemy.tong_chu_di_tong_van_thu_ky_lan', ten: 'Sơn Hà Trấn Sơn Lân', canh: 'Trúc Cơ', img: 'img/ky_lan/cap3.webp', skillSlots: 3, traitSlots: 2,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_van_thu_trieu_bai'],
+    { template: 'enemy.tong_chu_di_tong_van_thu_ky_lan', ten: 'Sơn Hà Trấn Sơn Lân', canh: 'Trúc Cơ', img: 'img/ky_lan/cap3.webp', skillSlots: 4, traitSlots: 2,
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_van_thu_trieu_bai', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Trúc Cơ thành, một tiếng gầm vang khắp sơn môn. Sơn Hà Trấn Sơn Lân đứng trên cổng, đàn thú trong mười dặm cúi đầu triều bái.' },
-    { template: 'enemy.tong_chu_di_tong_an_tam_ky_lan', ten: 'Ấn Tâm Hộ Sơn Kỳ Lân', canh: 'Kết Đan', img: 'img/ky_lan/cap4.webp', skillSlots: 3, traitSlots: 2,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap'],
+    { template: 'enemy.tong_chu_di_tong_an_tam_ky_lan', ten: 'Ấn Tâm Hộ Sơn Kỳ Lân', canh: 'Kết Đan', img: 'img/ky_lan/cap4.webp', skillSlots: 4, traitSlots: 2,
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Kim đan kết thành, sừng kỳ lân sáng như ấn tín. Ấn Tâm Hộ Sơn Kỳ Lân trấn giữ sơn môn, tà khí không dám bén mảng.' },
     { template: 'enemy.tong_chu_di_tong_ho_son_ky_lan', ten: 'Cửu Thiên Hộ Quốc Kỳ Lân', canh: 'Nguyên Anh', img: 'img/ky_lan/cap5.webp', skillSlots: 4, traitSlots: 3,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_an_tam_hoi_xuan'],
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Nguyên Anh xuất thế, kỳ lân đạp mây cửu thiên, thánh huyết sôi như sông ngọc. Cửu Thiên Hộ Quốc Kỳ Lân đã thành.' },
     { template: 'enemy.tong_chu_di_tong_ky_lan_vuong', ten: 'Thánh Huyết Ấn Tâm Kỳ Lân Vương', canh: 'Hóa Thần', img: 'img/ky_lan/cap6.webp', skillSlots: 4, traitSlots: 3,
-      skills: ['chieu.tong_chu_di_tong_ky_lan_vuong_an', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_an_tam_hoi_xuan'],
+      skills: ['chieu.tong_chu_di_tong_ky_lan_vuong_an', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Hóa Thần! Ấn văn vàng rực khắp thân kỳ lân, mây trời mở ra. Thánh Huyết Ấn Tâm Kỳ Lân Vương triều bái cùng bách thú, di tông đã trở về.' },
   ];
   const KY_LAN_TEMPLATES = new Set(KY_LAN_TIERS.map((t) => t.template));
@@ -91,7 +91,16 @@
     f.template = def.template;
     if (f.realm !== tier || f.stage !== stage) { f.realm = tier; f.stage = stage; f.exp = 0; }
     f.element = 'moc';
-    f.aptitude = Math.max(f.aptitude || 0, 5); // thánh huyết (thần huyết, vừa ngự lực)
+    f.aptitude = 6; // Thánh huyết đúng bậc huyết mạch game (aptitude 6, x2); máu/công vẫn chuẩn hóa 2,5x chủ lúc dựng trận, không cộng dồn
+    // Dòng độc nhất nhân đức hộ chủ: bảo đảm một dòng hộ chủ phẩm Tiên,
+    // bỏ dòng Huyết mạch đã hết tác dụng khi đã Thánh huyết, tối đa 4 dòng.
+    f.passives = (f.passives || []).filter((x) => x && x.id !== 'bloodline' && x.id !== 'guardian');
+    const badIds = ['timid', 'frail', 'sluggish', 'fragile', 'unruly', 'picky', 'slow_heal', 'dull'];
+    while (f.passives.length >= 4) {
+      const badIdx = f.passives.findIndex((x) => badIds.includes(x.id));
+      f.passives.splice(badIdx >= 0 ? badIdx : f.passives.length - 1, 1);
+    }
+    f.passives.push({ id: 'guardian', tier: 4 });
     f.bond = 100;
     if (!f.bondTrait) f.bondTrait = 'ho_chu';
     f.skillSlots = Math.max(f.skillSlots || 0, def.skillSlots);
@@ -119,6 +128,9 @@
       const def = KY_LAN_TIERS[tier];
       const lệch = f.template !== def.template || f.realm !== tier
         || f.stage !== (run.nhanVat.tieuCanhGioi || 0) || f.kind !== 'linh_thu'
+        || f.aptitude !== 6
+        || !(f.passives || []).some((x) => x && x.id === 'guardian' && x.tier === 4)
+        || !def.skills.every((id) => (f.skills || []).includes(id))
         || run.nhanVat.petSlot !== f.id;
       if (!lệch) return;
       const lênCấp = f.template !== def.template;
@@ -1006,11 +1018,23 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.8.0',
+    version: '2.10.0',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
+      // Chân dung ngự linh từng cấp: khóa portrait familiar.<khuôn>.<dạng>
+      // (au/truong/dai/hoa) + ảnh khuôn địch, tranh ngọc bích sừng vàng
+      // thay tranh mực đen mặc định của game.
+      try {
+        KY_LAN_TIERS.forEach((def, i) => {
+          const url = mod.assetUrl('img/ky_lan/chan_dung_cap' + (i + 1) + '.webp');
+          for (const form of ['au', 'truong', 'dai', 'hoa']) {
+            tt.assets.set('portrait', 'familiar.' + def.template + '.' + form, url);
+          }
+          tt.assets.set('enemy', def.template, url);
+        });
+      } catch (e) { mod.log('Đăng ký chân dung kỳ lân lỗi: ' + e.message); }
       // Chương đệ tử đầu tiên hiện ở mục Trước mắt của sơn môn như sự
       // kiện/cơ duyên thường (modifier placeActivities chính thức):
       // đạt Luyện Khí mới hiện, hết hạn 5 năm thì biến mất.
