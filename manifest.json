@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 08:17",
+  "updated": "2026-12-27 08:23",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.14.0",
+      "version": "2.14.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -472,12 +472,12 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "a4866c0290677aaeaa0e01cfb6e0ebd274be19ac89b26839af263f4ffe49ff9f"
+          "sha256": "e6d90bde94127777aa404be4a07d978a7d919726d4f8ebcb628e6ae00c5594a3"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "fbef55b96b042e9a8e68a0bfc96742b19e987e64fe1d6e4e5e23ec27d4e8e068"
+          "sha256": "dda5da5a2938fe087e43a5430fcfd54e5b2f1cf83e2929a5301e41c277e34b1a"
         },
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
@@ -532,6 +532,12 @@
         }
       ],
       "changes": [
+        {
+          "v": "2.14.1",
+          "notes": [
+            "Sửa cutscene động không hiện tranh: hiện tranh ngay, lớp mưa/khói/lửa nằm trên tranh, lỗi tải tranh thì dự phòng tranh trao Ấn và ghi log."
+          ]
+        },
         {
           "v": "2.14.0",
           "notes": [

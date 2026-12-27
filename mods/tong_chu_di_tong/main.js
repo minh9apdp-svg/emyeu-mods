@@ -890,17 +890,17 @@
   // được (bỏ qua = chọn ẩn nhẫn mặc định để không kẹt tiến trình).
   const STORY_CSS = '.tcdt-overlay{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,#3a4356 0%,#1c2230 55%,#0b0e14 100%);overflow:hidden;'
     + 'font-family:"Noto Serif","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f5eedd;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}'
-    + '.tcdt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
+    + '.tcdt-img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;'
     + 'animation:tcdt-zoom 16s ease-in-out infinite alternate}'
     + '@keyframes tcdt-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}'
-    + '.tcdt-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(5,8,14,.32) 100%);pointer-events:none}'
-    + '.tcdt-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}'
+    + '.tcdt-veil{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at center,transparent 58%,rgba(5,8,14,.32) 100%);pointer-events:none}'
+    + '.tcdt-top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}'
     + '.tcdt-title{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#e8d9b0;text-shadow:0 1px 6px #000}'
     + '.tcdt-btn{background:rgba(20,16,10,.55);color:#f5eedd;border:1px solid rgba(232,217,176,.55);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:14px}'
     // Khối chữ gọn ở góc trống của tranh (mặc định dưới phải; tranh chủ thể
     // bên phải thì thêm .tcdt-left để chữ sang góc dưới trái), nền mờ
     // gradient trong suốt để tranh hiện gần như toàn bộ.
-    + '.tcdt-box{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));'
+    + '.tcdt-box{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));'
     + 'width:min(520px,45vw);max-height:calc(100% - 92px);overflow-y:auto;box-sizing:border-box;cursor:pointer;'
     + 'background:linear-gradient(160deg,rgba(10,12,16,.14),rgba(10,12,16,.68) 55%,rgba(10,12,16,.8));'
     + '-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);'
@@ -917,7 +917,7 @@
     + '.tcdt-choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}'
     + '.tcdt-choice{text-align:left;background:rgba(16,14,10,.45);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
     + 'border-radius:10px;padding:9px 12px;font-size:clamp(14px,1.8vw,16px);cursor:pointer;font-family:inherit;line-height:1.45}'
-    + '.tcdt-scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}'
+    + '.tcdt-scene{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.4s ease}'
     + '.tcdt-scene.on{opacity:1}'
     + '.tcdt-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
     + '.tcdt-kb1 img{animation:tcdt-kb1 9s ease-out forwards}.tcdt-kb2 img{animation:tcdt-kb2 9s ease-out forwards}'
@@ -926,11 +926,11 @@
     + '@keyframes tcdt-kb2{from{transform:scale(1.03) translate(-1.5%,0)}to{transform:scale(1.13) translate(1%,-1.5%)}}'
     + '@keyframes tcdt-kb3{from{transform:scale(1.14) translate(0,1.5%)}to{transform:scale(1.04) translate(0,-.5%)}}'
     + '@keyframes tcdt-kb4{from{transform:scale(1.04) translate(1.5%,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}'
-    + '.tcdt-rain{position:absolute;inset:0;pointer-events:none;opacity:.55}'
-    + '.tcdt-smoke{position:absolute;left:-20%;width:140%;height:38%;pointer-events:none;filter:blur(28px);opacity:.5;'
+    + '.tcdt-rain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55}'
+    + '.tcdt-smoke{position:absolute;z-index:1;left:-20%;width:140%;height:38%;pointer-events:none;filter:blur(28px);opacity:.5;'
     + 'background:radial-gradient(ellipse at 30% 60%,rgba(40,42,48,.75),transparent 60%),radial-gradient(ellipse at 70% 40%,rgba(60,55,50,.65),transparent 62%);animation:tcdt-smoke 11s ease-in-out infinite alternate}'
     + '@keyframes tcdt-smoke{from{transform:translateX(-3%) translateY(0)}to{transform:translateX(3%) translateY(-4%)}}'
-    + '.tcdt-fire{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;'
+    + '.tcdt-fire{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;'
     + 'background:radial-gradient(ellipse at 62% 72%,rgba(255,120,30,.34),transparent 55%),radial-gradient(ellipse at 38% 82%,rgba(255,70,10,.22),transparent 50%);animation:tcdt-fire .9s ease-in-out infinite alternate}'
     + '@keyframes tcdt-fire{from{opacity:.45}to{opacity:1}}'
     + '.tcdt-caption{position:absolute;max-width:min(620px,86vw);pointer-events:none;z-index:3}'
@@ -1052,10 +1052,21 @@
       const wrap = document.createElement('div');
       wrap.className = 'tcdt-scene tcdt-kb' + sc.kb;
       const img = document.createElement('img'); img.alt = '';
-      img.onerror = () => { img.style.display = 'none'; };
-      try { img.src = storyMod.assetUrl(sc.img); } catch (e) { img.style.display = 'none'; }
+      // Tranh mới có thể thiếu trong gói đã cài (cache/cập nhật dở):
+      // lỗi tải thì log rõ và dự phòng tranh trao Ấn cũ luôn có trong gói.
+      let daDuPhong = false;
+      const duPhong = (ly) => {
+        if (daDuPhong) { img.style.display = 'none'; return; }
+        daDuPhong = true;
+        try { storyMod.log('Cutscene: không tải được tranh ' + sc.img + ' (' + ly + '), dùng tranh dự phòng trao_an. Hãy cập nhật lại mod trong Emyeu Hub rồi tải lại trang.'); } catch (e) {}
+        try { img.src = storyMod.assetUrl('img/cot_truyen/trao_an.webp'); }
+        catch (e) { img.style.display = 'none'; }
+      };
+      img.onerror = () => duPhong('lỗi tải ảnh');
+      try { img.src = storyMod.assetUrl(sc.img); } catch (e) { duPhong(e.message); }
       wrap.append(img); stage.append(wrap);
-      requestAnimationFrame(() => wrap.classList.add('on'));
+      // Hiện tranh ngay, không phụ thuộc requestAnimationFrame
+      wrap.classList.add('on');
       const cap = document.createElement('div');
       cap.className = 'tcdt-caption ' + sc.pos;
       const lineEls = sc.lines.map((l) => {
