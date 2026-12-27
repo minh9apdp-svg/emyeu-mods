@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 04:38",
+  "updated": "2026-12-27 05:02",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -337,7 +337,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
           "pack": "content/player/tong_chu_di_tong.yaml",
-          "sha256": "42f242f686214bbba2bede59bedf5fda205ff4fbd76eda449cf10fdf1a6f5e8a"
+          "sha256": "647394a2c5bc552e3d3a932cb6e63750b7c8da3a62933b4f21b3a5819bf6d047"
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
@@ -352,10 +352,16 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "cf3d0e6ed02967eb3fa0330a22aef68ffec084ee5306eb335ca4f35b16bdb447"
+          "sha256": "cbe0a761d25ef696177b0f1a7536501e6a2e1a0c01031154e4926dc7109f8087"
         }
       ],
       "changes": [
+        {
+          "v": "2.0.2",
+          "notes": [
+            "Xuất thân không có người nhà: bỏ thân thế cha mẹ/anh chị em."
+          ]
+        },
         {
           "v": "2.0.1",
           "notes": [
