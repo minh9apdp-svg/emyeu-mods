@@ -454,6 +454,9 @@
   // (trưởng lão Thanh Tùng Môn, cố nhân lão tông chủ Tạ Vân Sơn), Hứa Tam
   // (gian tế bị ép, em gái bị Hắc Thiết Môn giữ), Thiết Vô Ngân (môn chủ Hắc
   // Thiết Môn, đại đệ tử bị trục xuất của Vạn Thú Sơn Trang xưa).
+  // Câu nhắc hệ quả lựa chọn cũ: chèn vào cutscene chương (validator
+  // loại encounter dùng {lc_*} chưa khai báo trong text, nên không để
+  // biến trong YAML nữa; nội dung giữ nguyên, hiện trước encounter).
   function storyVars(run) {
     const f = run.flags || {};
     const lua = f[FLAG_STORY_LUA] === 'phuc_thu'
@@ -475,6 +478,13 @@
         ? 'A Thanh qua ba tháng thử thách bằng đôi tay chai sần; từ đó nó gọi sơn trang là nhà, gọi ngươi là sư phụ không chút do dự.'
         : '';
     return { lc_lua: lua, lc_lan_can: lanCan, lc_gian_te: gianTe, lc_de_tu: deTu };
+  }
+  function storyConsequence(stage, run) {
+    const v = storyVars(run || {});
+    const map = { 1: v.lc_lua, 3: v.lc_de_tu, 5: v.lc_lan_can,
+      7: v.lc_gian_te, 8: v.lc_lua,
+      9: [v.lc_gian_te, v.lc_lua].filter(Boolean).join(' ') };
+    return map[stage] || '';
   }
   const STORY_CUTS = {
     1: { img: 'img/cot_truyen/chuong1_son_mon.webp', btn: 'Dựng sơn môn',
@@ -624,7 +634,7 @@
     show();
     return true;
   }
-  function openChapterCutscene(tt, beat, stage, then) {
+  function openChapterCutscene(tt, beat, stage, run, then) {
     const cut = STORY_CUTS[stage];
     if (!cut || !storyMod || typeof document === 'undefined') { then(); return; }
     if (document.querySelector('.tcdt-overlay')) return;
@@ -656,14 +666,16 @@
     box.append(nameEl, textEl, choicesEl, hint);
     overlay.append(img, veil, top, box);
     document.body.append(overlay);
+    const consequence = storyConsequence(stage, run);
+    const lines = consequence ? [consequence, ...cut.lines] : cut.lines;
     let idx = 0;
     let done = false;
     const finish = () => { if (done) return; done = true; overlay.remove(); then(); };
     skip.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
     const show = () => {
-      textEl.textContent = cut.lines[idx];
+      textEl.textContent = lines[idx];
       choicesEl.innerHTML = '';
-      if (idx === cut.lines.length - 1) {
+      if (idx === lines.length - 1) {
         hint.style.display = 'none';
         const b = document.createElement('button');
         b.className = 'tcdt-choice';
@@ -676,7 +688,7 @@
       }
     };
     box.addEventListener('click', () => {
-      if (idx < cut.lines.length - 1) { idx++; show(); }
+      if (idx < lines.length - 1) { idx++; show(); }
     });
     show();
   }
@@ -700,7 +712,7 @@
         try { tt.game.modAction(MOD_ID, 'mo_cot_truyen', {}); }
         catch (e) { storyOpeningStage = -1; storyQueued = true; }
       };
-      openChapterCutscene(tt, beat, stage, open);
+      openChapterCutscene(tt, beat, stage, run, open);
       return 'opened';
     } catch (e) {
       return 'error';
@@ -715,7 +727,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.3.0',
+    version: '2.3.1',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       storyMod = mod;
@@ -745,7 +757,7 @@
         if (!beat || beat.done || beat.waiting || beat.cutscene || !beat.id) return 'khong_tick';
         if (ctx.run.active) { storyQueued = true; return 'khong_tick'; }
         let opened = false;
-        try { opened = h.openEncounter(beat.id, storyVars(ctx.run)); }
+        try { opened = h.openEncounter(beat.id); }
         catch (e) { storyQueued = true; }
         if (!opened) storyQueued = true;
         return 'khong_tick';

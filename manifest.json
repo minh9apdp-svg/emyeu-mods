@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:49",
+  "updated": "2026-12-27 05:57",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,14 +325,14 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng viết sâu: cutscene tranh thủy mặc từng chương, nhân vật A Thanh/Tống Viễn Sơn/Hứa Tam/Thiết Vô Ngân, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "31370c47d0031b4b032cfc55e3e037c8d3090bd69b98780166e86a61ad1d9063"
+          "sha256": "7ac014453db0f0379370252455d36be1f46b3485ac16f33bffd8187fdb14c55f"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
@@ -427,15 +427,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "2270b1dab987ef74f5e9caede4528a1eec38624473a68a52c48385d69dbe5cbf"
+          "sha256": "706d1248149cda646be3effb836c05ea1868a9e7c029b96c30f5115ff5257e0b"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "f326607ad39ae7bc4c3227e73695a9606c1f10d3c3793cc8eb3409b48afe7f22"
+          "sha256": "e52679a212e2afe25c9914039e6fcbf163d67cd8e915f2b810688c9ae23cfbfc"
         }
       ],
       "changes": [
+        {
+          "v": "2.3.1",
+          "notes": [
+            "Sửa lỗi validator loại 6 encounter cốt truyện vì biến {lc_*} chưa khai báo: câu nhắc hệ quả lựa chọn chuyển vào cutscene chương, nội dung giữ nguyên."
+          ]
+        },
         {
           "v": "2.3.0",
           "notes": [

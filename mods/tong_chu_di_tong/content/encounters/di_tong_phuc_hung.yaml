@@ -4,14 +4,14 @@
 # lão Thanh Tùng Môn, cố nhân lão tông chủ Tạ Vân Sơn), bà Liễu quán trà,
 # Hứa Tam (gian tế bị ép), Thiết Vô Ngân (môn chủ Hắc Thiết Môn, đại đệ tử
 # bị trục xuất của Vạn Thú Sơn Trang xưa). Lựa chọn ghi cờ chon, chương sau
-# nhắc lại qua biến lc_* do main.js truyền vào.
+# nhắc lại trong cutscene chương do main.js chèn theo cờ (validator không nhận biến lc_* chưa khai báo trong text encounter).
 - id: ev.tong_chu_di_tong_dung_son_mon
   kind: su_kien
   ten: Dựng lại sơn môn
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    {lc_lua} Mấy mùa mưa qua, sơn trang giữa rừng đã có mái che mưa, sân phơi dược, thú viên rào tre.
+    Mấy mùa mưa qua, sơn trang giữa rừng đã có mái che mưa, sân phơi dược, thú viên rào tre.
     Chỉ còn thiếu một sơn môn. Ngươi đứng trước khoảng đất trống đầu dốc, nhớ cổng đá xưa cháy đỏ trong mưa,
     biển "Vạn Thú Sơn Trang" rơi xuống tro, lão tông chủ Tạ Vân Sơn quay lưng đi vào lửa.
     Dựng sơn môn hôm nay, là dựng lại cái tên ấy trước mặt cả vùng núi.
@@ -53,7 +53,7 @@
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    {lc_de_tu} Mặc Ngọc ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài
+    Mặc Ngọc ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài
     không giống tiếng mèo. Ấn ngọc ấm lên trong tay áo. Trước mắt ngươi, sương núi cuộn thành ký ức của
     hộ sơn thần thú: cờ đen không chữ, xích sắt kéo lê trên bậc đá, và một người đàn ông trẻ đeo nhẫn sắt đen,
     đứng nhìn hộ sơn đại trận sụp xuống mà không ra tay. Hắn quay đầu lại. Gương mặt ấy, ngươi từng thấy
@@ -97,7 +97,7 @@
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    {lc_lan_can} Trong một chuyến xuống núi, ngươi nhặt được nửa tấm lệnh bài sắt đen khắc hình xích khóa thú,
+    Trong một chuyến xuống núi, ngươi nhặt được nửa tấm lệnh bài sắt đen khắc hình xích khóa thú,
     giống hệt ký ức Mặc Ngọc cho thấy. Quán trà ven đường, bà Liễu già nhìn thấy liền biến sắc, tay rót trà run bần bật:
     "Cất đi, cậu. Ấy là dấu của Hắc Thiết Môn. Mười mấy năm trước, chính chúng san bằng một tông ngự thú trong một đêm mưa.
     Môn chủ của chúng tên Thiết Vô Ngân. Nghe nói… hắn từng là đại đệ tử của tông ấy, bị trục xuất vì lấy xích sắt khóa linh thú."
@@ -140,7 +140,7 @@
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    {lc_gian_te} Đêm trăng tròn, Vạn Thú Ngự Ấn trong tay ngươi bỗng ấm lên như có tim đập,
+    Đêm trăng tròn, Vạn Thú Ngự Ấn trong tay ngươi bỗng ấm lên như có tim đập,
     kỳ lân trên ấn mở mắt, tiếng thú gầm vọng từ bốn phía rừng sâu đáp lại. Mặc Ngọc ngồi thẳng trên bậc đá,
     mắt xanh sáng như hai ngọn đèn. Trong thức hải, giọng lão tông chủ Tạ Vân Sơn vọng lại từ đêm mưa năm ấy:
     "Ấn nhận chủ không phải vì huyết mạch. Ấn nhận người còn nhớ tên sơn trang."
@@ -164,7 +164,7 @@
     Mũi tên sắt đen ghim chiến thư lên cổng sơn môn lúc hoàng hôn. Chữ viết cứng như khắc đá:
     "Tạ Vân Sơn chết rồi, ấn phải về tay người xứng đáng. Ta là đại đệ tử của Vạn Thú Sơn Trang,
     ngươi chỉ là đứa trẻ nhặt được ấn trong mưa. Hẹn quyết chiến trước sơn môn. — Thiết Vô Ngân."
-    {lc_lua} A Thanh đọc xong, nắm chặt kiếm gỗ: "Sư phụ, đánh thì đánh. Sơn trang này là nhà của con."
+    A Thanh đọc xong, nắm chặt kiếm gỗ: "Sư phụ, đánh thì đánh. Sơn trang này là nhà của con."
   choices:
     - text: Nhận chiến thư, hẹn ngày quyết chiến
       effects:
@@ -185,8 +185,8 @@
     Bình minh, cờ đen Hắc Thiết Môn đã dựng dưới chân núi. Thiết Vô Ngân đeo nhẫn sắt đen đứng trước trận,
     xích sắt quấn quanh tay, cười lạnh: "Sư phụ thà trao ấn cho một đứa trẻ không người thân, cũng không trao cho ta.
     Hôm nay ta tới lấy thứ vốn thuộc về mình, và nhổ cỏ tận gốc."
-    {lc_gian_te} Sau lưng ngươi là sơn môn mới dựng, A Thanh và đệ tử, đàn thú và Mặc Ngọc đen trên bậc đá.
-    Trước mặt là kẻ diệt môn. {lc_lua}
+    Sau lưng ngươi là sơn môn mới dựng, A Thanh và đệ tử, đàn thú và Mặc Ngọc đen trên bậc đá.
+    Trước mặt là kẻ diệt môn.
   choices:
     - text: Giơ Vạn Thú Ngự Ấn, nghênh chiến phục thù
       effects:
