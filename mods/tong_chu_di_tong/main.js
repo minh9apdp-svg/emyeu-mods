@@ -916,7 +916,35 @@
     + '.tcdt-hint{text-align:right;font-size:12px;color:#d8c99e;margin-top:6px}'
     + '.tcdt-choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}'
     + '.tcdt-choice{text-align:left;background:rgba(16,14,10,.45);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
-    + 'border-radius:10px;padding:9px 12px;font-size:clamp(14px,1.8vw,16px);cursor:pointer;font-family:inherit;line-height:1.45}';
+    + 'border-radius:10px;padding:9px 12px;font-size:clamp(14px,1.8vw,16px);cursor:pointer;font-family:inherit;line-height:1.45}'
+    + '.tcdt-scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}'
+    + '.tcdt-scene.on{opacity:1}'
+    + '.tcdt-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+    + '.tcdt-kb1 img{animation:tcdt-kb1 9s ease-out forwards}.tcdt-kb2 img{animation:tcdt-kb2 9s ease-out forwards}'
+    + '.tcdt-kb3 img{animation:tcdt-kb3 9s ease-out forwards}.tcdt-kb4 img{animation:tcdt-kb4 9s ease-out forwards}'
+    + '@keyframes tcdt-kb1{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,0)}}'
+    + '@keyframes tcdt-kb2{from{transform:scale(1.03) translate(-1.5%,0)}to{transform:scale(1.13) translate(1%,-1.5%)}}'
+    + '@keyframes tcdt-kb3{from{transform:scale(1.14) translate(0,1.5%)}to{transform:scale(1.04) translate(0,-.5%)}}'
+    + '@keyframes tcdt-kb4{from{transform:scale(1.04) translate(1.5%,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}'
+    + '.tcdt-rain{position:absolute;inset:0;pointer-events:none;opacity:.55}'
+    + '.tcdt-smoke{position:absolute;left:-20%;width:140%;height:38%;pointer-events:none;filter:blur(28px);opacity:.5;'
+    + 'background:radial-gradient(ellipse at 30% 60%,rgba(40,42,48,.75),transparent 60%),radial-gradient(ellipse at 70% 40%,rgba(60,55,50,.65),transparent 62%);animation:tcdt-smoke 11s ease-in-out infinite alternate}'
+    + '@keyframes tcdt-smoke{from{transform:translateX(-3%) translateY(0)}to{transform:translateX(3%) translateY(-4%)}}'
+    + '.tcdt-fire{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;'
+    + 'background:radial-gradient(ellipse at 62% 72%,rgba(255,120,30,.34),transparent 55%),radial-gradient(ellipse at 38% 82%,rgba(255,70,10,.22),transparent 50%);animation:tcdt-fire .9s ease-in-out infinite alternate}'
+    + '@keyframes tcdt-fire{from{opacity:.45}to{opacity:1}}'
+    + '.tcdt-caption{position:absolute;max-width:min(620px,86vw);pointer-events:none;z-index:3}'
+    + '.tcdt-caption.tl{top:9%;left:5%}.tcdt-caption.tr{top:9%;right:5%;text-align:right}'
+    + '.tcdt-caption.bl{bottom:8%;left:5%}.tcdt-caption.br{bottom:8%;right:5%;text-align:right}'
+    + '.tcdt-line{font-size:clamp(17px,2.4vw,24px);line-height:1.65;font-weight:600;color:#fff7e0;opacity:0;transform:translateY(8px);transition:opacity 1.1s ease,transform 1.1s ease;'
+    + 'text-shadow:0 2px 3px #000,0 0 18px rgba(0,0,0,.95),0 0 42px rgba(0,0,0,.8);margin:0 0 .45em}'
+    + '.tcdt-line.on{opacity:1;transform:none}'
+    + '.tcdt-line.who{color:#e9c46a;font-size:clamp(14px,1.7vw,17px);letter-spacing:.05em}'
+    + '.tcdt-auto-choices{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;gap:10px;width:min(640px,90vw)}'
+    + '.tcdt-auto-choices .tcdt-choice{background:rgba(12,10,8,.62);backdrop-filter:blur(4px);font-size:clamp(15px,2vw,18px);text-align:center}'
+    + '.tcdt-ctrl{display:flex;gap:8px}'
+    + '@media (prefers-reduced-motion:reduce){.tcdt-scene img,.tcdt-smoke,.tcdt-fire{animation:none!important}.tcdt-line{transition:none}}';
+
   // Tranh chủ thể nằm bên phải (trao Ấn, giơ Ấn phục thù, chiến thư) thì
   // khối chữ sang góc dưới trái; còn lại góc dưới phải vốn trống núi mây.
   const STORY_LEFT = ['trao_an'];
@@ -924,109 +952,152 @@
     const left = STORY_LEFT.some((k) => String(imgPath || '').includes(k));
     box.classList.toggle('tcdt-left', left);
   }
+
+  // Cutscene động mở đầu: 4 tranh tự chiếu như video, mưa/khói/lửa,
+  // chữ in thẳng lên tranh hiện dần, không khung hộp thoại.
   function openStoryCutscene(tt, opts) {
     if (!storyMod || typeof document === 'undefined') return false;
     if (document.querySelector('.tcdt-overlay')) return false;
     if (!document.getElementById('tcdt-css')) {
       const style = document.createElement('style');
-      style.id = 'tcdt-css';
-      style.textContent = STORY_CSS;
+      style.id = 'tcdt-css'; style.textContent = STORY_CSS;
       document.head.append(style);
     }
     const replay = !!(opts && opts.replay);
-    const nodes = [
-      { name: '', text: 'Mười mấy năm trước, một đêm mưa. Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi. Cờ đen không chữ dựng dưới sơn môn, xích sắt kéo lê trên bậc đá.' },
-      { name: 'Lão tông chủ', text: '“Đừng khóc. Nghe cho kỹ. Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”' },
-      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng, thánh huyết trong trứng khẽ rung theo nhịp tim ngươi.' },
-      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng Ấn Tâm Kỳ Lân là thánh huyết cuối cùng của hộ sơn thần thú, phong cùng một chỗ với Ấn. Nó là bản mệnh linh thú của ngươi: ngươi sống nó sống, ngươi lên cảnh giới nào nó theo cảnh giới ấy. Cả hai, giao cho ngươi.”' },
-      { name: '', text: 'Ấn ngọc đặt vào tay ngươi, nặng hơn mọi thứ ngươi từng cầm. Phía sau, điện đài sụp xuống trong lửa, đàn thú gào lên rồi tản vào rừng sâu.' },
-      { name: 'Lão tông chủ', text: '“Sống sót. Dựng lại sơn trang. Rồi một ngày, giơ ấn này lên trước kẻ diệt môn, cho chúng biết di tông đã trở về.”' },
-      { name: '', text: 'Ngươi ôm ấn và trứng kỳ lân chạy vào mưa, thánh huyết trong trứng ấm dần như đáp lại, không người thân, không tông môn, chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.',
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const scenes = [
+      { img: 'img/cot_truyen/mo_dau_1.webp', pos: 'tl', kb: 1, dur: 8000, lines: [
+        'Mười mấy năm trước, một đêm mưa.',
+        'Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi.',
+        'Cờ đen không chữ dựng dưới sơn môn. Xích sắt kéo lê trên bậc đá.'] },
+      { img: 'img/cot_truyen/mo_dau_2.webp', pos: 'tr', kb: 2, dur: 8000, lines: [
+        { who: 'Lão tông chủ Tạ Vân Sơn' },
+        '“Đừng khóc. Nghe cho kỹ.”',
+        '“Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”'] },
+      { img: 'img/cot_truyen/mo_dau_3.webp', pos: 'tl', kb: 3, dur: 9000, lines: [
+        'Lão tông chủ quỳ xuống, hai tay nâng Vạn Thú Ngự Ấn còn ấm, tua vàng đẫm nước mưa.',
+        'Bên cạnh là trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng, thánh huyết khẽ rung theo nhịp tim ngươi.',
+        '“Ấn là trấn tông chi bảo. Kỳ lân là bản mệnh của ngươi: ngươi sống nó sống, ngươi lên cảnh nào nó theo cảnh ấy. Cả hai, giao cho ngươi.”'] },
+      { img: 'img/cot_truyen/mo_dau_4.webp', pos: 'tl', kb: 4, dur: 8500, lines: [
+        'Ngươi ôm ấn và trứng kỳ lân chạy vào mưa.',
+        'Sau lưng, sơn trang sụp xuống trong lửa. Lão tông chủ quay lưng đi vào biển cháy giữ cổng.',
+        'Không người thân, không tông môn. Chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.'],
         choices: [
           { text: 'Giữ ấn ẩn nhẫn, sống sót trước, phục hưng sau (đạo tâm +1)', lua: 'an_nhan' },
-          { text: 'Thề trước lửa cháy: thù diệt môn, nhất định phải trả (khí vận +1)', lua: 'phuc_thu' },
-        ] },
-      { name: '', text: 'Sáu năm sau.', img: 'img/cot_truyen/son_mon.webp' },
-      { name: '', text: 'Sơn trang giữa rừng đã có mái tranh che mưa, sân phơi dược, thú viên rào tre, đàn thú nhỏ quẩn quanh. Chỉ còn thiếu một sơn môn cho ra dáng tông môn.' },
-      { name: '', text: 'Đêm đêm ngươi vẫn mơ thấy cổng đá xưa cháy đỏ trong mưa, biển "Vạn Thú Sơn Trang" rơi xuống tro, lão tông chủ Tạ Vân Sơn quay lưng đi vào lửa.' },
-      { name: '', text: 'Hôm nay, dựng lại sơn môn. Dựng lại cái tên đã bị chôn cùng đêm diệt môn.',
+          { text: 'Thề trước lửa cháy: thù diệt môn, nhất định phải trả (khí vận +1)', lua: 'phuc_thu' } ] },
+      { img: 'img/cot_truyen/son_mon.webp', pos: 'bl', kb: 1, dur: 7500, lines: [
+        'Sáu năm sau.',
+        'Sơn trang giữa rừng đã có mái tranh, sân phơi dược, thú viên rào tre.',
+        'Chỉ còn thiếu một sơn môn cho ra dáng tông môn.'] },
+      { img: 'img/cot_truyen/son_mon.webp', pos: 'br', kb: 2, dur: 8000, lines: [
+        'Đêm đêm ngươi vẫn mơ thấy cổng đá xưa cháy đỏ trong mưa.',
+        'Hôm nay, dựng lại sơn môn. Dựng lại cái tên đã bị chôn cùng đêm diệt môn.'],
         choices: [
-          { text: 'Tự tay khắc biển "Vạn Thú Sơn Trang", dựng cổng gỗ giữa rừng (uy danh tông môn +10, linh thạch +300, đạo tâm +1)', sonMon: 'go' },
-          { text: 'Thuê thợ dưới trấn, dựng cổng đá cho xứng di tông (−80 linh thạch, uy danh tông môn +10, linh thạch +300, nhân sự +5)', sonMon: 'da' },
-        ] },
+          { text: 'Tự tay khắc biển “Vạn Thú Sơn Trang”, dựng cổng gỗ (uy danh +10, linh thạch +300, đạo tâm +1)', sonMon: 'go' },
+          { text: 'Thuê thợ dựng cổng đá cho xứng di tông (−80 linh thạch, uy danh +10, linh thạch +300, nhân sự +5)', sonMon: 'da' } ] },
     ];
-    const overlay = document.createElement('div');
-    overlay.className = 'tcdt-overlay';
-    const img = document.createElement('img');
-    img.className = 'tcdt-img';
-    img.alt = '';
-    img.onerror = () => { img.style.display = 'none'; };
-    try { img.src = storyMod.assetUrl('img/cot_truyen/trao_an.webp'); } catch (e) { img.style.display = 'none'; }
+    const overlay = document.createElement('div'); overlay.className = 'tcdt-overlay';
+    const stage = document.createElement('div'); stage.style.cssText = 'position:absolute;inset:0';
+    const smoke = document.createElement('div'); smoke.className = 'tcdt-smoke'; smoke.style.top = '2%';
+    const fire = document.createElement('div'); fire.className = 'tcdt-fire';
+    const rain = document.createElement('canvas'); rain.className = 'tcdt-rain';
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
-    const top = document.createElement('div'); top.className = 'tcdt-top';
+    const top = document.createElement('div'); top.className = 'tcdt-top'; top.style.zIndex = '5';
     const title = document.createElement('div'); title.className = 'tcdt-title';
     title.textContent = 'Di tông phục hưng · Đêm diệt môn';
-    const skip = document.createElement('button'); skip.className = 'tcdt-btn';
-    skip.textContent = 'Bỏ qua ✕';
-    top.append(title, skip);
-    const box = document.createElement('div'); box.className = 'tcdt-box';
-    storyCorner(box, 'img/cot_truyen/trao_an.webp');
-    const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
-    const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
-    const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
-    const hint = document.createElement('div'); hint.className = 'tcdt-hint';
-    box.append(nameEl, textEl, choicesEl, hint);
-    overlay.append(img, veil, top, box);
+    const ctrl = document.createElement('div'); ctrl.className = 'tcdt-ctrl';
+    const pauseBtn = document.createElement('button'); pauseBtn.className = 'tcdt-btn'; pauseBtn.textContent = 'Tạm dừng';
+    const skip = document.createElement('button'); skip.className = 'tcdt-btn'; skip.textContent = 'Bỏ qua ✕';
+    ctrl.append(pauseBtn, skip); top.append(title, ctrl);
+    overlay.append(stage, smoke, fire, rain, veil, top);
     document.body.append(overlay);
-    let idx = 0;
-    let done = false;
-    let luaChon = 'an_nhan';
-    const finish = (lua, sonMon) => {
-      if (done) return;
-      done = true;
-      overlay.remove();
-      if (!replay) {
-        try {
-          tt.game.modAction(MOD_ID, 'ghi_lua_dau',
-            { lua: lua || luaChon || 'an_nhan', sonMon: sonMon || 'go' });
-        } catch (e) { if (storyMod) storyMod.log('Ghi lựa chọn mở đầu lỗi: ' + e.message); }
-      }
-    };
-    const show = () => {
-      const node = nodes[idx];
-      if (node.img) {
-        img.style.display = '';
-        storyCorner(box, node.img);
-        try { img.src = storyMod.assetUrl(node.img); } catch (e) { img.style.display = 'none'; }
-      }
-      nameEl.textContent = node.name || '';
-      nameEl.style.display = node.name ? '' : 'none';
-      textEl.textContent = node.text;
-      choicesEl.innerHTML = '';
-      if (node.choices) {
-        hint.style.display = 'none';
-        for (const c of node.choices) {
-          const b = document.createElement('button');
-          b.className = 'tcdt-choice';
-          b.textContent = c.text;
-          b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (c.lua) { luaChon = c.lua; idx++; show(); }
-            else finish(luaChon, c.sonMon);
-          });
-          choicesEl.append(b);
+    // Mưa rơi canvas
+    let raf = 0;
+    if (!reduced) {
+      const ctx2 = rain.getContext('2d');
+      const drops = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), l: 10 + Math.random() * 18, v: .012 + Math.random() * .02 }));
+      const drawRain = () => {
+        rain.width = overlay.clientWidth; rain.height = overlay.clientHeight;
+        ctx2.clearRect(0, 0, rain.width, rain.height);
+        ctx2.strokeStyle = 'rgba(200,220,255,.5)'; ctx2.lineWidth = 1;
+        ctx2.beginPath();
+        for (const d of drops) {
+          const x = d.x * rain.width, y = d.y * rain.height;
+          ctx2.moveTo(x, y); ctx2.lineTo(x - 3, y + d.l);
+          d.y += d.v; d.x -= .0015;
+          if (d.y > 1) { d.y = -0.05; d.x = Math.random(); }
         }
-      } else {
-        hint.style.display = '';
-        hint.textContent = 'Chạm để tiếp tục ▾';
+        ctx2.stroke();
+        raf = requestAnimationFrame(drawRain);
+      };
+      drawRain();
+    }
+    let idx = 0, done = false, paused = false, luaChon = 'an_nhan';
+    let timers = [];
+    const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const finish = (lua, sonMon) => {
+      if (done) return; done = true; clearTimers(); cancelAnimationFrame(raf); overlay.remove();
+      if (!replay) {
+        try { tt.game.modAction(MOD_ID, 'ghi_lua_dau', { lua: lua || luaChon || 'an_nhan', sonMon: sonMon || 'go' }); }
+        catch (e) { if (storyMod) storyMod.log('Ghi lựa chọn mở đầu lỗi: ' + e.message); }
       }
     };
-    skip.addEventListener('click', (e) => { e.stopPropagation(); finish(luaChon, 'go'); });
-    overlay.addEventListener('click', () => {
-      if (nodes[idx].choices) return;
-      if (idx < nodes.length - 1) { idx++; show(); }
+    const showScene = () => {
+      if (done) return;
+      clearTimers();
+      const sc = scenes[idx];
+      overlay.querySelectorAll('.tcdt-caption,.tcdt-auto-choices').forEach((el) => el.remove());
+      stage.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'tcdt-scene tcdt-kb' + sc.kb;
+      const img = document.createElement('img'); img.alt = '';
+      img.onerror = () => { img.style.display = 'none'; };
+      try { img.src = storyMod.assetUrl(sc.img); } catch (e) { img.style.display = 'none'; }
+      wrap.append(img); stage.append(wrap);
+      requestAnimationFrame(() => wrap.classList.add('on'));
+      const cap = document.createElement('div');
+      cap.className = 'tcdt-caption ' + sc.pos;
+      const lineEls = sc.lines.map((l) => {
+        const p = document.createElement('p');
+        p.className = 'tcdt-line' + (typeof l === 'object' ? ' who' : '');
+        p.textContent = typeof l === 'object' ? l.who : l;
+        cap.append(p); return p;
+      });
+      overlay.append(cap);
+      const step = sc.dur / (lineEls.length + 1);
+      lineEls.forEach((el, i) => later(() => el.classList.add('on'), reduced ? 0 : 500 + i * step));
+      const advance = () => {
+        cap.remove();
+        if (sc.choices) {
+          const box = document.createElement('div'); box.className = 'tcdt-auto-choices';
+          for (const c of sc.choices) {
+            const b = document.createElement('button'); b.className = 'tcdt-choice'; b.textContent = c.text;
+            b.addEventListener('click', (e) => {
+              e.stopPropagation(); box.remove();
+              if (c.lua) { luaChon = c.lua; idx++; showScene(); }
+              else finish(luaChon, c.sonMon);
+            });
+            box.append(b);
+          }
+          overlay.append(box);
+        } else if (idx < scenes.length - 1) { idx++; showScene(); }
+        else finish(luaChon, 'go');
+      };
+      if (!paused) later(advance, sc.dur);
+      overlay._tcdtAdvance = advance;
+      overlay._tcdtCap = cap;
+    };
+    pauseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Chiếu tiếp' : 'Tạm dừng';
+      overlay.querySelectorAll('.tcdt-scene img,.tcdt-smoke,.tcdt-fire').forEach((el) => { el.style.animationPlayState = paused ? 'paused' : ''; });
+      if (paused) { clearTimers(); cancelAnimationFrame(raf); }
+      else { showScene(); }
     });
-    show();
+    skip.addEventListener('click', (e) => { e.stopPropagation(); finish(luaChon, 'go'); });
+    showScene();
     return true;
   }
   function openChapterCutscene(tt, beat, stage, run, then) {
