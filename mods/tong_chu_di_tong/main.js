@@ -966,30 +966,30 @@
     const replay = !!(opts && opts.replay);
     const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const scenes = [
-      { img: 'img/cot_truyen/mo_dau_1.webp', video: 'img/cot_truyen/mo_dau_1.mp4', pos: 'tl', kb: 1, dur: 8000, lines: [
+      { img: 'img/cot_truyen/mo_dau_1.webp', video: 'img/cot_truyen/mo_dau_1.mp4', audio: 'audio/thuyet_minh_1.mp3', pos: 'tl', kb: 1, dur: 12700, lines: [
         'Mười mấy năm trước, một đêm mưa.',
         'Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi.',
         'Cờ đen không chữ dựng dưới sơn môn. Xích sắt kéo lê trên bậc đá.'] },
-      { img: 'img/cot_truyen/mo_dau_2.webp', video: 'img/cot_truyen/mo_dau_2.mp4', pos: 'tr', kb: 2, dur: 8000, lines: [
+      { img: 'img/cot_truyen/mo_dau_2.webp', video: 'img/cot_truyen/mo_dau_2.mp4', audio: 'audio/thuyet_minh_2.mp3', pos: 'tr', kb: 2, dur: 12000, lines: [
         { who: 'Lão tông chủ Tạ Vân Sơn' },
         '“Đừng khóc. Nghe cho kỹ.”',
         '“Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”'] },
-      { img: 'img/cot_truyen/mo_dau_3.webp', video: 'img/cot_truyen/mo_dau_3.mp4', pos: 'tl', kb: 3, dur: 9000, lines: [
+      { img: 'img/cot_truyen/mo_dau_3.webp', video: 'img/cot_truyen/mo_dau_3.mp4', audio: 'audio/thuyet_minh_3.mp3', pos: 'tl', kb: 3, dur: 24100, lines: [
         'Lão tông chủ quỳ xuống, hai tay nâng Vạn Thú Ngự Ấn còn ấm, tua vàng đẫm nước mưa.',
         'Bên cạnh là trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng, thánh huyết khẽ rung theo nhịp tim ngươi.',
         '“Ấn là trấn tông chi bảo. Kỳ lân là bản mệnh của ngươi: ngươi sống nó sống, ngươi lên cảnh nào nó theo cảnh ấy. Cả hai, giao cho ngươi.”'] },
-      { img: 'img/cot_truyen/mo_dau_4.webp', video: 'img/cot_truyen/mo_dau_4.mp4', pos: 'tl', kb: 4, dur: 8500, lines: [
+      { img: 'img/cot_truyen/mo_dau_4.webp', video: 'img/cot_truyen/mo_dau_4.mp4', audio: 'audio/thuyet_minh_4.mp3', pos: 'tl', kb: 4, dur: 17600, lines: [
         'Ngươi ôm ấn và trứng kỳ lân chạy vào mưa.',
         'Sau lưng, sơn trang sụp xuống trong lửa. Lão tông chủ quay lưng đi vào biển cháy giữ cổng.',
         'Không người thân, không tông môn. Chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.'],
         choices: [
           { text: 'Giữ ấn ẩn nhẫn, sống sót trước, phục hưng sau (đạo tâm +1)', lua: 'an_nhan' },
           { text: 'Thề trước lửa cháy: thù diệt môn, nhất định phải trả (khí vận +1)', lua: 'phuc_thu' } ] },
-      { img: 'img/cot_truyen/son_mon.webp', pos: 'bl', kb: 1, dur: 7500, lines: [
+      { img: 'img/cot_truyen/son_mon.webp', audio: 'audio/thuyet_minh_5.mp3', pos: 'bl', kb: 1, dur: 10500, lines: [
         'Sáu năm sau.',
         'Sơn trang giữa rừng đã có mái tranh, sân phơi dược, thú viên rào tre.',
         'Chỉ còn thiếu một sơn môn cho ra dáng tông môn.'] },
-      { img: 'img/cot_truyen/son_mon.webp', pos: 'br', kb: 2, dur: 8000, lines: [
+      { img: 'img/cot_truyen/son_mon.webp', audio: 'audio/thuyet_minh_6.mp3', pos: 'br', kb: 2, dur: 10800, lines: [
         'Đêm đêm ngươi vẫn mơ thấy cổng đá xưa cháy đỏ trong mưa.',
         'Hôm nay, dựng lại sơn môn. Dựng lại cái tên đã bị chôn cùng đêm diệt môn.'],
         choices: [
@@ -1003,18 +1003,35 @@
     const title = document.createElement('div'); title.className = 'tcdt-title';
     title.textContent = 'Di tông phục hưng · Đêm diệt môn';
     const ctrl = document.createElement('div'); ctrl.className = 'tcdt-ctrl';
+    const soundBtn = document.createElement('button'); soundBtn.className = 'tcdt-btn'; soundBtn.textContent = 'Tắt tiếng';
     const pauseBtn = document.createElement('button'); pauseBtn.className = 'tcdt-btn'; pauseBtn.textContent = 'Tạm dừng';
     const skip = document.createElement('button'); skip.className = 'tcdt-btn'; skip.textContent = 'Bỏ qua ✕';
-    ctrl.append(pauseBtn, skip); top.append(title, ctrl);
+    ctrl.append(soundBtn, pauseBtn, skip); top.append(title, ctrl);
     overlay.append(stage, veil, top);
     document.body.append(overlay);
     let raf = 0;
     let idx = 0, done = false, paused = false, luaChon = 'an_nhan';
+    let soundOn = true; try { soundOn = localStorage.getItem('tong_chu_di_tong:thuyet-minh') !== 'off'; } catch (e) {}
+    const narration = document.createElement('audio'); narration.preload = 'auto';
+    let advanceFn = null, sceneStart = 0, sceneDur = 0, remainingMs = 0, advanced = false;
+    const stopNarration = () => { try { narration.pause(); narration.removeAttribute('src'); narration.load(); } catch (e) {} };
+    const playNarration = () => {
+      if (!soundOn || paused || done) return;
+      const pr = narration.play();
+      if (pr && pr.catch) pr.catch(() => { soundBtn.textContent = 'Bật thuyết minh'; });
+    };
+    soundBtn.textContent = soundOn ? 'Tắt tiếng' : 'Bật thuyết minh';
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!soundOn || narration.paused) { soundOn = true; soundBtn.textContent = 'Tắt tiếng'; playNarration(); }
+      else { soundOn = false; soundBtn.textContent = 'Bật thuyết minh'; narration.pause(); }
+      try { localStorage.setItem('tong_chu_di_tong:thuyet-minh', soundOn ? 'on' : 'off'); } catch (err) {}
+    });
     let timers = [];
     const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
     const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
     const finish = (lua, sonMon) => {
-      if (done) return; done = true; clearTimers(); cancelAnimationFrame(raf); overlay.remove();
+      if (done) return; done = true; clearTimers(); cancelAnimationFrame(raf); stopNarration(); overlay.remove();
       if (!replay) {
         try { tt.game.modAction(MOD_ID, 'ghi_lua_dau', { lua: lua || luaChon || 'an_nhan', sonMon: sonMon || 'go' }); }
         catch (e) { if (storyMod) storyMod.log('Ghi lựa chọn mở đầu lỗi: ' + e.message); }
@@ -1063,9 +1080,18 @@
         cap.append(p); return p;
       });
       overlay.append(cap);
-      const step = sc.dur / (lineEls.length + 1);
-      lineEls.forEach((el, i) => later(() => el.classList.add('on'), reduced ? 0 : 500 + i * step));
+      const lens = sc.lines.map((l) => Math.max(8, String(typeof l === 'object' ? l.who : l).length));
+      const totalLen = lens.reduce((a, b) => a + b, 0); let acc = 0;
+      lineEls.forEach((el, i) => { const at = reduced ? 0 : 400 + (acc / totalLen) * (sc.dur - 1800); acc += lens[i]; later(() => el.classList.add('on'), at); });
+      advanced = false; sceneDur = sc.dur; sceneStart = Date.now(); remainingMs = sc.dur;
+      if (sc.audio) {
+        try { narration.src = storyMod.assetUrl(sc.audio); narration.currentTime = 0; } catch (e) { try { storyMod.log('Cutscene: không tải được thuyết minh ' + sc.audio); } catch (err) {} }
+        narration.onerror = () => { try { storyMod.log('Cutscene: lỗi phát thuyết minh ' + sc.audio); } catch (e) {} };
+        narration.onended = () => { if (!paused && !advanced) later(() => advanceFn && advanceFn(), 900); };
+        playNarration();
+      }
       const advance = () => {
+        if (advanced) return; advanced = true; narration.pause();
         cap.remove();
         if (sc.choices) {
           const box = document.createElement('div'); box.className = 'tcdt-auto-choices';
@@ -1083,16 +1109,17 @@
         else finish(luaChon, 'go');
       };
       if (!paused) later(advance, sc.dur);
-      overlay._tcdtAdvance = advance;
+      overlay._tcdtAdvance = advance; advanceFn = advance;
       overlay._tcdtCap = cap;
     };
     pauseBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       paused = !paused;
       pauseBtn.textContent = paused ? 'Chiếu tiếp' : 'Tạm dừng';
-      overlay.querySelectorAll('.tcdt-scene img'); overlay.querySelectorAll('.tcdt-scene video').forEach((v) => { if (paused) v.pause(); else v.play().catch(() => {}); }); overlay.querySelectorAll('.tcdt-scene img').forEach((el) => { el.style.animationPlayState = paused ? 'paused' : ''; });
-      if (paused) { clearTimers(); cancelAnimationFrame(raf); }
-      else { showScene(); }
+      overlay.querySelectorAll('.tcdt-scene video').forEach((v) => { if (paused) v.pause(); else v.play().catch(() => {}); });
+      overlay.querySelectorAll('.tcdt-scene img').forEach((el) => { el.style.animationPlayState = paused ? 'paused' : ''; });
+      if (paused) { remainingMs = Math.max(600, sceneDur - (Date.now() - sceneStart)); clearTimers(); narration.pause(); }
+      else { sceneStart = Date.now() - (sceneDur - remainingMs); later(() => advanceFn && advanceFn(), remainingMs); playNarration(); }
     });
     skip.addEventListener('click', (e) => { e.stopPropagation(); finish(luaChon, 'go'); });
     showScene();
