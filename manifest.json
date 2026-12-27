@@ -144,6 +144,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tu_nghe_tai_cau_truc",
+      "name": "Tứ Nghệ – Tái Cấu Trúc",
+      "version": "0.20.6",
+      "desc": "Tái cấu trúc Tứ Nghệ: tay nghề, đồ Tinh Phẩm, khảo hạch thực chiến, Linh Điền bàn cờ, Vạn Yêu Lâu, kinh tế nguyên liệu.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/tu_nghe_tai_cau_truc/main.js",
+          "pack": "main.js",
+          "sha256": "aca80ffa627528a63c56076717cfe6ade970315f8f205a2ebece43225d82b258"
+        },
+        {
+          "path": "mods/tu_nghe_tai_cau_truc/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "2faba1d78d3d59bf5dfcdb37822c5ece9bc41cf248ddbfd92d54fceb75844e4f"
+        }
+      ],
+      "changes": [
+        {
+          "v": "0.20.6",
+          "notes": "Thêm vào Emyeu Hub."
+        }
+      ]
     }
   ]
 }
