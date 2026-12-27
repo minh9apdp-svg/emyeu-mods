@@ -1,6 +1,6 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 2.17.0
+version: 2.17.1
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
@@ -16,6 +16,6 @@ description: |
   linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên
   Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật
   tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù
-  và kết cục. Mở đầu là cutscene động 4 tranh tự chiếu như video: sơn môn bị đánh, lão tông chủ giữ cổng, trao Ấn và trứng kỳ lân, ôm bảo vật trốn vào rừng mưa; mưa rơi khói lửa bập bùng, chữ in thẳng lên tranh hiện dần không khung, ghép thành một video duy nhất lồng tiếng thuyết minh giọng trầm buồn, chữ in sẵn lên tranh hiện dần theo lời, có nút bật/tắt tiếng. Các mốc sau cutscene tranh thủy mặc hộp thoại góc tranh.
+  và kết cục. Mở đầu là cutscene động 4 tranh tự chiếu như video: sơn môn bị đánh, lão tông chủ giữ cổng, trao Ấn và trứng kỳ lân, ôm bảo vật trốn vào rừng mưa; mưa rơi khói lửa bập bùng, chữ in thẳng lên tranh hiện dần không khung, ghép thành một video duy nhất lồng tiếng thuyết minh giọng trầm buồn, chữ in sẵn lên tranh hiện dần theo lời, có nút bật/tắt tiếng. Dưới thuyết minh có sound nền trận đánh hai tông môn nhỏ: tiếng hò hét xa, kiếm chém leng keng, kiến trúc sụp đổ, mưa tí tách, lửa bập bùng; cảnh sáu năm sau dịu thành mưa, gió và chuông xa. Các mốc sau cutscene tranh thủy mặc hộp thoại góc tranh.
   Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp đồng bộ cảnh giới chủ Phàm Nhân tới Hóa Thần, máu/công 2,5 lần chủ, nở ra Thánh huyết đúng bậc huyết mạch, dòng độc nhất Nhân Đức Thánh Huyết hộ chủ, chiêu Tường Thụy Nhân Đức, thuộc Ấn Tâm Kỳ Lân tộc riêng, chân dung ngự linh riêng từng cấp. Kèm tâm pháp ngự thú gốc Dưỡng Thú Quyết (phẩm 2, học được từ Phàm Nhân). Kèm Thông Thần Đan gốc (thần thức +12, ngự lực +3) đủ đeo kỳ lân 29 từ Phàm Nhân. Vạn Thú Sơn Trang mang phái ngự thú (ngu_thu) và nét Ngự thú: Tàng Kinh Các/bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh, bảo khố nhận yêu tài. Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
 script: main.js
