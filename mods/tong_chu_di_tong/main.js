@@ -618,20 +618,37 @@
     + '.tcdt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
     + 'animation:tcdt-zoom 16s ease-in-out infinite alternate}'
     + '@keyframes tcdt-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}'
-    + '.tcdt-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(5,8,14,.6) 100%);pointer-events:none}'
+    + '.tcdt-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(5,8,14,.32) 100%);pointer-events:none}'
     + '.tcdt-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}'
     + '.tcdt-title{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#e8d9b0;text-shadow:0 1px 6px #000}'
     + '.tcdt-btn{background:rgba(20,16,10,.55);color:#f5eedd;border:1px solid rgba(232,217,176,.55);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:14px}'
-    + '.tcdt-box{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));'
-    + 'width:min(860px,calc(100% - 28px));box-sizing:border-box;cursor:pointer;'
-    + 'background:linear-gradient(rgba(16,13,9,.85),rgba(16,13,9,.94));border:1px solid rgba(232,217,176,.45);'
-    + 'border-radius:14px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}'
-    + '.tcdt-name{color:#e9c46a;font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:6px}'
-    + '.tcdt-text{font-size:clamp(16px,2.6vw,20px);line-height:1.65;min-height:3.3em;text-shadow:0 1px 3px rgba(0,0,0,.8)}'
-    + '.tcdt-hint{text-align:right;font-size:13px;color:#cbbd93;margin-top:8px}'
-    + '.tcdt-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}'
-    + '.tcdt-choice{text-align:left;background:rgba(232,217,176,.08);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
-    + 'border-radius:10px;padding:12px 16px;font-size:clamp(15px,2.4vw,18px);cursor:pointer;font-family:inherit;line-height:1.5}';
+    // Khối chữ gọn ở góc trống của tranh (mặc định dưới phải; tranh chủ thể
+    // bên phải thì thêm .tcdt-left để chữ sang góc dưới trái), nền mờ
+    // gradient trong suốt để tranh hiện gần như toàn bộ.
+    + '.tcdt-box{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));'
+    + 'width:min(520px,45vw);max-height:calc(100% - 92px);overflow-y:auto;box-sizing:border-box;cursor:pointer;'
+    + 'background:linear-gradient(160deg,rgba(10,12,16,.14),rgba(10,12,16,.68) 55%,rgba(10,12,16,.8));'
+    + '-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);'
+    + 'border-top:1px solid rgba(232,217,176,.35);border-left:1px solid rgba(232,217,176,.18);'
+    + 'border-radius:12px;padding:14px 16px 10px;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.55)}'
+    + '.tcdt-box.tcdt-left{right:auto;left:max(16px,env(safe-area-inset-left));'
+    + 'background:linear-gradient(200deg,rgba(10,12,16,.14),rgba(10,12,16,.68) 55%,rgba(10,12,16,.8));'
+    + 'border-left:none;border-right:1px solid rgba(232,217,176,.18)}'
+    + '@media (max-width:700px){.tcdt-box{width:min(80vw,440px);right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:12px 14px 8px}'
+    + '.tcdt-box.tcdt-left{left:10px}}'
+    + '.tcdt-name{color:#e9c46a;font-size:14px;font-weight:600;letter-spacing:.04em;margin-bottom:6px}'
+    + '.tcdt-text{font-size:clamp(15px,1.9vw,18px);line-height:1.6}'
+    + '.tcdt-hint{text-align:right;font-size:12px;color:#d8c99e;margin-top:6px}'
+    + '.tcdt-choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}'
+    + '.tcdt-choice{text-align:left;background:rgba(16,14,10,.45);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
+    + 'border-radius:10px;padding:9px 12px;font-size:clamp(14px,1.8vw,16px);cursor:pointer;font-family:inherit;line-height:1.45}';
+  // Tranh chủ thể nằm bên phải (trao Ấn, giơ Ấn phục thù, chiến thư) thì
+  // khối chữ sang góc dưới trái; còn lại góc dưới phải vốn trống núi mây.
+  const STORY_LEFT = ['trao_an', 'phuc_thu', 'chuong8_chien_thu'];
+  function storyCorner(box, imgPath) {
+    const left = STORY_LEFT.some((k) => String(imgPath || '').includes(k));
+    box.classList.toggle('tcdt-left', left);
+  }
   function openStoryCutscene(tt, opts) {
     if (!storyMod || typeof document === 'undefined') return false;
     if (document.querySelector('.tcdt-overlay')) return false;
@@ -678,6 +695,7 @@
     skip.textContent = 'Bỏ qua ✕';
     top.append(title, skip);
     const box = document.createElement('div'); box.className = 'tcdt-box';
+    storyCorner(box, 'img/cot_truyen/trao_an.webp');
     const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
     const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
     const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
@@ -703,6 +721,7 @@
       const node = nodes[idx];
       if (node.img) {
         img.style.display = '';
+        storyCorner(box, node.img);
         try { img.src = storyMod.assetUrl(node.img); } catch (e) { img.style.display = 'none'; }
       }
       nameEl.textContent = node.name || '';
@@ -728,7 +747,7 @@
       }
     };
     skip.addEventListener('click', (e) => { e.stopPropagation(); finish(luaChon, 'go'); });
-    box.addEventListener('click', () => {
+    overlay.addEventListener('click', () => {
       if (nodes[idx].choices) return;
       if (idx < nodes.length - 1) { idx++; show(); }
     });
@@ -759,6 +778,7 @@
     skip.textContent = 'Bỏ qua ✕';
     top.append(title, skip);
     const box = document.createElement('div'); box.className = 'tcdt-box';
+    storyCorner(box, cut.img);
     const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
     nameEl.textContent = beat.chuong;
     const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
@@ -790,7 +810,7 @@
         hint.textContent = 'Chạm để tiếp tục ▾';
       }
     };
-    box.addEventListener('click', () => {
+    overlay.addEventListener('click', () => {
       if (idx < lines.length - 1) { idx++; show(); }
     });
     show();

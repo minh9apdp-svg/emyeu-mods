@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:17",
+  "updated": "2026-12-27 06:22",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.4.1",
+      "version": "2.4.2",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, cutscene tranh từng chương, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -427,15 +427,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "acf57c46bc2b6054beca09029bc5b76c68a92715b30c6740e57a784714a05eae"
+          "sha256": "af8290736be6f03d6dff5c452dd016b72134868ca89ff2dc2eb612b1cb90bfa3"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "05b613e09c518ce358a9b86af39e2f985280beb01c2eb4e92ef65d77c8facb33"
+          "sha256": "178ef11b8a347c923ebff63e4088eefe68f683778d462f94b818b05d443caaf3"
         }
       ],
       "changes": [
+        {
+          "v": "2.4.2",
+          "notes": [
+            "Cutscene: hộp thoại thu thành khối chữ gọn ở góc trống của tranh, nền mờ gradient trong suốt, tranh hiện gần như toàn bộ; chạm bất cứ đâu để tiếp tục."
+          ]
+        },
         {
           "v": "2.4.1",
           "notes": [
