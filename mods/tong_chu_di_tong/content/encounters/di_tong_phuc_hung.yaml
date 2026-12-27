@@ -1,10 +1,9 @@
-# Cốt truyện "Di tông phục hưng" 2.4.0 — mốc weight 0, chỉ mở bằng action
-# mo_cot_truyen khi tiến triển thật đạt điều kiện (main.js), kèm cutscene
-# tranh từng chương. Nhân vật: đệ tử đầu tiên (NPC thật, tên ngẫu nhiên, thiên linh căn), Tống Viễn Sơn (trưởng
-# lão Thanh Tùng Môn, cố nhân lão tông chủ Tạ Vân Sơn), bà Liễu quán trà,
-# Hứa Tam (gian tế bị ép), Thiết Vô Ngân (môn chủ Hắc Thiết Môn, đại đệ tử
-# bị trục xuất của Vạn Thú Sơn Trang xưa). Lựa chọn ghi cờ chon, chương sau
-# nhắc lại trong cutscene chương do main.js chèn theo cờ (validator không nhận biến lc_* chưa khai báo trong text encounter).
+# Cốt truyện "Di tông phục hưng" 2.5.0 — gọn 4 mốc: mở đầu gộp dựng sơn
+# môn (cutscene trong main.js), đệ tử đầu tiên (sự kiện Trước mắt khi
+# Luyện Khí), lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần
+# sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch),
+# quyết chiến phục thù, kết cục. Mốc weight 0, mở bằng action
+# mo_cot_truyen kèm cutscene tranh (main.js), trừ đệ tử bấm ở Trước mắt.
 - id: ev.tong_chu_di_tong_de_tu_dau
   kind: su_kien
   ten: Đệ tử đầu tiên
@@ -28,183 +27,73 @@
         - time: 0.5
         - tong_chu_di_tong_story: { stage: 3, prestige: 5, power: 10, than_thuc: 1, chon: de_tu_thu, de_tu: thu }
         - log: Ba tháng trông thú qua đi, cô bé thiên linh căn vẫn ở lại, tay chai thêm, mắt sáng thêm. Người ở lại được, mới là người của sơn trang.
-- id: ev.tong_chu_di_tong_mieu_ky_uc
+- id: ev.tong_chu_di_tong_nghe_don
   kind: su_kien
-  ten: Ký ức của linh miêu
+  ten: Nghe đồn kẻ diệt tông
   weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  requires: { xuat_than: tong_chu_di_tong_tong_chu, canh_gioi: ">= 4" }
   text: >-
-    Mặc Ngọc ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài
-    không giống tiếng mèo. Ấn ngọc ấm lên trong tay áo. Trước mắt ngươi, sương núi cuộn thành ký ức của
-    hộ sơn thần thú: cờ đen không chữ, xích sắt kéo lê trên bậc đá, và một người đàn ông trẻ đeo nhẫn sắt đen,
-    đứng nhìn hộ sơn đại trận sụp xuống mà không ra tay. Hắn quay đầu lại. Gương mặt ấy, ngươi từng thấy
-    trong tranh treo ở điện thờ xưa, hàng đại đệ tử.
+    Nguyên Anh đã thành, danh tiếng Vạn Thú Sơn Trang truyền khắp vùng, nhân mạch của ngươi nay đủ sức
+    lần lại chuyện cũ. Dưới quán trà ven trấn, người kể chuyện hạ giọng: "Vạn Thú Sơn Trang năm xưa đâu phải
+    thua một tông môn. Nghe nói chỉ một người ra tay — một đại tu sĩ Hóa Thần sơ kỳ, một đêm mưa san bằng
+    cả sơn môn, lão tông chủ Tạ Vân Sơn chết trận giữ cổng."
+    Mười mấy năm, kẻ thù chỉ là bóng đen trong mưa. Nay ngươi đã là Nguyên Anh, đã đến lúc biết mặt hắn.
   choices:
-    - text: Ôm Mặc Ngọc, ghi nhớ từng chi tiết trong ký ức ấy (thần thức +2, tu vi +1, linh thạch +100)
+    - text: Huy động nhân mạch khắp vùng, dò hỏi tung tích kẻ diệt tông (thần thức +2, uy danh +10, linh thạch +300)
       effects:
-        - time: 0.1
-        - tong_chu_di_tong_story: { stage: 4, than_thuc: 2, tu_vi: 1, stones: 100, chon: ky_uc_nho }
-        - log: Cờ đen, xích sắt, nhẫn sắt đen, và một gương mặt quen thuộc. Kẻ diệt môn không còn là bóng ma vô danh.
-    - text: Vuốt lông trấn an nó, chuyện cũ để sau (đạo tâm +2, uy danh +5, linh thạch +50)
-      effects:
-        - time: 0.1
-        - tong_chu_di_tong_story: { stage: 4, dao_tam: 2, prestige: 5, stones: 50, chon: ky_uc_de }
-        - log: Mặc Ngọc dụi đầu vào tay ngươi rồi ngủ. Ký ức ấy, nó giữ hộ ngươi cũng được. Nhưng gương mặt kia, ngươi không quên nổi.
-- id: ev.tong_chu_di_tong_lan_can
-  kind: su_kien
-  ten: Tông lân cận dòm ngó
-  weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
-  text: >-
-    Danh tiếng sơn trang mới dựng đã truyền xuống trấn. Thanh Tùng Môn sai đoàn sứ giả tới "chúc mừng",
-    dẫn đầu là trưởng lão Tống Viễn Sơn, tóc bạc, cố nhân của lão tông chủ Tạ Vân Sơn.
-    Ông nhìn biển sơn môn rất lâu, rồi nhìn quả ấn bên hông ngươi: "Vạn Thú Sơn Trang. Cái tên này,
-    lão phu tưởng đã chôn theo đêm mưa năm ấy. Vân Sơn huynh… có để lại lời gì không?"
-    Sau lưng ông, mấy đệ tử Thanh Tùng Môn liếc vào thú viên, đếm từng con thú.
-  choices:
-    - text: Hòa hoãn tiếp đãi, tặng lễ vật, nhận Tống Viễn Sơn làm cố nhân của di tông (−60 linh thạch, uy danh +10, đạo tâm +1, Thanh Tùng Môn tặng lại 200 linh thạch)
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 4, ke_thu: true, than_thuc: 2, prestige: 10, stones: 300, chon: nghe_don_hoi }
+        - log: Nhân mạch truyền tin về từng mảnh, ghép lại thành một cái tên. Kẻ diệt tông đã lộ diện trong Nhân mạch của ngươi, gắn nhãn tử thù.
+    - text: Lặng lẽ ghi nhớ, tự mình lần theo dấu vết năm xưa (khí vận +2, uy danh +5, linh thạch +100)
       effects:
         - time: 0.2
-        - tong_chu_di_tong_story: { stage: 5, stones: 140, prestige: 10, dao_tam: 1, chon: lan_can_hoa }
-        - log: "Tống Viễn Sơn uống cạn chén trà, để lại một câu: \"Có chuyện, cứ sai người xuống Thanh Tùng Môn.\" Sơn trang thêm một thiện duyên."
-    - text: Uy hiếp bằng uy áp tông chủ, tiễn khách không lễ (uy danh +12, nhân sự +5, khí vận +1)
-      effects:
-        - time: 0.1
-        - tong_chu_di_tong_story: { stage: 5, prestige: 12, power: 5, khi_van: 1, chon: lan_can_uy }
-        - log: "Tống Viễn Sơn thở dài lui xuống núi: \"Tính khí này, giống hệt Vân Sơn huynh.\" Từ nay nhắc tới Vạn Thú Sơn Trang, người ta nói nhỏ hơn một chút."
-- id: ev.tong_chu_di_tong_manh_moi
-  kind: su_kien
-  ten: Lệnh bài sắt đen
-  weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
-  text: >-
-    Trong một chuyến xuống núi, ngươi nhặt được nửa tấm lệnh bài sắt đen khắc hình xích khóa thú,
-    giống hệt ký ức Mặc Ngọc cho thấy. Quán trà ven đường, bà Liễu già nhìn thấy liền biến sắc, tay rót trà run bần bật:
-    "Cất đi, cậu. Ấy là dấu của Hắc Thiết Môn. Mười mấy năm trước, chính chúng san bằng một tông ngự thú trong một đêm mưa.
-    Môn chủ của chúng tên Thiết Vô Ngân. Nghe nói… hắn từng là đại đệ tử của tông ấy, bị trục xuất vì lấy xích sắt khóa linh thú."
-  choices:
-    - text: Hỏi kỹ lai lịch Hắc Thiết Môn, trả linh thạch bịt miệng bà Liễu (−40 linh thạch, thần thức +2, uy danh +5, bà Liễu chỉ chỗ giấu 150 linh thạch)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 6, stones: 110, than_thuc: 2, prestige: 5, chon: manh_moi_hoi }
-        - log: Hắc Thiết Môn, tông luyện khí lấy xích sắt khóa linh thú làm pháp môn. Kẻ thù đã có tên, và một quá khứ không ai muốn nhắc.
-    - text: Giấu lệnh bài vào tay áo, lặng lẽ rời quán (khí vận +2, uy danh +5)
-      effects:
-        - time: 0.05
-        - tong_chu_di_tong_story: { stage: 6, khi_van: 2, prestige: 5, chon: manh_moi_giau }
-        - log: Nửa tấm lệnh bài lạnh ngắt trong tay áo. Thiết Vô Ngân. Ngươi đã biết phải tìm ai.
-- id: ev.tong_chu_di_tong_gian_te
-  kind: su_kien
-  ten: Gian tế trong sơn trang
-  weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
-  text: >-
-    Đêm trăng, Mặc Ngọc chặn một bóng người ở góc thú viên. Bản vẽ địa hình sơn trang rơi xuống đất.
-    Hứa Tam, tạp dịch mới vào, quỳ sụp xuống, trong người giấu lệnh bài sắt đen nguyên vẹn:
-    "Tông chủ tha mạng. Em gái con bị Hắc Thiết Môn giữ ở mỏ sắt. Con không vẽ, nó chết.
-    Chúng chỉ muốn biết sơn trang đã lớn tới đâu, ấn có thật ở đây không."
-    Đệ tử đầu tiên của ngươi cầm kiếm gỗ đứng sau lưng, tay run. Hứa Tam từng dạy nàng mài dao, vá áo cho nàng.
-  choices:
-    - text: Thẩm vấn rồi thả Hứa Tam, gửi lời thách thức về Hắc Thiết Môn (uy danh +10, đạo tâm +1, linh thạch +200 từ bản đồ doanh trại)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 7, prestige: 10, dao_tam: 1, stones: 200, chon: gian_te_tha }
-        - log: "Hứa Tam mang theo một câu về Hắc Thiết Môn: \"Di tông chưa chết. Cứ tới mà xem.\" Đệ tử đầu tiên của ngươi nhìn theo bóng hắn xuống núi rất lâu."
-    - text: Phế tu vi Hứa Tam, trục xuất khỏi núi, răn đe kẻ dòm ngó (uy danh +14, nhân sự +5, khí vận +1)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 7, prestige: 14, power: 5, khi_van: 1, chon: gian_te_phe }
-        - log: Tin gian tế bị phế tu vi truyền khắp vùng. Đệ tử đầu tiên của ngươi im lặng ba ngày. Kẻ muốn dò sơn trang, phải cân nhắc lại.
-- id: ev.tong_chu_di_tong_an_thuc_tinh
-  kind: su_kien
-  ten: Ấn thức tỉnh
-  weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
-  text: >-
-    Đêm trăng tròn, Vạn Thú Ngự Ấn trong tay ngươi bỗng ấm lên như có tim đập,
-    kỳ lân trên ấn mở mắt, tiếng thú gầm vọng từ bốn phía rừng sâu đáp lại. Mặc Ngọc ngồi thẳng trên bậc đá,
-    mắt xanh sáng như hai ngọn đèn. Trong thức hải, giọng lão tông chủ Tạ Vân Sơn vọng lại từ đêm mưa năm ấy:
-    "Ấn nhận chủ không phải vì huyết mạch. Ấn nhận người còn nhớ tên sơn trang."
-  choices:
-    - text: Ngồi thiền cùng ấn tới sáng, lĩnh ngộ ngự thú chân quyết (tu vi +3, thần thức +2, uy danh +5)
-      effects:
-        - time: 1
-        - tong_chu_di_tong_story: { stage: 8, tu_vi: 3, than_thuc: 2, prestige: 5, chon: an_thien }
-        - log: Ngự thú chân quyết chảy vào thức hải. Đàn thú quanh sơn trang cúi đầu về phía sơn môn.
-    - text: Giơ ấn lên sơn môn, để đàn thú và đệ tử chứng kiến tân tông chủ (uy danh +15, nhân sự +10, khí vận +1)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 8, prestige: 15, power: 10, khi_van: 1, chon: an_gio }
-        - log: Vạn thú gầm vang đáp lại ấn tín. Đệ tử đầu tiên dẫn các đệ tử quỳ xuống. Vạn Thú Sơn Trang, danh xứng với thực.
-- id: ev.tong_chu_di_tong_chuan_bi
-  kind: su_kien
-  ten: Trước ngày phục thù
-  weight: 0
-  requires: { xuat_than: tong_chu_di_tong_tong_chu }
-  text: >-
-    Mũi tên sắt đen ghim chiến thư lên cổng sơn môn lúc hoàng hôn. Chữ viết cứng như khắc đá:
-    "Tạ Vân Sơn chết rồi, ấn phải về tay người xứng đáng. Ta là đại đệ tử của Vạn Thú Sơn Trang,
-    ngươi chỉ là đứa trẻ nhặt được ấn trong mưa. Hẹn quyết chiến trước sơn môn. — Thiết Vô Ngân."
-    Đệ tử đầu tiên đọc xong, nắm chặt kiếm gỗ: "Sư phụ, đánh thì đánh. Sơn trang này là nhà của con."
-  choices:
-    - text: Nhận chiến thư, hẹn ngày quyết chiến (uy danh +10, nhân sự +10)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 9, prestige: 10, power: 10, chon: chuan_bi_danh }
-        - log: Chiến thư đã nhận. Sơn trang mài kiếm, cho thú ăn no, chờ ngày quyết chiến.
-    - text: Câu giờ thêm ít năm, tích lũy thực lực rồi mới đánh (thần thức +2, uy danh +5, linh thạch +200)
-      effects:
-        - time: 0.2
-        - tong_chu_di_tong_story: { stage: 8, cho_nam: 10, than_thuc: 2, prestige: 5, stones: 200, chon: chuan_bi_cho }
-        - log: "Ngươi hồi thư hẹn lại mười năm, kèm một câu: \"Ấn ở đây. Có giỏi thì tự tới lấy.\" Phục thù không vội, di tông không được thua trận này."
+        - tong_chu_di_tong_story: { stage: 4, ke_thu: true, khi_van: 2, prestige: 5, stones: 100, chon: nghe_don_lang }
+        - log: Không kinh động ai, ngươi tự ghép các mảnh tin đồn thành một cái tên. Kẻ diệt tông đã lộ diện trong Nhân mạch của ngươi, gắn nhãn tử thù.
 - id: ev.tong_chu_di_tong_quyet_chien
   kind: chien_dau
   ten: Quyết chiến phục thù
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    Bình minh, cờ đen Hắc Thiết Môn đã dựng dưới chân núi. Thiết Vô Ngân đeo nhẫn sắt đen đứng trước trận,
-    xích sắt quấn quanh tay, cười lạnh: "Sư phụ thà trao ấn cho một đứa trẻ không người thân, cũng không trao cho ta.
-    Hôm nay ta tới lấy thứ vốn thuộc về mình, và nhổ cỏ tận gốc."
-    Sau lưng ngươi là sơn môn mới dựng, đệ tử đầu tiên cùng các đệ tử, đàn thú và Mặc Ngọc đen trên bậc đá.
-    Trước mặt là kẻ diệt môn.
+    Bình minh trên sơn môn. Kẻ diệt tông năm xưa đứng giữa không trung trước biển sơn môn,
+    uy áp Hóa Thần sơ kỳ đè xuống như núi, áo bào bay trong gió sớm. Một đêm mưa mười mấy năm trước,
+    chính người này san bằng Vạn Thú Sơn Trang, lão tông chủ Tạ Vân Sơn chết trận giữ cổng.
+    Sau lưng ngươi là sơn môn mới dựng, đệ tử và đàn thú, Mặc Ngọc đen trên bậc đá, ấn ngọc ấm lên trong tay.
+    Nguyên Anh đối Hóa Thần, chênh một đại cảnh giới. Nhưng món nợ diệt tông, hôm nay phải tính.
   choices:
-    - text: "Giơ Vạn Thú Ngự Ấn, nghênh chiến phục thù (thắng uy danh +30, nhân sự +15, linh thạch +1000, đạo tâm +2)"
+    - text: "Giơ Vạn Thú Ngự Ấn, nghênh chiến phục thù (thắng uy danh +40, nhân sự +20, linh thạch +2000, đạo tâm +2)"
       effects:
-        - combat: enemy.tong_chu_di_tong_hac_thiet_chu
+        - combat: enemy.tong_chu_di_tong_ke_diet_tong
           muc: tinh_anh
-          kem:
-            - id: enemy.tong_chu_di_tong_hac_thiet_truong_lao
-              muc: tinh_anh
-        - tong_chu_di_tong_story: { stage: 10, ket: thang, prestige: 30, power: 15, stones: 1000, dao_tam: 2, if: won }
-        - tong_chu_di_tong_story: { stage: 10, ket: thua, prestige: -5, stones: 200, dao_tam: 1, if: lost }
-        - tong_chu_di_tong_story: { stage: 9, cho_nam: 5, if: fled }
+        - tong_chu_di_tong_story: { stage: 5, ket: thang, prestige: 40, power: 20, stones: 2000, dao_tam: 2, if: won }
+        - tong_chu_di_tong_story: { stage: 5, ket: thua, prestige: -5, stones: 300, dao_tam: 1, if: lost }
+        - tong_chu_di_tong_story: { stage: 4, cho_nam: 5, if: fled }
     - text: Đàm phán hòa hoãn, đổi linh thạch lấy bình an cho sơn trang (−500 linh thạch, đạo tâm +1)
       effects:
         - time: 0.5
-        - tong_chu_di_tong_story: { stage: 10, ket: hoa, stones: -500, dao_tam: 1 }
-        - log: Thiết Vô Ngân nhận linh thạch, nhìn biển sơn môn rất lâu rồi rút quân. Sơn trang yên bình, nhưng món nợ diệt môn vẫn còn đó.
+        - tong_chu_di_tong_story: { stage: 5, ket: hoa, stones: -500, dao_tam: 1 }
+        - log: Đại tu sĩ Hóa Thần nhận linh thạch, nhìn biển sơn môn rất lâu rồi phất tay áo rời đi. Sơn trang yên bình, nhưng món nợ diệt tông vẫn còn đó.
     - text: Lui binh giữ sơn trang, hẹn ngày tái chiến
       effects:
         - time: 0.2
-        - tong_chu_di_tong_story: { stage: 9, cho_nam: 5 }
-        - log: Ngươi đóng sơn môn, không ứng chiến. Quân Hắc Thiết Môn chửi bới một hồi rồi rút. Đệ tử đầu tiên không nói gì, chỉ mài kiếm sắc thêm.
+        - tong_chu_di_tong_story: { stage: 4, cho_nam: 5 }
+        - log: Ngươi đóng sơn môn, không ứng chiến. Uy áp Hóa Thần rút đi như thủy triều. Đệ tử không nói gì, chỉ mài kiếm sắc thêm.
 - id: ev.tong_chu_di_tong_ket_thang
   kind: su_kien
   ten: Di tông phục hưng
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    Cờ đen đổ xuống dưới sơn môn. Thiết Vô Ngân quỳ trong bùn, nhẫn sắt đen vỡ làm đôi,
-    nhìn biển sơn môn mà cười như khóc: "Sư phụ… người chọn đúng rồi."
-    Ngươi đứng trên bậc đá, giơ cao Vạn Thú Ngự Ấn, Đệ tử đầu tiên dẫn các đệ tử và đàn thú gầm vang phía sau.
-    Đêm diệt môn năm xưa, lão tông chủ trao ấn cho một đứa trẻ không người thân;
-    hôm nay đứa trẻ ấy đã dựng lại sơn trang, và trả xong món nợ máu.
+    Uy áp Hóa Thần tan như mây khói trước sơn môn. Kẻ một đêm diệt cả Vạn Thú Sơn Trang năm xưa
+    bại dưới tay truyền nhân của di tông, trước biển sơn môn mới dựng, trước đệ tử và đàn thú.
+    Ngươi đứng trên bậc đá giơ cao Vạn Thú Ngự Ấn. Đêm diệt môn năm xưa, lão tông chủ trao ấn cho
+    một đứa trẻ không người thân; hôm nay đứa trẻ ấy đã dựng lại sơn trang, và trả xong món nợ máu
+    với một đại tu sĩ Hóa Thần.
   choices:
-    - text: Lập bia tưởng niệm lão tông chủ Tạ Vân Sơn trước sơn môn, tha cho tàn quân Hắc Thiết Môn (uy danh +15, linh thạch +500, đạo tâm +1)
+    - text: Lập bia tưởng niệm lão tông chủ Tạ Vân Sơn trước sơn môn (uy danh +20, linh thạch +800, đạo tâm +1)
       effects:
         - time: 0.5
-        - tong_chu_di_tong_story: { stage: 11, prestige: 15, stones: 500, dao_tam: 1 }
+        - tong_chu_di_tong_story: { stage: 6, prestige: 20, stones: 800, dao_tam: 1 }
         - log: Bia đá khắc tên Tạ Vân Sơn dựng trước sơn môn. Di tông đã về nhà.
 - id: ev.tong_chu_di_tong_ket_thua
   kind: su_kien
@@ -212,15 +101,15 @@
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    Trận quyết chiến thua, sơn môn sụp một góc, đệ tử thương vong, Đệ tử đầu tiên bị thương ở vai mà vẫn ôm chặt biển sơn môn không cho đổ.
-    Ấn vẫn trong tay ngươi, Mặc Ngọc vẫn sống, cọ đầu vào tay đệ tử đầu tiên của ngươi. Hắc Thiết Môn cướp phá kho tông rồi rút,
-    Thiết Vô Ngân để lại một câu: "Lần sau, ta lấy ấn."
+    Nguyên Anh đối Hóa Thần, chênh lệch một đại cảnh giới cuối cùng vẫn là một đại cảnh giới.
+    Sơn môn sụp một góc, đệ tử thương vong, biển sơn môn suýt đổ mà vẫn treo. Ấn vẫn trong tay ngươi,
+    Mặc Ngọc vẫn sống. Kẻ diệt tông cướp phá kho tông rồi rời đi, để lại một câu: "Lần sau, ta lấy ấn."
     Di tông chưa chết, chỉ là con đường phục hưng lại dài thêm một đoạn.
   choices:
-    - text: Thu dọn sơn trang, ghi nhớ mối thù này (uy danh +5, đạo tâm +2, linh thạch +200)
+    - text: Thu dọn sơn trang, ghi nhớ mối thù này (uy danh +5, đạo tâm +2, linh thạch +300)
       effects:
         - time: 1
-        - tong_chu_di_tong_story: { stage: 11, prestige: 5, dao_tam: 2, stones: 200 }
+        - tong_chu_di_tong_story: { stage: 6, prestige: 5, dao_tam: 2, stones: 300 }
         - log: Sơn trang trọng thương mà không tan. Chừng nào ấn còn, di tông còn.
 - id: ev.tong_chu_di_tong_ket_hoa
   kind: su_kien
@@ -228,14 +117,14 @@
   weight: 0
   requires: { xuat_than: tong_chu_di_tong_tong_chu }
   text: >-
-    Hắc Thiết Môn rút quân, sơn trang giữ được sơn môn và đệ tử. Ngươi nhìn cờ đen xa dần,
-    tay nắm chặt ấn ngọc. Đệ tử đầu tiên hỏi nhỏ: "Sư phụ, vậy là xong rồi sao?"
+    Đại tu sĩ Hóa Thần rời đi, sơn trang giữ được sơn môn và đệ tử. Ngươi nhìn bóng áo bào khuất dần
+    trong mây, tay nắm chặt ấn ngọc. Đệ tử hỏi nhỏ: "Sư phụ, vậy là xong rồi sao?"
     Ngươi lắc đầu: "Chưa. Nhưng sơn trang còn, người còn, thì còn ngày tính sổ."
     Bình an hôm nay mua bằng linh thạch, nhưng di tông đã đứng vững giữa rừng sâu,
     và thời gian đứng về phía kẻ còn sống.
   choices:
-    - text: Quay về sơn trang, tiếp tục gây dựng (uy danh +8, linh thạch +200, đạo tâm +1)
+    - text: Quay về sơn trang, tiếp tục gây dựng (uy danh +8, linh thạch +300, đạo tâm +1)
       effects:
         - time: 0.5
-        - tong_chu_di_tong_story: { stage: 11, prestige: 8, stones: 200, dao_tam: 1 }
+        - tong_chu_di_tong_story: { stage: 6, prestige: 8, stones: 300, dao_tam: 1 }
         - log: Sơn trang yên bình trở lại. Phục hưng chưa trọn, nhưng di tông đã có chỗ đứng.

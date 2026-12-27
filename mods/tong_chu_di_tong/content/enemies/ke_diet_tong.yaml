@@ -1,0 +1,16 @@
+# Kẻ diệt tông — đại tu sĩ Hóa Thần sơ kỳ (cảnh giới 5, tiểu cảnh giới 0).
+# NPC thật sinh ngẫu nhiên lúc mốc Nguyên Anh (main.js createStoryEnemy,
+# gắn nhãn tử thù trong Nhân mạch); trận quyết chiến dùng khuôn địch này
+# tương đương Hóa Thần sơ kỳ, chiêu theo khuôn địch tu_si cảnh giới 5 gốc
+# (linh_vuc, phap_tuong, than_thuc_tran_ap là chiêu phổ biến nhất ở tầng này).
+- id: enemy.tong_chu_di_tong_ke_diet_tong
+  ten: Đại tu sĩ Hóa Thần sơ kỳ
+  loai: tu_si
+  canh_gioi: 5
+  tieu_canh_gioi: 0
+  he: [kim]
+  chieu: [chieu.linh_vuc, chieu.phap_tuong, chieu.than_thuc_tran_ap]
+  roi:
+    - linh_thach: 1500
+    - tu_vi: 5
+  mo_ta: Kẻ một đêm mưa san bằng Vạn Thú Sơn Trang, lão tông chủ Tạ Vân Sơn chết trận giữ cổng. Đại tu sĩ Hóa Thần sơ kỳ, uy áp như núi.

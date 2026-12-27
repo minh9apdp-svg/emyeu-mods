@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:22",
+  "updated": "2026-12-27 06:32",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,19 +325,19 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.4.3",
-      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, cutscene tranh từng chương, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
+      "version": "2.5.0",
+      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "810ccc74169185da4cf936d694845b065d6e641bb44957f20d6c4d1a6de5bb57"
+          "sha256": "4c732e13432a780597b339853aac330518e75b5fe34383e322c47fcd118439e8"
         },
         {
-          "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
-          "pack": "content/enemies/hac_thiet.yaml",
-          "sha256": "d66ba871e4a96dc39f614943e5b356fe384f6b683da65902015759adce630b0a"
+          "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
+          "pack": "content/enemies/ke_diet_tong.yaml",
+          "sha256": "67c2c0e1dc1f20637f1158ea21d66e9198c7e4f12c3740c943d999fa8068cf96"
         },
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
@@ -355,49 +355,9 @@
           "sha256": "4e76c8bea2a889b496ed561729114c050ee312cd6c415ee4aa568885ebbeb010"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong1_son_mon.webp",
-          "pack": "img/cot_truyen/chuong1_son_mon.webp",
-          "sha256": "f78f5327da4a0d0cec82456d9c6557c912ba531c35593a40fe212ab7f07f1ddd"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong2_de_tu.webp",
-          "pack": "img/cot_truyen/chuong2_de_tu.webp",
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/de_tu.webp",
+          "pack": "img/cot_truyen/de_tu.webp",
           "sha256": "9fb65e2f548ecc58b25053fe6b023343fb498536f9f92bba77e6dd3c324405e6"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong3_ky_uc.webp",
-          "pack": "img/cot_truyen/chuong3_ky_uc.webp",
-          "sha256": "d37a22bea84921327563a2aa62c420aa8203f89bade0affe6e384b96668f838e"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong4_lan_can.webp",
-          "pack": "img/cot_truyen/chuong4_lan_can.webp",
-          "sha256": "f1c8d142f6b87ac2f35d3e2d5a6903d9edc40858eba8f8a54b1da551a9440cf1"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong5_lenh_bai.webp",
-          "pack": "img/cot_truyen/chuong5_lenh_bai.webp",
-          "sha256": "52b328824c1237eec04293273b7c0777664359daeea426c46e9437261a3c4bc6"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong6_gian_te.webp",
-          "pack": "img/cot_truyen/chuong6_gian_te.webp",
-          "sha256": "ce2c917f746034053b96d591382a3138dda3dcd0509ff47098446f6f864a1fd2"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong7_an_thuc_tinh.webp",
-          "pack": "img/cot_truyen/chuong7_an_thuc_tinh.webp",
-          "sha256": "f12dda93515d4da8d25c99a3ad4bbd6085ac97773ff19f4353542d2010ca58e7"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong8_chien_thu.webp",
-          "pack": "img/cot_truyen/chuong8_chien_thu.webp",
-          "sha256": "5d5b566edaa4338689c58a2388f2433e34ef2fc86688fd1c16967a32344be34a"
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/chuong9_quyet_chien.webp",
-          "pack": "img/cot_truyen/chuong9_quyet_chien.webp",
-          "sha256": "02020f000c2fbe9ea5c65ede17ac348e67e5bb9b7d887f57e0d02500d01745b2"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/ket_cuc.webp",
@@ -405,9 +365,19 @@
           "sha256": "19bab3d57295f8a4c302db7f514f3f705629d88ab003cb9203f920cd07eaa09e"
         },
         {
-          "path": "mods/tong_chu_di_tong/img/cot_truyen/phuc_thu.webp",
-          "pack": "img/cot_truyen/phuc_thu.webp",
-          "sha256": "2bdf63fb1fe90c2a11745f8c4b891718c56b6f4649ec6e6408ff9df637fe3ecc"
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/nghe_don.webp",
+          "pack": "img/cot_truyen/nghe_don.webp",
+          "sha256": "b0f716b0af3df8b6de010ce7ee208735999f8db1b396a2afae5c3330c1e291f0"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/quyet_chien.webp",
+          "pack": "img/cot_truyen/quyet_chien.webp",
+          "sha256": "02020f000c2fbe9ea5c65ede17ac348e67e5bb9b7d887f57e0d02500d01745b2"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_mon.webp",
+          "pack": "img/cot_truyen/son_mon.webp",
+          "sha256": "f78f5327da4a0d0cec82456d9c6557c912ba531c35593a40fe212ab7f07f1ddd"
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
@@ -427,15 +397,24 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "4829a4b20a3df44ed8684950651eeb3eb3333719028f4122af0393982ac4cbf7"
+          "sha256": "948ae7fd2d8da3e33a3b082d01724f5ebd9059016fca654a04fd2eac59e342d0"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "67207014ecb390612e9a9310d091dd5694ac954b408b71e01e45d123527c4f10"
+          "sha256": "6d3eec4b8109653bfecb350b73fdd2b00a2070a50b88abe52bfa4639d2a443ac"
         }
       ],
       "changes": [
+        {
+          "v": "2.5.0",
+          "notes": [
+            "Bỏ chương 3-8 cũ (ký ức linh miêu, lân cận, lệnh bài, gian tế, Ấn thức tỉnh, chiến thư).",
+            "Mốc mới: lên Nguyên Anh hiện cutscene nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ, qua nhân mạch biết danh tính.",
+            "Kẻ diệt tông là NPC thật riêng của xuất thân: tên/mọi thứ ngẫu nhiên, chỉ cố định Hóa Thần sơ kỳ, gắn nhãn tử thù trong Nhân mạch.",
+            "Quyết chiến đánh chính kẻ diệt tông Hóa Thần sơ kỳ, thưởng thắng uy danh +40, nhân sự +20, linh thạch +2000."
+          ]
+        },
         {
           "v": "2.4.3",
           "notes": [

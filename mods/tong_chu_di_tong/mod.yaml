@@ -1,6 +1,6 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 2.4.3
+version: 2.5.0
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
@@ -11,11 +11,11 @@ description: |
   không cần Nguyên Anh. Kèm bảo vật cá nhân Vạn Thú Ngự Ấn (gộp từ mod
   Vạn Thú Ngự Ấn, giữ nguyên hiệu ứng; không cần bật mod riêng).
   Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.
-  Kèm cốt truyện "Di tông phục hưng": cutscene đêm diệt môn trao Ấn,
-  mở đầu gộp dựng sơn môn sau sáu năm, 8 chương nối theo tiến triển sơn trang,
-  mỗi chương một cutscene tranh thủy mặc, đệ tử đầu tiên là NPC thật thiên linh căn
-  vào tông qua sự kiện Trước mắt khi đạt Luyện Khí, nhân vật Tống Viễn Sơn,
-  Hứa Tam, Thiết Vô Ngân, lựa chọn ảnh hưởng
-  chương sau, quyết chiến Hắc Thiết Môn.
+  Kèm cốt truyện "Di tông phục hưng" gọn 4 mốc: cutscene đêm diệt môn
+  trao Ấn gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên
+  linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên
+  Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật
+  tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù
+  và kết cục. Mỗi mốc một cutscene tranh thủy mặc, hộp thoại ở góc tranh.
   Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
 script: main.js
