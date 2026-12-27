@@ -466,10 +466,12 @@
       if (value[k]) nv.chiSo[k] = (nv.chiSo[k] || 0) + value[k];
     }
     if (value.de_tu) createStoryDisciple(ctx, h, value.de_tu);
-    if (value.prestige) {
+    if (value.prestige || value.power) {
       const key = run.flags[FLAG_SECT];
       const a = key && run.admin ? run.admin[key] : null;
-      if (a && typeof a.prestige === 'number') a.prestige = Math.max(0, a.prestige + value.prestige);
+      if (a && value.prestige && typeof a.prestige === 'number') a.prestige = Math.max(0, a.prestige + value.prestige);
+      // power = Thế lực/Nhân đinh của tông (nhân sự)
+      if (a && value.power && typeof a.power === 'number') a.power = Math.max(0, a.power + value.power);
     }
   }
 
@@ -657,8 +659,8 @@
       { name: '', text: 'Đêm đêm ngươi vẫn mơ thấy cổng đá xưa cháy đỏ trong mưa, biển "Vạn Thú Sơn Trang" rơi xuống tro, lão tông chủ Tạ Vân Sơn quay lưng đi vào lửa.' },
       { name: '', text: 'Hôm nay, dựng lại sơn môn. Dựng lại cái tên đã bị chôn cùng đêm diệt môn.',
         choices: [
-          { text: 'Tự tay khắc biển "Vạn Thú Sơn Trang", dựng cổng gỗ giữa rừng (uy danh +3, đạo tâm +1)', sonMon: 'go' },
-          { text: 'Thuê thợ dưới trấn, dựng cổng đá cho xứng di tông (−80 linh thạch, uy danh +6)', sonMon: 'da' },
+          { text: 'Tự tay khắc biển "Vạn Thú Sơn Trang", dựng cổng gỗ giữa rừng (uy danh tông môn +10, linh thạch +300, đạo tâm +1)', sonMon: 'go' },
+          { text: 'Thuê thợ dưới trấn, dựng cổng đá cho xứng di tông (−80 linh thạch, uy danh tông môn +10, linh thạch +300, nhân sự +5)', sonMon: 'da' },
         ] },
     ];
     const overlay = document.createElement('div');
@@ -874,12 +876,14 @@
           else nv.chiSo.dao_tam = (nv.chiSo.dao_tam || 0) + 1;
           const key = run.flags[FLAG_SECT];
           const adm = key && run.admin ? run.admin[key] : null;
+          // Dựng lại sơn môn: uy danh tông môn +10, linh thạch +300 (cả hai cách)
+          nv.linhThach = (nv.linhThach || 0) + 300;
+          if (adm && typeof adm.prestige === 'number') adm.prestige += 10;
           if (sonMon === 'da') {
-            nv.linhThach = Math.max(0, (nv.linhThach || 0) - 80);
-            if (adm && typeof adm.prestige === 'number') adm.prestige += 6;
+            nv.linhThach = Math.max(0, nv.linhThach - 80);
+            if (adm && typeof adm.power === 'number') adm.power += 5;
           } else {
             nv.chiSo.dao_tam = (nv.chiSo.dao_tam || 0) + 1;
-            if (adm && typeof adm.prestige === 'number') adm.prestige += 3;
           }
           mod.log('Cốt truyện Di tông phục hưng bắt đầu: '
             + (lua === 'phuc_thu' ? 'thề phục thù' : 'giữ ấn ẩn nhẫn')

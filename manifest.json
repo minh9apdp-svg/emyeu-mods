@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:12",
+  "updated": "2026-12-27 06:17",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,14 +325,14 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, cutscene tranh từng chương, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "42ec37d14e6411669c0089e14cbfb11e81724cfeb491a0fcb73c7f4e40dfbe05"
+          "sha256": "db7e36dc9921e4d90c1b019bc5bf1daf516e77c804c4148868560f2ddd88d0a2"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
@@ -427,15 +427,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "fc401b618f7624a3e54104a50c32507713ff1bb1e4d293c9c58cc415469c5107"
+          "sha256": "acf57c46bc2b6054beca09029bc5b76c68a92715b30c6740e57a784714a05eae"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "055d77157b429bbdeb1c257c2a383411615fa47a9989c816697c8b3725aa755f"
+          "sha256": "05b613e09c518ce358a9b86af39e2f985280beb01c2eb4e92ef65d77c8facb33"
         }
       ],
       "changes": [
+        {
+          "v": "2.4.1",
+          "notes": [
+            "Nâng phần thưởng cốt truyện: dựng sơn môn uy danh +10, linh thạch +300; nhận đệ tử uy danh +5, nhân sự +10; các chương sau và quyết chiến thưởng xứng đáng hơn."
+          ]
+        },
         {
           "v": "2.4.0",
           "notes": [
