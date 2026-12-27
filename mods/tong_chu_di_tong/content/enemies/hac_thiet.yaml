@@ -1,0 +1,25 @@
+# Hắc Thiết Môn — thế lực hư cấu diệt Vạn Thú Sơn Trang năm xưa.
+# Chỉ số theo khuôn địch tu_si gốc cùng cảnh giới (enemy.huyet_y_ma_tu
+# cảnh giới 3, enemy.truong_lao cảnh giới 3 tinh_anh).
+- id: enemy.tong_chu_di_tong_hac_thiet_chu
+  ten: Môn chủ Hắc Thiết Môn
+  loai: tu_si
+  canh_gioi: 3
+  he: [kim]
+  chieu: [chieu.huyet_anh_doat_menh, chieu.huyet_te]
+  tag: [ma_tu]
+  roi:
+    - linh_thach: 300
+    - tu_vi: 3
+  mo_ta: Kẻ đeo nhẫn sắt đen, dùng xích sắt khóa linh thú làm pháp môn. Mười mấy năm trước chính hắn dẫn người san bằng Vạn Thú Sơn Trang trong một đêm mưa.
+- id: enemy.tong_chu_di_tong_hac_thiet_truong_lao
+  ten: Trưởng lão Hắc Thiết Môn
+  loai: tu_si
+  canh_gioi: 2
+  he: [kim]
+  chieu: [chieu.phap_tuong]
+  tag: [ma_tu]
+  roi:
+    - linh_thach: 120
+    - tu_vi: 1
+  mo_ta: Trưởng lão chấp pháp của Hắc Thiết Môn, xích sắt quấn quanh tay, chuyên khóa linh thú của đối phương trong trận.

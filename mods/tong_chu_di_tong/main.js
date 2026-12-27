@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.1.3 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.2.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -326,12 +326,342 @@
     }
   }
 
+  // ── Cốt truyện "Di tông phục hưng" ─────────────────────────────────────
+  // Tiến trình lưu run.flags (theo kiếp, chết/đầu thai reset): stage 0..11,
+  // lua (an_nhan/phuc_thu), ket (thang/thua/hoa), nam bắt đầu, cho_den (năm
+  // hết hạn câu giờ). Mốc nối theo tiến triển thật: cảnh giới, số thành
+  // viên sơn trang, uy danh tông, linh miêu nở/tiến hóa, năm trôi; mọi mốc
+  // đều có đường dự phòng theo năm/cảnh giới để không chặn tiến trình.
+  const FLAG_STORY = 'tong_chu_di_tong_story_stage';
+  const FLAG_STORY_LUA = 'tong_chu_di_tong_story_lua';
+  const FLAG_STORY_KET = 'tong_chu_di_tong_story_ket';
+  const FLAG_STORY_NAM = 'tong_chu_di_tong_story_nam';
+  const FLAG_STORY_CHO = 'tong_chu_di_tong_story_cho_den';
+  let storyMod = null;
+  let storyLastTry = -999;
+
+  function storyMembers(run) {
+    const key = run.flags && run.flags[FLAG_SECT];
+    const slot = key && run.factionOverlay && run.factionOverlay[key]
+      ? run.factionOverlay[key].slot : null;
+    let n = 0;
+    const npcs = run.npc || {};
+    for (const id of Object.keys(npcs)) {
+      const p = npcs[id];
+      if (p && (p.theLuc === key || (slot && p.theLuc === slot))) n++;
+    }
+    return n;
+  }
+  function storyPrestige(run) {
+    const key = run.flags && run.flags[FLAG_SECT];
+    const a = key && run.admin ? run.admin[key] : null;
+    return a && typeof a.prestige === 'number' ? a.prestige : 0;
+  }
+  function storyCat(run) {
+    const fams = (run.nhanVat && run.nhanVat.familiars) || [];
+    return fams.find((f) => f && typeof f.template === 'string'
+      && f.template.includes('linh_mieu')) || fams[0] || null;
+  }
+  const STORY_BEATS = [
+    null,
+    { id: 'ev.tong_chu_di_tong_dung_son_mon', chuong: 'Chương 1 · Dựng lại sơn môn',
+      muc: 'Sống sót qua những năm đầu hoặc bước vào Luyện Khí, rồi dựng lại sơn môn.' },
+    { id: 'ev.tong_chu_di_tong_de_tu_dau', chuong: 'Chương 2 · Đệ tử đầu tiên',
+      muc: 'Thu nhận đệ tử/thành viên đầu tiên cho Vạn Thú Sơn Trang.' },
+    { id: 'ev.tong_chu_di_tong_mieu_ky_uc', chuong: 'Chương 3 · Ký ức của linh miêu',
+      muc: 'Ấp nở Trứng Linh Miêu để nó cho thấy ký ức đêm diệt môn.' },
+    { id: 'ev.tong_chu_di_tong_lan_can', chuong: 'Chương 4 · Tông lân cận dòm ngó',
+      muc: 'Gây dựng sơn trang (thành viên, uy danh) hoặc đạt Trúc Cơ.' },
+    { id: 'ev.tong_chu_di_tong_manh_moi', chuong: 'Chương 5 · Lệnh bài sắt đen',
+      muc: 'Đạt Trúc Cơ để lần theo manh mối kẻ diệt môn.' },
+    { id: 'ev.tong_chu_di_tong_gian_te', chuong: 'Chương 6 · Gian tế trong sơn trang',
+      muc: 'Mở rộng sơn trang hoặc đạt Kết Đan; Hắc Thiết Môn sẽ ra tay dò xét.' },
+    { id: 'ev.tong_chu_di_tong_an_thuc_tinh', chuong: 'Chương 7 · Ấn thức tỉnh',
+      muc: 'Nuôi linh miêu tiến hóa hoặc đạt Kết Đan để Ấn nhận chủ.' },
+    { id: 'ev.tong_chu_di_tong_chuan_bi', chuong: 'Chương 8 · Trước ngày phục thù',
+      muc: 'Đạt Kết Đan và có đệ tử, hoặc Nguyên Anh, để nhận chiến thư.' },
+    { id: 'ev.tong_chu_di_tong_quyet_chien', chuong: 'Chương 9 · Quyết chiến phục thù',
+      muc: 'Quyết chiến với Hắc Thiết Môn trước sơn môn.' },
+    null, null,
+  ];
+  function storyBeat(run) {
+    if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return null;
+    if (!run.flags || !run.flags[FLAG_SECT]) return null;
+    const stage = run.flags[FLAG_STORY] || 0;
+    if (stage >= 11) return { done: true, chuong: 'Di tông phục hưng · Đã hoàn thành',
+      muc: 'Cốt truyện kiếp này đã khép lại. Sơn trang vẫn chờ ngươi gây dựng tiếp.' };
+    if (stage === 0) return { cutscene: true, chuong: 'Mở đầu · Đêm diệt môn',
+      muc: 'Xem cutscene mở đầu và chọn con đường của truyền nhân.' };
+    if (stage === 10) {
+      const ket = run.flags[FLAG_STORY_KET] || 'hoa';
+      return { id: 'ev.tong_chu_di_tong_ket_' + ket,
+        chuong: 'Kết cục · Di tông phục hưng', muc: 'Khép lại cốt truyện.' };
+    }
+    const nv = run.nhanVat;
+    const realm = nv.canhGioi || 0;
+    const years = (run.nam || 0) - (run.flags[FLAG_STORY_NAM] || run.nam || 0);
+    const members = storyMembers(run);
+    const cat = storyCat(run);
+    const ready = [
+      false,
+      years >= 2 || realm >= 1,
+      members >= 1 || realm >= 2 || years >= 15,
+      !!cat || realm >= 2 || years >= 25,
+      members >= 3 || storyPrestige(run) >= 20 || realm >= 2,
+      realm >= 2 || years >= 40,
+      members >= 5 || realm >= 3,
+      (cat && (cat.realm || 0) >= 1) || realm >= 3,
+      (realm >= 3 && members >= 3) || realm >= 4,
+      true,
+    ][stage];
+    const beat = STORY_BEATS[stage];
+    if (!beat) return null;
+    if ((run.flags[FLAG_STORY_CHO] || 0) > (run.nam || 0)) {
+      return { ...beat, waiting: true,
+        muc: beat.muc + ' (đang câu giờ tới năm ' + run.flags[FLAG_STORY_CHO] + ')' };
+    }
+    return ready ? beat : { ...beat, waiting: true };
+  }
+  function applyStory(value, ctx) {
+    const run = ctx.run;
+    const nv = run.nhanVat;
+    run.flags = run.flags || {};
+    if (typeof value.stage === 'number') run.flags[FLAG_STORY] = value.stage;
+    if (value.ket) run.flags[FLAG_STORY_KET] = value.ket;
+    if (value.cho_nam) run.flags[FLAG_STORY_CHO] = (run.nam || 0) + value.cho_nam;
+    if (value.stones) nv.linhThach = Math.max(0, (nv.linhThach || 0) + value.stones);
+    if (value.tu_vi) nv.tuVi = (nv.tuVi || 0) + value.tu_vi;
+    nv.chiSo = nv.chiSo || {};
+    for (const k of ['dao_tam', 'khi_van', 'than_thuc']) {
+      if (value[k]) nv.chiSo[k] = (nv.chiSo[k] || 0) + value[k];
+    }
+    if (value.prestige) {
+      const key = run.flags[FLAG_SECT];
+      const a = key && run.admin ? run.admin[key] : null;
+      if (a && typeof a.prestige === 'number') a.prestige = Math.max(0, a.prestige + value.prestige);
+    }
+  }
+
+  // Cutscene visual novel: overlay tranh thủy mặc, bấm tiếp tục, bỏ qua
+  // được (bỏ qua = chọn ẩn nhẫn mặc định để không kẹt tiến trình).
+  const STORY_CSS = '.tcdt-overlay{position:fixed;inset:0;z-index:99999;background:#0b0e14;overflow:hidden;'
+    + 'font-family:Georgia,serif;color:#f5eedd}'
+    + '.tcdt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
+    + 'animation:tcdt-zoom 16s ease-in-out infinite alternate}'
+    + '@keyframes tcdt-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}'
+    + '.tcdt-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(5,8,14,.6) 100%);pointer-events:none}'
+    + '.tcdt-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}'
+    + '.tcdt-title{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#e8d9b0;text-shadow:0 1px 6px #000}'
+    + '.tcdt-btn{background:rgba(20,16,10,.55);color:#f5eedd;border:1px solid rgba(232,217,176,.55);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit}'
+    + '.tcdt-box{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));'
+    + 'width:min(860px,calc(100% - 28px));box-sizing:border-box;cursor:pointer;'
+    + 'background:linear-gradient(rgba(16,13,9,.85),rgba(16,13,9,.94));border:1px solid rgba(232,217,176,.45);'
+    + 'border-radius:14px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}'
+    + '.tcdt-name{color:#e9c46a;font-size:15px;letter-spacing:.12em;margin-bottom:6px}'
+    + '.tcdt-text{font-size:clamp(16px,2.6vw,20px);line-height:1.65;min-height:3.3em}'
+    + '.tcdt-hint{text-align:right;font-size:13px;color:#cbbd93;margin-top:8px}'
+    + '.tcdt-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}'
+    + '.tcdt-choice{text-align:left;background:rgba(232,217,176,.08);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
+    + 'border-radius:10px;padding:12px 16px;font-size:clamp(15px,2.4vw,18px);cursor:pointer;font-family:inherit;line-height:1.5}';
+  function openStoryCutscene(tt, opts) {
+    if (!storyMod || typeof document === 'undefined') return false;
+    if (document.querySelector('.tcdt-overlay')) return false;
+    if (!document.getElementById('tcdt-css')) {
+      const style = document.createElement('style');
+      style.id = 'tcdt-css';
+      style.textContent = STORY_CSS;
+      document.head.append(style);
+    }
+    const replay = !!(opts && opts.replay);
+    const nodes = [
+      { name: '', text: 'Mười mấy năm trước, một đêm mưa. Vạn Thú Sơn Trang, đại tông ngự thú, cháy đỏ cả một sườn núi. Cờ đen không chữ dựng dưới sơn môn, xích sắt kéo lê trên bậc đá.' },
+      { name: 'Lão tông chủ', text: '“Đừng khóc. Nghe cho kỹ. Đêm nay sơn trang không giữ được nữa, nhưng di tông chưa chết, chừng nào còn một người nhớ tên nó.”' },
+      { name: '', text: 'Lão tông chủ quỳ xuống trước ngươi, hai tay nâng Vạn Thú Ngự Ấn, ấn ngọc kỳ lân còn ấm, tua vàng đẫm nước mưa. Bên chân ngươi là quả trứng linh miêu đen như mực.' },
+      { name: 'Lão tông chủ', text: '“Ấn này là trấn tông chi bảo, cũng là tội chứng kẻ thù muốn cướp. Trứng linh miêu là huyết mạch cuối cùng của hộ sơn thần thú. Cả hai, giao cho ngươi.”' },
+      { name: '', text: 'Ấn ngọc đặt vào tay ngươi, nặng hơn mọi thứ ngươi từng cầm. Phía sau, điện đài sụp xuống trong lửa, đàn thú gào lên rồi tản vào rừng sâu.' },
+      { name: 'Lão tông chủ', text: '“Sống sót. Dựng lại sơn trang. Rồi một ngày, giơ ấn này lên trước kẻ diệt môn, cho chúng biết di tông đã trở về.”' },
+      { name: '', text: 'Ngươi ôm ấn và trứng chạy vào mưa, không người thân, không tông môn, chỉ còn một cái tên phải dựng lại từ tro tàn: Vạn Thú Sơn Trang.',
+        choices: [
+          { text: 'Giữ ấn ẩn nhẫn, sống sót trước, phục hưng sau (đạo tâm +1)', lua: 'an_nhan' },
+          { text: 'Thề trước lửa cháy: thù diệt môn, nhất định phải trả (khí vận +1)', lua: 'phuc_thu' },
+        ] },
+    ];
+    const overlay = document.createElement('div');
+    overlay.className = 'tcdt-overlay';
+    const img = document.createElement('img');
+    img.className = 'tcdt-img';
+    img.alt = '';
+    try { img.src = storyMod.assetUrl('img/cot_truyen/tra_an.webp'); } catch (e) { /* tranh lỗi vẫn đọc thoại */ }
+    const veil = document.createElement('div'); veil.className = 'tcdt-veil';
+    const top = document.createElement('div'); top.className = 'tcdt-top';
+    const title = document.createElement('div'); title.className = 'tcdt-title';
+    title.textContent = 'Di tông phục hưng · Đêm diệt môn';
+    const skip = document.createElement('button'); skip.className = 'tcdt-btn';
+    skip.textContent = 'Bỏ qua ✕';
+    top.append(title, skip);
+    const box = document.createElement('div'); box.className = 'tcdt-box';
+    const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
+    const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
+    const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
+    const hint = document.createElement('div'); hint.className = 'tcdt-hint';
+    box.append(nameEl, textEl, choicesEl, hint);
+    overlay.append(img, veil, top, box);
+    document.body.append(overlay);
+    let idx = 0;
+    let done = false;
+    const finish = (lua) => {
+      if (done) return;
+      done = true;
+      overlay.remove();
+      if (!replay) {
+        try { tt.game.modAction(MOD_ID, 'ghi_lua_dau', { lua: lua || 'an_nhan' }); }
+        catch (e) { if (storyMod) storyMod.log('Ghi lựa chọn mở đầu lỗi: ' + e.message); }
+      }
+    };
+    const show = () => {
+      const node = nodes[idx];
+      nameEl.textContent = node.name || '';
+      nameEl.style.display = node.name ? '' : 'none';
+      textEl.textContent = node.text;
+      choicesEl.innerHTML = '';
+      if (node.choices) {
+        hint.style.display = 'none';
+        for (const c of node.choices) {
+          const b = document.createElement('button');
+          b.className = 'tcdt-choice';
+          b.textContent = c.text;
+          b.addEventListener('click', (e) => { e.stopPropagation(); finish(c.lua); });
+          choicesEl.append(b);
+        }
+      } else {
+        hint.style.display = '';
+        hint.textContent = 'Chạm để tiếp tục ▾';
+      }
+    };
+    skip.addEventListener('click', (e) => { e.stopPropagation(); finish('an_nhan'); });
+    box.addEventListener('click', () => {
+      if (nodes[idx].choices) return;
+      if (idx < nodes.length - 1) { idx++; show(); }
+    });
+    show();
+    return true;
+  }
+  function openFinaleCutscene(tt, then) {
+    if (!storyMod || typeof document === 'undefined') { then(); return; }
+    if (document.querySelector('.tcdt-overlay')) return;
+    if (!document.getElementById('tcdt-css')) {
+      const style = document.createElement('style');
+      style.id = 'tcdt-css';
+      style.textContent = STORY_CSS;
+      document.head.append(style);
+    }
+    const overlay = document.createElement('div');
+    overlay.className = 'tcdt-overlay';
+    const img = document.createElement('img');
+    img.className = 'tcdt-img'; img.alt = '';
+    try { img.src = storyMod.assetUrl('img/cot_truyen/phuc_thu.webp'); } catch (e) { /* bỏ qua */ }
+    const veil = document.createElement('div'); veil.className = 'tcdt-veil';
+    const box = document.createElement('div'); box.className = 'tcdt-box';
+    const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
+    nameEl.textContent = 'Quyết chiến phục thù';
+    const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
+    const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
+    const hint = document.createElement('div'); hint.className = 'tcdt-hint';
+    box.append(nameEl, textEl, choicesEl, hint);
+    overlay.append(img, veil, box);
+    document.body.append(overlay);
+    const lines = [
+      'Bình minh. Cờ đen Hắc Thiết Môn dựng dưới chân núi, xích sắt loảng xoảng trong sương sớm.',
+      'Sau lưng ngươi là sơn môn mới dựng, đệ tử, đàn thú, và linh miêu đen ngồi trên bậc đá. Ấn ngọc ấm lên trong tay.',
+      'Mười mấy năm trước ngươi ôm ấn chạy vào mưa. Hôm nay, ngươi giơ ấn lên trước kẻ diệt môn.',
+    ];
+    let idx = 0;
+    const show = () => {
+      textEl.textContent = lines[idx];
+      choicesEl.innerHTML = '';
+      if (idx === lines.length - 1) {
+        hint.style.display = 'none';
+        const b = document.createElement('button');
+        b.className = 'tcdt-choice';
+        b.textContent = 'Nghênh chiến';
+        b.addEventListener('click', (e) => {
+          e.stopPropagation(); overlay.remove(); then();
+        });
+        choicesEl.append(b);
+      } else {
+        hint.style.display = '';
+        hint.textContent = 'Chạm để tiếp tục ▾';
+      }
+    };
+    box.addEventListener('click', () => {
+      if (idx < lines.length - 1) { idx++; show(); }
+    });
+    show();
+  }
+  function tryAdvanceStory(tt, manual) {
+    try {
+      const s = tt.state();
+      const run = s && s.run;
+      const beat = storyBeat(run);
+      if (!beat) return 'none';
+      if (beat.done || beat.waiting) return 'waiting';
+      if (beat.cutscene) { openStoryCutscene(tt, {}); return 'cutscene'; }
+      if (beat.id === 'ev.tong_chu_di_tong_quyet_chien' && !manual) return 'waiting';
+      const open = () => {
+        try { tt.game.modAction(MOD_ID, 'mo_cot_truyen', {}); }
+        catch (e) { if (storyMod) storyMod.log('Mở mốc cốt truyện lỗi: ' + e.message); }
+      };
+      if (beat.id === 'ev.tong_chu_di_tong_quyet_chien') openFinaleCutscene(tt, open);
+      else open();
+      return 'opened';
+    } catch (e) {
+      if (storyMod) storyMod.log('Kiểm mốc cốt truyện lỗi: ' + e.message);
+      return 'error';
+    }
+  }
+
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.1.3',
+    version: '2.2.0',
     overrides: [ITEM_ID],
     boot(tt, mod) {
+      storyMod = mod;
+      mod.addEffect('tong_chu_di_tong_story', (value, ctx) => applyStory(value || {}, ctx), {
+        validate: (v) => (v && typeof v === 'object' ? undefined : 'cần object mốc cốt truyện'),
+      });
+      mod.addAction('ghi_lua_dau', (ctx, args) => {
+        const run = ctx.run;
+        run.flags = run.flags || {};
+        if (!run.flags[FLAG_STORY]) {
+          const lua = args && args.lua === 'phuc_thu' ? 'phuc_thu' : 'an_nhan';
+          run.flags[FLAG_STORY] = 1;
+          run.flags[FLAG_STORY_LUA] = lua;
+          run.flags[FLAG_STORY_NAM] = run.nam || 0;
+          const nv = run.nhanVat;
+          nv.chiSo = nv.chiSo || {};
+          if (lua === 'phuc_thu') nv.chiSo.khi_van = (nv.chiSo.khi_van || 0) + 1;
+          else nv.chiSo.dao_tam = (nv.chiSo.dao_tam || 0) + 1;
+          mod.log('Cốt truyện Di tông phục hưng bắt đầu: '
+            + (lua === 'phuc_thu' ? 'thề phục thù.' : 'giữ ấn ẩn nhẫn.'));
+        }
+        return 'khong_tick';
+      });
+      mod.addAction('mo_cot_truyen', (ctx, args, h) => {
+        const beat = storyBeat(ctx.run);
+        if (!beat || beat.done || beat.waiting || beat.cutscene || !beat.id) {
+          throw new tt.core['kernel/context'].LoiNguoiChoi(
+            beat && beat.muc ? 'Mục tiêu hiện tại: ' + beat.muc : 'Chưa tới mốc cốt truyện.');
+        }
+        let opened = false;
+        try { opened = h.openEncounter(beat.id, {}); }
+        catch (e) { mod.log('mo_cot_truyen lỗi: ' + e.message); }
+        if (!opened) {
+          throw new tt.core['kernel/context'].LoiNguoiChoi(
+            'Chưa mở được lúc này (đang có sự kiện hoặc trận đấu đang mở).');
+        }
+        return 'khong_tick';
+      });
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
       // trang); ngoài ra gọi hàm gốc nguyên trạng.
       mod.patch('core/admin/found', 'foundBlock', (goc) => (ctx, route, skipCost) =>
@@ -428,14 +758,54 @@
               try { tt.game.modAction(MOD_ID, 'nhan_trung', {}); }
               catch (e) { state.textContent = 'Lỗi: ' + e.message; }
             };
-            box.append(label, state, btn, btn2);
+            const storyBox = document.createElement('div');
+            storyBox.style.cssText = 'margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,128,.35)';
+            let beat = null;
+            try { beat = storyBeat(tt.state().run); } catch (e) { beat = null; }
+            const storyTitle = document.createElement('div');
+            storyTitle.style.cssText = 'font-weight:700';
+            storyTitle.textContent = 'Cốt truyện · Di tông phục hưng';
+            const storyText = document.createElement('p');
+            storyText.style.cssText = 'margin:6px 0;opacity:.9';
+            storyText.textContent = beat
+              ? beat.chuong + ' — Mục tiêu: ' + beat.muc
+              : 'Bắt đầu kiếp bằng xuất thân Tông chủ di tông để mở cốt truyện.';
+            const btnStory = document.createElement('button');
+            btnStory.textContent = 'Tiếp tục cốt truyện';
+            btnStory.style.cssText = 'margin-top:6px;padding:6px 12px;cursor:pointer';
+            btnStory.onclick = () => {
+              const r = tryAdvanceStory(tt, true);
+              if (r === 'waiting' || r === 'none') {
+                storyText.textContent = beat
+                  ? beat.chuong + ' — Mục tiêu: ' + beat.muc
+                  : 'Chưa tới mốc cốt truyện.';
+              }
+            };
+            const btnCut = document.createElement('button');
+            btnCut.textContent = 'Xem lại cutscene mở đầu';
+            btnCut.style.cssText = 'margin-top:6px;margin-left:8px;padding:6px 12px;cursor:pointer';
+            btnCut.onclick = () => openStoryCutscene(tt, { replay: true });
+            storyBox.append(storyTitle, storyText, btnStory, btnCut);
+            box.append(label, state, btn, btn2, storyBox);
             el.append(box);
           };
           draw();
         },
       });
     },
-    ready(tt) {
+    ready(tt, mod) {
+      storyMod = mod || storyMod;
+      const auto = () => {
+        try {
+          const run = tt.state().run;
+          if (!run || (run.nam || 0) === storyLastTry) return;
+          storyLastTry = run.nam || 0;
+          setTimeout(() => tryAdvanceStory(tt, false), 600);
+        } catch (e) { /* chưa vào kiếp */ }
+      };
+      tt.on('timePass', auto);
+      tt.on('runStart', () => setTimeout(() => tryAdvanceStory(tt, false), 900));
+      tt.on('breakthrough', () => setTimeout(() => tryAdvanceStory(tt, false), 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
         if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Linh Miêu vào túi đồ.');

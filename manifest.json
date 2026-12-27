@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:27",
+  "updated": "2026-12-27 05:33",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,10 +325,20 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.1.3",
-      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
+      "version": "2.2.0",
+      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene đêm diệt môn trao Ấn, 9 chương theo tiến triển sơn trang, quyết chiến Hắc Thiết Môn. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
+        {
+          "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
+          "pack": "content/encounters/di_tong_phuc_hung.yaml",
+          "sha256": "44f7ea26a84761c23be0f7c40dc9c345f05b317fc80c7636e23d8a9fcb520f98"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
+          "pack": "content/enemies/hac_thiet.yaml",
+          "sha256": "d66ba871e4a96dc39f614943e5b356fe384f6b683da65902015759adce630b0a"
+        },
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
           "pack": "content/items/trung_linh_mieu.yaml",
@@ -345,6 +355,16 @@
           "sha256": "4e76c8bea2a889b496ed561729114c050ee312cd6c415ee4aa568885ebbeb010"
         },
         {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/phuc_thu.webp",
+          "pack": "img/cot_truyen/phuc_thu.webp",
+          "sha256": "2bdf63fb1fe90c2a11745f8c4b891718c56b6f4649ec6e6408ff9df637fe3ecc"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
+          "pack": "img/cot_truyen/trao_an.webp",
+          "sha256": "dbd30a559101c3c2e5748e1542aee4b4bc46018d7e7c30943fbe896982ee42a6"
+        },
+        {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
           "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
           "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
@@ -357,15 +377,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "1b98b6d485925b0fd73a11b26c600afd4e364da5365913501611081733fbf540"
+          "sha256": "a76bb8c43b6785be2aae8d53a1ac3972544c4f8aae922f83d49af149a289c97a"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "d3ab4bfff3e9c41ab45a7d3548e50e0aa499a7d130a88c0a70e11fc3d2b2b7bb"
+          "sha256": "6af49a88004ab5049fdd6c3995c68f8db65cf62966a866a9c7c4e308c26b6566"
         }
       ],
       "changes": [
+        {
+          "v": "2.2.0",
+          "notes": [
+            "Thêm cốt truyện Di tông phục hưng: cutscene mở đầu đêm diệt môn, lão tông chủ trao Vạn Thú Ngự Ấn (tranh thủy mặc), lựa chọn ẩn nhẫn/phục thù.",
+            "9 chương nối theo tiến triển thật (sơn môn, đệ tử đầu, linh miêu nở, tông lân cận, manh mối Hắc Thiết Môn, gian tế, Ấn thức tỉnh, chiến thư, quyết chiến) + 3 kết cục thắng/thua/hòa.",
+            "Panel thêm tiến trình cốt truyện + mục tiêu kế tiếp + nút tiếp tục/xem lại cutscene."
+          ]
+        },
         {
           "v": "2.1.3",
           "notes": [

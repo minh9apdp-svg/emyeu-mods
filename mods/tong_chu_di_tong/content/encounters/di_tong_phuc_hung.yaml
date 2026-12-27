@@ -1,0 +1,238 @@
+# Cốt truyện "Di tông phục hưng" — các mốc weight 0, chỉ mở bằng
+# action mo_cot_truyen khi tiến triển thật đạt điều kiện (xem main.js).
+# Hiệu ứng tong_chu_di_tong_story ghi cờ tiến trình + thưởng cân bằng.
+- id: ev.tong_chu_di_tong_dung_son_mon
+  kind: su_kien
+  ten: Dựng lại sơn môn
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Mấy mùa mưa qua, sơn trang giữa rừng đã có mái che mưa, có sân phơi dược, chỉ còn thiếu một sơn môn
+    cho ra dáng tông môn. Đêm đêm ngươi vẫn mơ thấy cổng đá Vạn Thú Sơn Trang xưa cháy đỏ trong mưa.
+    Dựng lại sơn môn, là dựng lại cái tên đã bị chôn cùng đêm diệt môn.
+  choices:
+    - text: Tự tay khắc biển "Vạn Thú Sơn Trang", dựng cổng gỗ giữa rừng
+      effects:
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 2, prestige: 3, dao_tam: 1 }
+        - log: Biển gỗ mới khắc treo lên cổng rừng. Vạn Thú Sơn Trang, từ hôm nay lại có sơn môn.
+    - text: Thuê thợ dưới trấn, dựng cổng đá cho xứng di tông
+      effects:
+        - time: 1
+        - tong_chu_di_tong_story: { stage: 2, prestige: 6, stones: -80 }
+        - log: Cổng đá dựng xong, thợ dưới trấn xì xào rằng trong rừng sâu vừa có một tông môn mới mở sơn môn.
+- id: ev.tong_chu_di_tong_de_tu_dau
+  kind: su_kien
+  ten: Đệ tử đầu tiên
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Sơn trang không còn chỉ mình ngươi. Nhìn đệ tử đầu tiên quỳ bái dưới biển gỗ, ngươi chợt nhớ lời lão
+    tông chủ đêm ấy: "Tông môn không nằm ở điện đài, nằm ở người còn nhớ nó." Di tông phục hưng,
+    bước đầu tiên đã bước.
+  choices:
+    - text: Truyền khẩu quyết ngự thú nhập môn, nhận làm thân truyền
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 3, prestige: 3, khi_van: 1 }
+        - log: Đệ tử đầu tiên của Vạn Thú Sơn Trang đời này, chính thức nhập môn.
+    - text: Thử thách ba tháng trông thú, qua mới truyền pháp
+      effects:
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 3, prestige: 2, than_thuc: 1 }
+        - log: Ba tháng trông thú qua đi, đệ tử ấy vẫn ở lại. Người ở lại được, mới là người của sơn trang.
+- id: ev.tong_chu_di_tong_mieu_ky_uc
+  kind: su_kien
+  ten: Ký ức của linh miêu
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Linh miêu đen ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài.
+    Trong khoảnh khắc, ngươi như thấy lại đêm diệt môn qua đôi mắt của nó: cờ đen không chữ,
+    tiếng xích sắt kéo lê trên đá, và một bàn tay đeo nhẫn sắt đen bóp nát hộ sơn đại trận.
+  choices:
+    - text: Ôm linh miêu, ghi nhớ từng chi tiết trong ký ức ấy
+      effects:
+        - time: 0.1
+        - tong_chu_di_tong_story: { stage: 4, than_thuc: 1, tu_vi: 0.5 }
+        - log: Cờ đen, xích sắt, nhẫn sắt đen. Kẻ diệt môn không còn là bóng ma vô danh.
+    - text: Vuốt lông trấn an nó, chuyện cũ để sau
+      effects:
+        - time: 0.1
+        - tong_chu_di_tong_story: { stage: 4, dao_tam: 1 }
+        - log: Linh miêu dụi đầu vào tay ngươi rồi ngủ. Ký ức ấy, nó giữ hộ ngươi cũng được.
+- id: ev.tong_chu_di_tong_lan_can
+  kind: su_kien
+  ten: Tông lân cận dòm ngó
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Danh tiếng sơn trang mới dựng đã truyền xuống trấn. Một tông môn lân cận sai sứ giả tới "chúc mừng",
+    lời lẽ khách sáo mà mắt cứ liếc vào thú viên, hỏi dò lai lịch của ngươi và quả ấn ngọc bên hông.
+    Di tông mới hồi sinh, đã có kẻ muốn biết nó là ai.
+  choices:
+    - text: Hòa hoãn tiếp đãi, tặng lễ vật, kết thiện duyên
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 5, stones: -60, prestige: 4, dao_tam: 1 }
+        - log: Sứ giả ra về với lễ vật và lời hứa qua lại. Sơn trang thêm một thiện duyên, bớt một kẻ thù.
+    - text: Uy hiếp bằng uy áp tông chủ, tiễn khách không lễ
+      effects:
+        - time: 0.1
+        - tong_chu_di_tong_story: { stage: 5, prestige: 6, khi_van: 1 }
+        - log: Sứ giả mặt trắng bệch lui xuống núi. Từ nay nhắc tới Vạn Thú Sơn Trang, người ta nói nhỏ hơn một chút.
+- id: ev.tong_chu_di_tong_manh_moi
+  kind: su_kien
+  ten: Lệnh bài sắt đen
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Trong một chuyến xuống núi, ngươi nhặt được nửa tấm lệnh bài sắt đen khắc hình xích khóa thú,
+    giống hệt ký ức linh miêu cho thấy. Chủ quán trà già nhìn thấy liền biến sắc: "Ấy là dấu của
+    Hắc Thiết Môn. Mười mấy năm trước, chính chúng san bằng một tông ngự thú trong một đêm mưa."
+  choices:
+    - text: Hỏi kỹ lai lịch Hắc Thiết Môn, trả linh thạch bịt miệng
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 6, stones: -40, than_thuc: 1 }
+        - log: Hắc Thiết Môn, tông luyện khí lấy xích sắt khóa linh thú làm pháp môn. Kẻ thù đã có tên.
+    - text: Giấu lệnh bài vào tay áo, lặng lẽ rời quán
+      effects:
+        - time: 0.05
+        - tong_chu_di_tong_story: { stage: 6, khi_van: 1 }
+        - log: Nửa tấm lệnh bài lạnh ngắt trong tay áo. Ngươi đã biết phải tìm ai.
+- id: ev.tong_chu_di_tong_gian_te
+  kind: su_kien
+  ten: Gian tế trong sơn trang
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Linh miêu bắt quả tang một tạp dịch mới vào đang lén vẽ lại địa hình sơn trang, trong người giấu
+    lệnh bài sắt đen nguyên vẹn. Hắc Thiết Môn đã biết di tông còn sống, và chúng đang dò xem
+    sơn trang đã lớn tới đâu.
+  choices:
+    - text: Thẩm vấn rồi thả, gửi lời thách thức về Hắc Thiết Môn
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 7, prestige: 5, dao_tam: 1 }
+        - log: "Gian tế mang theo một câu về Hắc Thiết Môn: \"Di tông chưa chết. Cứ tới mà xem.\""
+    - text: Phế tu vi, trục xuất khỏi núi, răn đe kẻ dòm ngó
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 7, prestige: 7, khi_van: 1 }
+        - log: Tin gian tế bị phế tu vi truyền khắp vùng. Kẻ muốn dò sơn trang, phải cân nhắc lại.
+- id: ev.tong_chu_di_tong_an_thuc_tinh
+  kind: su_kien
+  ten: Ấn thức tỉnh
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Đêm trăng tròn, Vạn Thú Ngự Ấn trong tay ngươi bỗng ấm lên, kỳ lân trên ấn mở mắt, tiếng thú gầm
+    vọng từ bốn phía rừng sâu đáp lại. Truyền thừa của di tông không nằm trong điện đài đã cháy,
+    nó nằm trong quả ấn này, và nay nó nhận ngươi làm chủ nhân chân chính.
+  choices:
+    - text: Ngồi thiền cùng ấn tới sáng, lĩnh ngộ ngự thú chân quyết
+      effects:
+        - time: 1
+        - tong_chu_di_tong_story: { stage: 8, tu_vi: 2, than_thuc: 1 }
+        - log: Ngự thú chân quyết chảy vào thức hải. Đàn thú quanh sơn trang cúi đầu về phía sơn môn.
+    - text: Giơ ấn lên sơn môn, để đàn thú chứng kiến tân tông chủ
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 8, prestige: 8, khi_van: 1 }
+        - log: Vạn thú gầm vang đáp lại ấn tín. Vạn Thú Sơn Trang, danh xứng với thực.
+- id: ev.tong_chu_di_tong_chuan_bi
+  kind: su_kien
+  ten: Trước ngày phục thù
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Hắc Thiết Môn đã gửi thư khiêu chiến, hẹn quyết chiến trước sơn môn Vạn Thú Sơn Trang,
+    "kết thúc chuyện mười mấy năm trước". Đệ tử nhìn ngươi, linh miêu ngồi trên biển gỗ,
+    ấn ngọc ấm trong tay áo. Di tông phục hưng tới hôm nay, chỉ còn một trận này.
+  choices:
+    - text: Nhận chiến thư, hẹn ngày quyết chiến
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 9, prestige: 5 }
+        - log: Chiến thư đã nhận. Sơn trang mài kiếm, cho thú ăn no, chờ ngày quyết chiến.
+    - text: Câu giờ thêm ít năm, tích lũy thực lực rồi mới đánh
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 8, cho_nam: 10, than_thuc: 1 }
+        - log: Ngươi hồi thư hẹn lại mười năm. Phục thù không vội, di tông không được thua trận này.
+- id: ev.tong_chu_di_tong_quyet_chien
+  kind: chien_dau
+  ten: Quyết chiến phục thù
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Bình minh, cờ đen Hắc Thiết Môn đã dựng dưới chân núi. Môn chủ Hắc Thiết Môn đeo nhẫn sắt đen
+    đứng trước trận, cười lạnh: "Di tông năm xưa, hôm nay ta tới nhổ cỏ tận gốc."
+    Sau lưng ngươi là sơn môn mới dựng, đệ tử, đàn thú và linh miêu đen. Trước mặt là kẻ diệt môn.
+  choices:
+    - text: Giơ Vạn Thú Ngự Ấn, nghênh chiến phục thù
+      effects:
+        - combat: enemy.tong_chu_di_tong_hac_thiet_chu
+          muc: tinh_anh
+          kem:
+            - id: enemy.tong_chu_di_tong_hac_thiet_truong_lao
+              muc: tinh_anh
+        - tong_chu_di_tong_story: { stage: 10, ket: thang, prestige: 20, stones: 300, dao_tam: 2, if: won }
+        - tong_chu_di_tong_story: { stage: 10, ket: thua, prestige: -10, if: lost }
+        - tong_chu_di_tong_story: { stage: 9, cho_nam: 5, if: fled }
+    - text: Đàm phán hòa hoãn, đổi linh thạch lấy bình an cho sơn trang
+      effects:
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 10, ket: hoa, stones: -500, prestige: -5, dao_tam: 1 }
+        - log: Hắc Thiết Môn nhận linh thạch rút quân. Sơn trang yên bình, nhưng món nợ diệt môn vẫn còn đó.
+    - text: Lui binh giữ sơn trang, hẹn ngày tái chiến
+      effects:
+        - time: 0.2
+        - tong_chu_di_tong_story: { stage: 9, cho_nam: 5 }
+        - log: Ngươi đóng sơn môn, không ứng chiến. Quân Hắc Thiết Môn chửi bới một hồi rồi rút.
+- id: ev.tong_chu_di_tong_ket_thang
+  kind: su_kien
+  ten: Di tông phục hưng
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Cờ đen đổ xuống dưới sơn môn. Ngươi đứng trên bậc đá, giơ cao Vạn Thú Ngự Ấn, đệ tử và đàn thú
+    gầm vang phía sau. Đêm diệt môn năm xưa, lão tông chủ trao ấn cho một đứa trẻ không người thân;
+    hôm nay đứa trẻ ấy đã dựng lại sơn trang, và trả xong món nợ máu. Vạn Thú Sơn Trang, phục hưng.
+  choices:
+    - text: Lập bia tưởng niệm lão tông chủ trước sơn môn
+      effects:
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 11, prestige: 10, dao_tam: 1 }
+        - log: Bia đá khắc tên lão tông chủ dựng trước sơn môn. Di tông đã về nhà.
+- id: ev.tong_chu_di_tong_ket_thua
+  kind: su_kien
+  ten: Sơn trang trọng thương
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Trận quyết chiến thua, sơn môn sụp một góc, đệ tử thương vong, nhưng ấn vẫn trong tay ngươi
+    và linh miêu vẫn sống. Hắc Thiết Môn rút đi sau khi cướp phá kho tông. Di tông chưa chết,
+    chỉ là con đường phục hưng lại dài thêm một đoạn.
+  choices:
+    - text: Thu dọn sơn trang, ghi nhớ mối thù này
+      effects:
+        - time: 1
+        - tong_chu_di_tong_story: { stage: 11, dao_tam: 1 }
+        - log: Sơn trang trọng thương mà không tan. Chừng nào ấn còn, di tông còn.
+- id: ev.tong_chu_di_tong_ket_hoa
+  kind: su_kien
+  ten: Bình an đổi bằng linh thạch
+  weight: 0
+  requires: { xuat_than: tong_chu_di_tong_tong_chu }
+  text: >-
+    Hắc Thiết Môn rút quân, sơn trang giữ được sơn môn và đệ tử. Ngươi nhìn cờ đen xa dần,
+    tay nắm chặt ấn ngọc. Bình an hôm nay mua bằng linh thạch, nhưng di tông đã đứng vững
+    giữa rừng sâu, và thời gian đứng về phía kẻ còn sống.
+  choices:
+    - text: Quay về sơn trang, tiếp tục gây dựng
+      effects:
+        - time: 0.5
+        - tong_chu_di_tong_story: { stage: 11, prestige: 3, dao_tam: 1 }
+        - log: Sơn trang yên bình trở lại. Phục hưng chưa trọn, nhưng di tông đã có chỗ đứng.

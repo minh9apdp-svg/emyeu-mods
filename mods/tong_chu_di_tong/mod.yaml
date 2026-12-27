@@ -1,6 +1,6 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 2.1.3
+version: 2.2.0
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
@@ -11,5 +11,7 @@ description: |
   không cần Nguyên Anh. Kèm bảo vật cá nhân Vạn Thú Ngự Ấn (gộp từ mod
   Vạn Thú Ngự Ấn, giữ nguyên hiệu ứng; không cần bật mod riêng).
   Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.
+  Kèm cốt truyện "Di tông phục hưng": cutscene đêm diệt môn trao Ấn,
+  9 chương nối theo tiến triển sơn trang, quyết chiến Hắc Thiết Môn.
   Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
 script: main.js
