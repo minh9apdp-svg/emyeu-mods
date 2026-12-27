@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.6';
+  const HUB_VERSION = '1.0.7';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -270,7 +270,8 @@
 .eh .name{font-weight:700}
 .eh .tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;border:1px solid currentColor;margin-left:4px;opacity:.85}
 .eh .new{color:#2b6cb0}.eh .up{color:#c05621}.eh .ok{color:#2e7d4f}.eh .rules{color:#b7791f}
-.eh .desc{font-size:13px;opacity:.85;margin:3px 0}
+.eh .desc{font-size:13px;opacity:.85;margin:3px 0;overflow-wrap:anywhere}
+.eh .credit{font-size:12px;line-height:1.4;opacity:.68;margin:2px 0;overflow-wrap:anywhere}
 .eh .changes{font-size:13px;margin:4px 0 0 4px}
 .eh .changes b{display:block;margin-top:4px}
 .eh .changes ul{margin:2px 0 4px 18px;padding:0}
@@ -314,6 +315,7 @@
           + (entry.rules ? '<span class="tag rules">Đổi luật</span>' : '')
           + (isHub ? '<span class="tag">Hub</span>' : '')
           + (entry.desc ? '<div class="desc">' + esc(entry.desc) + '</div>' : '')
+          + (entry.credit ? '<div class="credit">' + esc(entry.credit) + '</div>' : '')
           + '<div class="bar">'
           + (changes.length ? '<button data-changes="' + esc(entry.id) + '">' + (state.expanded.has(entry.id) ? 'Ẩn' : 'Xem') + ' nội dung cập nhật</button>' : '')
           + (state.installed[entry.id] && !isHub ? '<button data-remove="' + esc(entry.id) + '"' + (state.busy ? ' disabled' : '') + '>Gỡ</button>' : '')

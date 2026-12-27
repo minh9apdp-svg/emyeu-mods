@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-27 09:38",
+  "updated": "2026-12-27 16:45",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "2b70df75ab3009fb514d87da3d4d54ecae3900759d058488559f2d042e3e0b8e"
+        "sha256": "63b8521c227a3996157bca56a58bc1cd5f98653ea578a893afe4f0ee2af93760"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "cc3ffd7882f0af34f889de752c8c6e35f3b105eed096b377f5d8418e1264b91e"
+        "sha256": "51a217d1621dab55bba81a5417afc8051ced194a8075fe91873362bd074e78f5"
       },
       {
         "path": "mods/emyeu_hub/img/emyeu.webp",
@@ -24,6 +24,12 @@
     "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.7",
+        "notes": [
+          "Hiển thị dòng credit của Tông chủ di tông trong danh sách mod."
+        ]
+      },
       {
         "v": "1.0.6",
         "notes": [
@@ -512,7 +518,7 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "543e02532f2f639e59cf86ce994cbc65cfc344964d73838bd1b86b0f43aa8906"
+          "sha256": "0042352f1c84627502de8d848db1251072d44dc6c31ff884ceca984c9b879b1b"
         }
       ],
       "changes": [
@@ -532,7 +538,8 @@
             "Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật, khóa Tỉ thí, nên sao lưu save trước khi cài."
           ]
         }
-      ]
+      ],
+      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     }
   ]
 }

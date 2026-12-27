@@ -3,7 +3,7 @@ name: Tông chủ di tông
 version: 1.0.1
 api_version: 1
 game_version: "0.3.5k"
-author: emyeu
+author: emyeu x Ninh · Âm thanh CC0: StarNinjas, ShangusBurger
 overrides: [item.van_thu_ngu_an]
 description: |
   Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.
