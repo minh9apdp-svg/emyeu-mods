@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-27 02:20",
+  "updated": "2026-12-27 02:23",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "724227691d511b8941ea565a506a8c9ef23f883201cd94f40a86d4416ccdc7cf"
+        "sha256": "dfab2150f0bef78f3bbf6d3c7c067b39411d3749fa5d9617d17a129ef0378f53"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "8391bc618c1b759400a76eb8b5b64fddaa6a9a3e3bc029c71f42332b5fe46899"
+        "sha256": "b010e592bd9afe74c0b41a39a72a2f31db744c210b4c220de80121b8fe365d0e"
       },
       {
         "path": "mods/emyeu_hub/img/emyeu.webp",
@@ -25,16 +25,28 @@
     "rules": false,
     "changes": [
       {
+        "v": "1.0.5",
+        "notes": [
+          "Sửa lỗi xem nội dung cập nhật khi notes là chuỗi."
+        ]
+      },
+      {
         "v": "1.0.4",
-        "notes": "Icon nổi đổi thành hình avatar thật của emyeu."
+        "notes": [
+          "Icon nổi đổi thành hình avatar thật của emyeu."
+        ]
       },
       {
         "v": "1.0.3",
-        "notes": "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
+        "notes": [
+          "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
+        ]
       },
       {
         "v": "1.0.2",
-        "notes": "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."
+        "notes": [
+          "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."
+        ]
       },
       {
         "v": "1.0.1",
@@ -146,7 +158,9 @@
       "changes": [
         {
           "v": "1.0.3",
-          "notes": "Icon mới: ấn ngọc kỳ lân phong cách công bút đạm thái khớp art game."
+          "notes": [
+            "Icon mới: ấn ngọc kỳ lân phong cách công bút đạm thái khớp art game."
+          ]
         },
         {
           "v": "1.0.2",
@@ -183,7 +197,9 @@
       "changes": [
         {
           "v": "0.20.6",
-          "notes": "Thêm vào Emyeu Hub."
+          "notes": [
+            "Thêm vào Emyeu Hub."
+          ]
         }
       ]
     }

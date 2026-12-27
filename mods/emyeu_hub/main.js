@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.4';
+  const HUB_VERSION = '1.0.5';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -310,7 +310,7 @@
           + (state.installed[entry.id] && !isHub ? '<button data-remove="' + esc(entry.id) + '"' + (state.busy ? ' disabled' : '') + '>Gỡ</button>' : '')
           + '</div>'
           + (state.expanded.has(entry.id)
-            ? '<div class="changes">' + changes.map((c) => '<b>' + esc(c.v) + (c.d ? ' · ' + esc(c.d) : '') + '</b><ul>' + (c.notes || []).map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>').join('') + '</div>'
+            ? '<div class="changes">' + changes.map((c) => '<b>' + esc(c.v) + (c.d ? ' · ' + esc(c.d) : '') + '</b><ul>' + (Array.isArray(c.notes) ? c.notes : [c.notes].filter(Boolean)).map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>').join('') + '</div>'
             : '')
           + '</div></div></div>';
       }
