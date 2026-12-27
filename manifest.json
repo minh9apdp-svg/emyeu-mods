@@ -3,22 +3,29 @@
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "9b65d2fc1ec49410e89fde8ebfb954c67d2ed4ce5bb67f4161b5488f4da286ae"
+        "sha256": "7fc9a27e65900b8fa62e850502ac97db9d2946abb83f2f2d98b8ef16b1a12375"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "012d35c6dd5da0d35b1c6d0615622024d52b89a7983c8ad24ee6f2488f11e5cb"
+        "sha256": "e57b3fb3582ac94041d41041dc0aead9e371a74c6603d737a8ae0354c1596040"
       }
     ],
-    "desc": "Trình cài/cập nhật các mod của emyeu từ GitHub. Không đổi luật.",
+    "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.1",
+        "notes": [
+          "Chỉ còn Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn.",
+          "Hỗ trợ tải file lớn chia khúc (parts) kèm kiểm SHA-256 từng khúc và toàn file."
+        ]
+      },
       {
         "v": "1.0.0",
         "notes": [
@@ -29,117 +36,69 @@
   },
   "mods": [
     {
-      "id": "dao_tam_ky",
-      "name": "Đạo Tâm Ký",
-      "version": "1.0.0",
+      "id": "thien_menh_nghich_thien",
+      "name": "Thiên Mệnh Nghịch Thiên",
+      "version": "2.7.2",
       "files": [
         {
-          "path": "mods/dao_tam_ky/main.js",
           "pack": "main.js",
-          "sha256": "175be5de0b0a88b64a03338135da2f0049a21e8cb1a5b3d26495eda3122559f6"
-        },
-        {
-          "path": "mods/dao_tam_ky/mod.yaml",
-          "pack": "mod.yaml",
-          "sha256": "67cada037a4cdbbc2b4368fbfc49cf567d5cc0d650a0c280ee02f54d03b532da"
-        }
-      ],
-      "desc": "Sổ tay tu tiên QoL không đổi luật: nhắc thọ nguyên/tu vi, lời khuyên theo cảnh giới, mục tiêu tự đặt, checklist đột phá, nhật ký theo kiếp.",
-      "rules": false,
-      "changes": [
-        {
-          "v": "1.0.0",
-          "notes": [
-            "Bản đầu tiên."
+          "sha256": "0014ea395f99abd3f0cfc6d6e52cb950c5370b1deea43b052926e81bdbf63c23",
+          "parts": [
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part01",
+              "sha256": "78b2cd75faafd7c80f329f8baa0a9889e112e8cdbd252cbf1f8c379cb20b325d"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part02",
+              "sha256": "69029ff1c153060780e09876f8b5ab2dce70eada6a06aecece8f30f24886fa12"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part03",
+              "sha256": "5aa54522fc1df03c1b5acd1293629b62ce2115ea1f9c5827ad4e29ed30936674"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part04",
+              "sha256": "d03de60ad198a4081c507d281b15d2342bb448b3d0821ae04ee32acee61d4c1b"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part05",
+              "sha256": "20f49d0fd3c03b62852cb169da3178df05176ddfb267477fd7510dd9ea297fd3"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part06",
+              "sha256": "af754849d8efb029716cb222c020c37aece80ef74a8e24d51998550eefdad07f"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part07",
+              "sha256": "5b125e6ab458cfc3b837792e409e46c8ddd3f781fe1517d7820d22ea302eb96a"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part08",
+              "sha256": "fe355d3a3afead473f769eb7227916d28988474b250ff2cdf232304b8e956371"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part09",
+              "sha256": "ba87342d001f220e89060b4d6cac2fb87964ee6ef87588aa763cc6dac6c515c3"
+            },
+            {
+              "path": "mods/thien_menh_nghich_thien/main.js.part10",
+              "sha256": "8749ad59de4d78c2494ac1e8f6d9216294159ddf3520e1f3a9ea121ffe413fe8"
+            }
           ]
-        }
-      ]
-    },
-    {
-      "id": "ngu_canh_chan_tien",
-      "name": "Ngũ Cảnh Chân Tiên",
-      "version": "0.1.0",
-      "files": [
-        {
-          "path": "mods/ngu_canh_chan_tien/content/encounters/ngu_canh.yaml",
-          "pack": "content/encounters/ngu_canh.yaml",
-          "sha256": "18305ca76ce08dba9cd5a89e47d2f65ee980e2eeba91ee6ace58a3c71d17a9b4"
         },
         {
-          "path": "mods/ngu_canh_chan_tien/content/enemies/ngu_canh.yaml",
-          "pack": "content/enemies/ngu_canh.yaml",
-          "sha256": "831a9f8ccb309c39b81c4de3ef56054d902cbf00b9ffcce522fd8f0b4fe8b357"
-        },
-        {
-          "path": "mods/ngu_canh_chan_tien/content/items/ngu_canh.yaml",
-          "pack": "content/items/ngu_canh.yaml",
-          "sha256": "335edda803f9a4340e7cb4af414b47e5355e3c251ec11d394d6cc80b973cf1b6"
-        },
-        {
-          "path": "mods/ngu_canh_chan_tien/main.js",
-          "pack": "main.js",
-          "sha256": "c987143d54711091a0f98eee292b47ed8f5a49f7dbbbe1e63a1beb27f620aae3"
-        },
-        {
-          "path": "mods/ngu_canh_chan_tien/mod.yaml",
+          "path": "mods/thien_menh_nghich_thien/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "dd37872d0ae49e01fa2397f82a0f1652a845c3943d92928b16b3067fcaa8e267"
+          "sha256": "f94966bf5804d3cce87b5a18ddb2510e04ac735328d2e6e1f2aea9fd3b39c3fa"
         }
       ],
-      "desc": "Thêm 5 cảnh giới sau Hóa Thần tới Chân Tiên, kèm yêu đan, đan đột phá, pháp bảo, phẩm cấp và cơ duyên riêng từng cảnh giới.",
+      "desc": "Đại tu endgame của Phạm Lê Hoàng Nam: bảy nhánh Thiên Mệnh, Luyện Hư → Hợp Thể → Độ Kiếp → Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. Sao lưu tiến trình trước khi cài/cập nhật.",
       "rules": true,
       "changes": [
         {
-          "v": "0.1.0",
+          "v": "2.7.2",
           "notes": [
-            "Bản đầu tiên. Sao lưu tiến trình trước khi cài; gỡ mod thì nhân vật trên Hóa Thần bị kẹp về Hóa Thần."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tan_tu_di_san",
-      "name": "Tán Tu Di Sản",
-      "version": "1.0.1",
-      "files": [
-        {
-          "path": "mods/tan_tu_di_san/content/encounters/di_san.yaml",
-          "pack": "content/encounters/di_san.yaml",
-          "sha256": "2519f74fdbc68d687b5a1590e339db1256b7b063cfc47c2393ef9572ac493080"
-        },
-        {
-          "path": "mods/tan_tu_di_san/content/encounters/hub_test.yaml",
-          "pack": "content/encounters/hub_test.yaml",
-          "sha256": "1d08e65edff5c905245f3c2405eb8729327b14cbb06ce1e52a10519242d0ab55"
-        },
-        {
-          "path": "mods/tan_tu_di_san/content/enemies/di_san.yaml",
-          "pack": "content/enemies/di_san.yaml",
-          "sha256": "b8a0efaaec98e56988ec9374003c4efeb75cb6a02d9482f30bf7e3f06860be7d"
-        },
-        {
-          "path": "mods/tan_tu_di_san/content/items/di_san.yaml",
-          "pack": "content/items/di_san.yaml",
-          "sha256": "5ffaff5a67879b842dfcde4241e97b77fc79e14c68942e646e889f2af8dbe481"
-        },
-        {
-          "path": "mods/tan_tu_di_san/main.js",
-          "pack": "main.js",
-          "sha256": "9a5ec07b1b180f386f2f60a01863214d3ce3697a68524da8f4282225eb388a29"
-        },
-        {
-          "path": "mods/tan_tu_di_san/mod.yaml",
-          "pack": "mod.yaml",
-          "sha256": "4fe0151ba3aac780713a7c76446c79fd762fbc32d956e594cb4320c754d7a95b"
-        }
-      ],
-      "desc": "DLC di sản tán tu: 15 vật phẩm, 10 địch thủ hộ/tàn hồn, 15 sự kiện ở 5 cảnh giới đầu. Kèm hub test nhận vật phẩm.",
-      "rules": true,
-      "changes": [
-        {
-          "v": "1.0.1",
-          "notes": [
-            "Thêm panel Di Sản — Hub Test để nhận vật phẩm vào túi đồ kiểm tra."
+            "Bản vá tương thích 0.3.5j: guard replaceScreen/modifier, chuẩn hóa đường dẫn addContent. Giữ nguyên tính năng và sức mạnh gốc."
           ]
         }
       ]

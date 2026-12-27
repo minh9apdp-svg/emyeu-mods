@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.0';
+  const HUB_VERSION = '1.0.1';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -138,21 +138,44 @@
     const m = text.match(new RegExp('^' + field + ':\\s*(.+)$', 'm'));
     return m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
   }
-  async function install(entry) {
+  async function checkSha(entry, label, bytes, expected) {
+    if (!expected) return;
+    const actual = await sha256Hex(bytes);
+    if (actual && actual !== String(expected).toLowerCase()) {
+      throw new Error(entry.name + ': ' + label + ' không khớp mã kiểm SHA-256. Đợi vài phút rồi thử lại.');
+    }
+  }
+  // File lớn trên repo được chia khúc: manifest ghi parts:[{path,sha256},...]
+  // theo thứ tự; hub tải đủ khúc, kiểm mã từng khúc, ghép lại rồi kiểm mã
+  // SHA-256 của file hoàn chỉnh (item.sha256) trước khi ghi vào kho mod.
+  async function downloadFile(entry, item, progress) {
+    if (Array.isArray(item.parts) && item.parts.length) {
+      const chunks = [];
+      let total = 0;
+      for (let i = 0; i < item.parts.length; i++) {
+        if (progress) progress('Đang tải ' + entry.name + ' — ' + item.pack + ' khúc ' + (i + 1) + '/' + item.parts.length + '…');
+        const chunk = await download(item.parts[i].path);
+        await checkSha(entry, item.pack + ' khúc ' + (i + 1), chunk, item.parts[i].sha256);
+        chunks.push(chunk); total += chunk.length;
+      }
+      const bytes = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+      await checkSha(entry, item.pack, bytes, item.sha256);
+      return bytes;
+    }
+    let bytes = await download(item.path);
+    if (item.encoding === 'base64') bytes = decodeBase64(new TextDecoder().decode(bytes));
+    await checkSha(entry, item.pack, bytes, item.sha256);
+    return bytes;
+  }
+  async function install(entry, progress) {
     if (!Array.isArray(entry.files) || !entry.files.length) {
       throw new Error(entry.name + ': manifest thiếu danh sách files.');
     }
     const files = new Map();
     for (const item of entry.files) {
-      let bytes = await download(item.path);
-      if (item.encoding === 'base64') bytes = decodeBase64(new TextDecoder().decode(bytes));
-      if (item.sha256) {
-        const actual = await sha256Hex(bytes);
-        if (actual && actual !== item.sha256.toLowerCase()) {
-          throw new Error(entry.name + ': ' + item.pack + ' không khớp mã kiểm SHA-256. Đợi vài phút rồi thử lại.');
-        }
-      }
-      files.set(item.pack, bytes);
+      files.set(item.pack, await downloadFile(entry, item, progress));
     }
     const yamlBytes = files.get('mod.yaml') || files.get('mod.yml');
     if (!yamlBytes) throw new Error(entry.name + ': gói không có mod.yaml.');
@@ -320,7 +343,7 @@
           if (!entry) continue;
           state.busy = 'Đang tải ' + entry.name + ' ' + entry.version + '…'; draw();
           try {
-            const result = await install(entry);
+            const result = await install(entry, (text) => { state.busy = text; draw(); });
             state.log.push((result.fresh ? 'Đã cài ' : 'Đã cập nhật ') + entry.name + ' ' + result.version + '.');
             state.changed = true;
             state.picked.delete(id);
