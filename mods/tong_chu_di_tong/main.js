@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.0.1 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.1.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -26,9 +26,11 @@
   const ORIGIN_SHORT = 'tong_chu_di_tong_tong_chu';
   const SECT_NAME = 'Vạn Thú Sơn Trang';
   const ITEM_ID = 'item.van_thu_ngu_an';
+  const EGG_ID = 'item.tong_chu_di_tong_trung_linh_mieu';
   const LS_KEY = 'tong_chu_di_tong:dam-bao';
   const FLAG_SECT = 'tong_chu_di_tong_sect';
   const FLAG_SEAL = 'tong_chu_di_tong_an';
+  const FLAG_EGG = 'tong_chu_di_tong_trung';
   let dangLapSonTrang = false; // cờ bỏ chặn lập tông, chỉ bật lúc khởi tạo sơn trang
 
   const guaranteeOn = () => {
@@ -104,6 +106,14 @@
     mod.log('Đã trao Vạn Thú Ngự Ấn cho tông chủ (bảo vật cá nhân).');
   }
 
+  function grantEgg(tt, mod, env, meta, run) {
+    if (run.flags[FLAG_EGG]) return;
+    const ctx = makeCtx(tt, env, meta, run);
+    tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
+    run.flags[FLAG_EGG] = 'player'; // bảo vật cá nhân như Ấn
+    mod.log('Đã trao Trứng Linh Miêu cho tông chủ (ấp nở bằng cơ chế ngự linh gốc).');
+  }
+
   function initLife(tt, mod, env, meta, run) {
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
     run.flags = run.flags || {};
@@ -115,13 +125,15 @@
       // Ấn trao độc lập: lập tông lỗi vẫn nhận Ấn đúng 1 lần.
       try { grantSeal(tt, mod, env, meta, run); }
       catch (e) { mod.log('Trao Vạn Thú Ngự Ấn lỗi: ' + e.message); }
+      try { grantEgg(tt, mod, env, meta, run); }
+      catch (e) { mod.log('Trao Trứng Linh Miêu lỗi: ' + e.message); }
     }
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.0.1',
+    version: '2.1.0',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
@@ -153,6 +165,16 @@
         return 'khong_tick';
       });
 
+      mod.addAction('nhan_trung', (ctx) => {
+        try {
+          tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
+        } catch (e) {
+          mod.log('nhan_trung lỗi: ' + e.message);
+          throw new tt.core['kernel/context'].LoiNguoiChoi('Chưa nhận được lúc này. Kiểm tra log Mods.');
+        }
+        return 'khong_tick';
+      });
+
       mod.ui.addPanel({
         id: MOD_ID,
         title: 'Tông chủ di tông',
@@ -165,7 +187,7 @@
             box.innerHTML =
               '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
               + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
-              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> trong túi đồ.</p>'
+              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> và <b>Trứng Linh Miêu</b> trong túi đồ.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
               + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
               + 'Đã gộp sẵn Vạn Thú Ngự Ấn — hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm.</p>';
@@ -189,7 +211,14 @@
               try { tt.game.modAction(MOD_ID, 'nhan_an', {}); }
               catch (e) { state.textContent = 'Lỗi: ' + e.message; }
             };
-            box.append(label, state, btn);
+            const btn2 = document.createElement('button');
+            btn2.textContent = 'Nhận lại Trứng Linh Miêu';
+            btn2.style.cssText = 'margin-top:10px;margin-left:8px;padding:6px 12px;cursor:pointer';
+            btn2.onclick = () => {
+              try { tt.game.modAction(MOD_ID, 'nhan_trung', {}); }
+              catch (e) { state.textContent = 'Lỗi: ' + e.message; }
+            };
+            box.append(label, state, btn, btn2);
             el.append(box);
           };
           draw();
@@ -199,6 +228,7 @@
     ready(tt) {
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
+        if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Linh Miêu vào túi đồ.');
       });
     },
   });

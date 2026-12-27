@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:02",
+  "updated": "2026-12-27 05:07",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,10 +325,15 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.0.2",
-      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn cá nhân, công tắc đảm bảo xuất thân.",
+      "version": "2.1.0",
+      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
+        {
+          "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
+          "pack": "content/items/trung_linh_mieu.yaml",
+          "sha256": "efd825ea7281e2db4f965549010011053873494c463105d6a9b59baa675ab144"
+        },
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
@@ -337,7 +342,12 @@
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
           "pack": "content/player/tong_chu_di_tong.yaml",
-          "sha256": "647394a2c5bc552e3d3a932cb6e63750b7c8da3a62933b4f21b3a5819bf6d047"
+          "sha256": "4e76c8bea2a889b496ed561729114c050ee312cd6c415ee4aa568885ebbeb010"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
@@ -347,15 +357,22 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "550eda5592190974d5bd41fb11f92b6e73573d37a3cb40100b1fa22e5340d942"
+          "sha256": "e3f200e6b898ad856eb5070f4856b18d495a2d19701598e9196b1cae736e2aad"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "cbe0a761d25ef696177b0f1a7536501e6a2e1a0c01031154e4926dc7109f8087"
+          "sha256": "850fd32385a22c8aaeda2edd608d1969763ddc3f50249f2fef8213c3a000993b"
         }
       ],
       "changes": [
+        {
+          "v": "2.1.0",
+          "notes": [
+            "Thêm Trứng Linh Miêu vào túi tông chủ khi vào kiếp: ấp nở Mặc Ngọc Linh Miêu bằng cơ chế ngự linh gốc.",
+            "Panel có nút nhận lại trứng nếu lỡ mất."
+          ]
+        },
         {
           "v": "2.0.2",
           "notes": [

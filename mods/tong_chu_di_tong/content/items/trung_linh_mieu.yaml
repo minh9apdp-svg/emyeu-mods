@@ -1,0 +1,15 @@
+# Trứng Linh Miêu — bảo vật cá nhân của tông chủ Vạn Thú Sơn Trang.
+# Cùng khuôn với trứng gốc item.trung_mac_ngoc_linh_mieu (phẩm 2, giá 40,
+# khuon enemy.mac_ngoc_linh_mieu) nên ấp nở bằng cơ chế ngự linh gốc,
+# nở ra Mặc Ngọc Linh Miêu đồng hành, tiến hóa được theo dòng linh miêu.
+- id: item.tong_chu_di_tong_trung_linh_mieu
+  ten: Trứng Linh Miêu
+  loai: trung_thu
+  tag: [ngu_linh]
+  pham_cap: 2
+  canh_gioi: 0
+  he: [thuy]
+  khuon: enemy.mac_ngoc_linh_mieu
+  gia: 40
+  goi_y: Trứng đen bóng như mực mài, hai đốm xanh trên vỏ như hai con mắt khép. Đặt gần chỗ âm khí nặng thì nó khẽ rung.
+  mo_ta: Quả trứng linh miêu tông chủ Vạn Thú Sơn Trang mang theo từ ngày lập phái, vỏ đen vân lông mèo, mắt xanh ngọc khép hờ. Ấp nở sẽ được một con Mặc Ngọc Linh Miêu nhận chủ, trấn sơn môn, xua tà ma.
