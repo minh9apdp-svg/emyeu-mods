@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-27 02:59",
+  "updated": "2026-12-27 03:02",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "dfab2150f0bef78f3bbf6d3c7c067b39411d3749fa5d9617d17a129ef0378f53"
+        "sha256": "2b70df75ab3009fb514d87da3d4d54ecae3900759d058488559f2d042e3e0b8e"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "b010e592bd9afe74c0b41a39a72a2f31db744c210b4c220de80121b8fe365d0e"
+        "sha256": "cc3ffd7882f0af34f889de752c8c6e35f3b105eed096b377f5d8418e1264b91e"
       },
       {
         "path": "mods/emyeu_hub/img/emyeu.webp",
@@ -24,6 +24,12 @@
     "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.6",
+        "notes": [
+          "Tải file từ 3 nguồn luân phiên, mã kiểm lệch thì tự tải lại nguồn khác."
+        ]
+      },
       {
         "v": "1.0.5",
         "notes": [

@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.5';
+  const HUB_VERSION = '1.0.6';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -35,24 +35,31 @@
     const clean = path.split('/').map(encodeURIComponent).join('/');
     return 'https://raw.githubusercontent.com/' + s.owner + '/' + s.repo + '/' + (s.branch || 'main') + '/' + clean;
   }
-  async function download(path) {
-    // Ưu tiên GitHub API (không bị CDN/service worker giữ bản cũ), lỗi thì lui về raw.
+  async function download(path, attempt) {
+    // Ba nguồn luân phiên: GitHub API, raw, jsDelivr. Nguồn nào cũng có lúc
+    // giữ bản cũ vài phút (CDN) hoặc chạm giới hạn (API), nên khi mã kiểm
+    // không khớp hub tự tải lại từ nguồn khác.
     const src = source();
     const clean = path.split('/').map(encodeURIComponent).join('/');
-    const apiUrl = 'https://api.github.com/repos/' + src.owner + '/' + src.repo
-      + '/contents/' + clean + '?ref=' + encodeURIComponent(src.branch || 'main') + '&t=' + Date.now();
-    try {
-      const res = await fetch(apiUrl, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } });
-      if (res.ok) return new Uint8Array(await res.arrayBuffer());
-      if (res.status !== 403 && res.status !== 404) throw new Error('HTTP ' + res.status);
-    } catch (e) { /* lui về raw bên dưới */ }
-    const url = fileUrl(path) + '?t=' + Date.now();
-    let res;
-    try { res = await fetch(url, { cache: 'no-store' }); }
-    catch (e) { throw new Error('Không tải được ' + path + ' (mạng?): ' + e.message); }
-    if (res.status === 404) throw new Error('Không thấy ' + path + ' trên repo (404). Kiểm tra lại owner/repo/branch.');
-    if (!res.ok) throw new Error('Tải ' + path + ' lỗi HTTP ' + res.status);
-    return new Uint8Array(await res.arrayBuffer());
+    const urls = [
+      'https://api.github.com/repos/' + src.owner + '/' + src.repo + '/contents/' + clean
+        + '?ref=' + encodeURIComponent(src.branch || 'main') + '&t=' + Date.now(),
+      fileUrl(path) + '?t=' + Date.now(),
+      'https://cdn.jsdelivr.net/gh/' + src.owner + '/' + src.repo + '@' + (src.branch || 'main')
+        + '/' + clean + '?t=' + Date.now(),
+    ];
+    const start = attempt || 0;
+    let lastErr = null;
+    for (let i = 0; i < urls.length; i++) {
+      const url = urls[(start + i) % urls.length];
+      try {
+        const headers = url.includes('api.github.com') ? { Accept: 'application/vnd.github.raw+json' } : {};
+        const res = await fetch(url, { cache: 'no-store', headers });
+        if (res.ok) return new Uint8Array(await res.arrayBuffer());
+        lastErr = new Error('HTTP ' + res.status);
+      } catch (e) { lastErr = e; }
+    }
+    throw new Error('Không tải được ' + path + ' (' + (lastErr ? lastErr.message : 'mạng') + ').');
   }
   async function loadManifest() {
     if (!isConfigured()) throw new Error('Chưa cấu hình nguồn GitHub. Điền owner/repo ở mục Nguồn bên dưới.');
@@ -174,10 +181,12 @@
       await checkSha(entry, item.pack, bytes, item.sha256);
       return bytes;
     }
-    let bytes = await download(item.path);
-    if (item.encoding === 'base64') bytes = decodeBase64(new TextDecoder().decode(bytes));
-    await checkSha(entry, item.pack, bytes, item.sha256);
-    return bytes;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let bytes = await download(item.path, attempt);
+      if (item.encoding === 'base64') bytes = decodeBase64(new TextDecoder().decode(bytes));
+      try { await checkSha(entry, item.pack, bytes, item.sha256); return bytes; }
+      catch (e) { if (attempt === 2) throw e; }
+    }
   }
   async function install(entry, progress) {
     if (!Array.isArray(entry.files) || !entry.files.length) {
