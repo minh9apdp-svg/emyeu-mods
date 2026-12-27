@@ -3,27 +3,31 @@
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "fc7c1afd58d62f416582114f346feb3a3440aff4255bd173649010c7e1432dde"
+        "sha256": "724227691d511b8941ea565a506a8c9ef23f883201cd94f40a86d4416ccdc7cf"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "7d275535c15aa725595a0a119280b11db687c3bdf3c5e1430139adcf5a2590f1"
+        "sha256": "8391bc618c1b759400a76eb8b5b64fddaa6a9a3e3bc029c71f42332b5fe46899"
       },
       {
         "path": "mods/emyeu_hub/img/emyeu.webp",
         "pack": "img/emyeu.webp",
-        "sha256": "0724b8ec1d0d11733d3cf07ca4ae0d25262bcee30a542fec11c23c9357c8808e"
+        "sha256": "98b7a1fa7eabe851e5e1ecde16258b6cbdd200eb59ce07b9bf8672c141725c74"
       }
     ],
     "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.4",
+        "notes": "Icon nổi đổi thành hình avatar thật của emyeu."
+      },
       {
         "v": "1.0.3",
         "notes": "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
