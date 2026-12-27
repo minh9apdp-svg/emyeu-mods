@@ -70,12 +70,3 @@
     - { gia: 280, mo_ta: "Phần mẻ hỏng chuyển thành mẻ tốt nhiều nhất" }
   loi: "Lão Đò xoa hai bàn tay chai sạn: \"Nghề gì cũng vậy, làm đủ lâu thì tay tự nhớ, đầu không cần nhớ.\""
 
-- id: mo_khoa.chan_linh_khac_tam_nhin
-  ten: Tầm nhìn
-  nhom: can_cot
-  mo_ta: Mắt hồn đã quen nhìn xuyên sương sông Vong Xuyên. Sương mù quanh nơi đứng tan rộng hơn.
-  nac:
-    - { gia: 15, mo_ta: "Tầm nhìn qua sương +8" }
-    - { gia: 45, mo_ta: "Tầm nhìn qua sương +16" }
-    - { gia: 110, mo_ta: "Tầm nhìn qua sương +28" }
-  loi: "Lão Đò chỉ về phía bờ bên kia mờ mịt: \"Nhìn lâu rồi thì sương cũng mỏng đi.\""

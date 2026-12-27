@@ -61,7 +61,6 @@
         return out;
       });
       // Tầm nhìn: sương tan rộng hơn quanh nơi đứng
-      mod.modify('fogRadius', ({ value }) => value + ([0, 8, 16, 28][lv('tam_nhin')] || 0));
     },
     ready(tt) {
       refresh(tt);
