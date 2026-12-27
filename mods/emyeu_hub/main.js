@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.1';
+  const HUB_VERSION = '1.0.2';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -36,7 +36,17 @@
     return 'https://raw.githubusercontent.com/' + s.owner + '/' + s.repo + '/' + (s.branch || 'main') + '/' + clean;
   }
   async function download(path) {
-    const url = fileUrl(path) + '?t=' + Date.now(); // tránh cache CDN giữ bản cũ
+    // Ưu tiên GitHub API (không bị CDN/service worker giữ bản cũ), lỗi thì lui về raw.
+    const src = source();
+    const clean = path.split('/').map(encodeURIComponent).join('/');
+    const apiUrl = 'https://api.github.com/repos/' + src.owner + '/' + src.repo
+      + '/contents/' + clean + '?ref=' + encodeURIComponent(src.branch || 'main') + '&t=' + Date.now();
+    try {
+      const res = await fetch(apiUrl, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } });
+      if (res.ok) return new Uint8Array(await res.arrayBuffer());
+      if (res.status !== 403 && res.status !== 404) throw new Error('HTTP ' + res.status);
+    } catch (e) { /* lui về raw bên dưới */ }
+    const url = fileUrl(path) + '?t=' + Date.now();
     let res;
     try { res = await fetch(url, { cache: 'no-store' }); }
     catch (e) { throw new Error('Không tải được ' + path + ' (mạng?): ' + e.message); }
@@ -382,6 +392,19 @@
     version: HUB_VERSION,
     boot(tt, mod) {
       mod.ui.addPanel({ id: HUB_ID, title: 'Emyeu Hub', mount: (el, t) => mountPanel(el, t || tt) });
+      try {
+        if (!document.getElementById('emyeu-hub-float')) {
+          const btn = document.createElement('button');
+          btn.id = 'emyeu-hub-float';
+          btn.title = 'Emyeu Hub';
+          btn.textContent = ' Hub';
+          btn.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99998;width:44px;height:44px;'
+            + 'border-radius:50%;border:1px solid #8a6d3b;background:#f7ecd2;color:#5b4320;'
+            + 'font:600 11px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0';
+          btn.onclick = () => { try { mod.ui.openPanel(HUB_ID); } catch (e) { /* bỏ qua */ } };
+          document.body.appendChild(btn);
+        }
+      } catch (e) { /* không gắn được nút nổi thì thôi */ }
       try {
         mod.ui.addDock({
           id: HUB_ID,

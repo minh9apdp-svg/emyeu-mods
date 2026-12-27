@@ -1,24 +1,28 @@
 {
-  "updated": "2026-12-27 02:15",
+  "updated": "2026-12-27 02:16",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "7fc9a27e65900b8fa62e850502ac97db9d2946abb83f2f2d98b8ef16b1a12375"
+        "sha256": "146a1aac5d62168918c0471ef48c7a5cef06357f46f81d84b2ed1caeb0908135"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "e57b3fb3582ac94041d41041dc0aead9e371a74c6603d737a8ae0354c1596040"
+        "sha256": "1527582ef7ce31ee0d5d739f4ddca90c7a31bb547173b14eb4c1e2454397be9d"
       }
     ],
     "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.2",
+        "notes": "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."
+      },
       {
         "v": "1.0.1",
         "notes": [
