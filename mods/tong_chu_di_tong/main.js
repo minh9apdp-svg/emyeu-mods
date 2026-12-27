@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.2.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.3.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -302,11 +302,17 @@
     mod.log('Đã trao Trứng Linh Miêu cho tông chủ (ấp nở bằng cơ chế ngự linh gốc).');
   }
 
+  const initedRuns = new WeakSet();
   function initLife(tt, mod, env, meta, run) {
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
+    if (initedRuns.has(run)) return; // createRun gọi hai lần trên cùng kiếp: bỏ qua
+    initedRuns.add(run);
     run.flags = run.flags || {};
     try {
-      if (!run.flags[FLAG_SECT]) {
+      const sectAlive = run.flags[FLAG_SECT] && run.factionOverlay
+        && run.factionOverlay[run.flags[FLAG_SECT]];
+      const storyStarted = (run.flags[FLAG_STORY] || 0) >= 1;
+      if (!sectAlive && !storyStarted) {
         // Lưới đỡ: sơn trang kiếp trước còn sót thì xóa sạch, lập mới tinh.
         const ctx = makeCtx(tt, env, meta, run);
         detachFromOldFactions(tt, mod, ctx, run);
@@ -429,6 +435,7 @@
     if (typeof value.stage === 'number') run.flags[FLAG_STORY] = value.stage;
     if (value.ket) run.flags[FLAG_STORY_KET] = value.ket;
     if (value.cho_nam) run.flags[FLAG_STORY_CHO] = (run.nam || 0) + value.cho_nam;
+    if (value.chon) run.flags['tong_chu_di_tong_story_' + value.chon] = 1;
     if (value.stones) nv.linhThach = Math.max(0, (nv.linhThach || 0) + value.stones);
     if (value.tu_vi) nv.tuVi = (nv.tuVi || 0) + value.tu_vi;
     nv.chiSo = nv.chiSo || {};
@@ -441,6 +448,76 @@
       if (a && typeof a.prestige === 'number') a.prestige = Math.max(0, a.prestige + value.prestige);
     }
   }
+
+
+  // Nhân vật cốt truyện: A Thanh (đệ tử đầu, chăn thú mồ côi), Tống Viễn Sơn
+  // (trưởng lão Thanh Tùng Môn, cố nhân lão tông chủ Tạ Vân Sơn), Hứa Tam
+  // (gian tế bị ép, em gái bị Hắc Thiết Môn giữ), Thiết Vô Ngân (môn chủ Hắc
+  // Thiết Môn, đại đệ tử bị trục xuất của Vạn Thú Sơn Trang xưa).
+  function storyVars(run) {
+    const f = run.flags || {};
+    const lua = f[FLAG_STORY_LUA] === 'phuc_thu'
+      ? 'Lời thề trước lửa cháy năm xưa vẫn nóng trong ngực ngươi.'
+      : 'Ngươi đã chọn ẩn nhẫn: sống sót, gây dựng, rồi mới tính món nợ cũ.';
+    const lanCan = f.tong_chu_di_tong_story_lan_can_hoa
+      ? 'Tống Viễn Sơn nợ ngươi một ân tình từ lần tiếp đãi hòa hoãn; lá thư của ông kèm theo tin Hắc Thiết Môn đang mua xích sắt số lượng lớn.'
+      : f.tong_chu_di_tong_story_lan_can_uy
+        ? 'Từ lần ngươi uy hiếp sứ giả, Thanh Tùng Môn giữ khoảng cách; nhưng chính sự im lặng ấy khiến tin đồn về sơn trang lan xa hơn.'
+        : '';
+    const gianTe = f.tong_chu_di_tong_story_gian_te_tha
+      ? 'Hứa Tam được thả đã lén gửi về một mảnh bản đồ doanh trại Hắc Thiết Môn, kèm dòng chữ run rẩy: "Ân này, Tam ghi nhớ."'
+      : f.tong_chu_di_tong_story_gian_te_phe
+        ? 'Tin Hứa Tam bị phế tu vi khiến Hắc Thiết Môn nổi giận; chúng thề san bằng sơn trang lần nữa.'
+        : '';
+    const deTu = f.tong_chu_di_tong_story_de_tu_than
+      ? 'A Thanh, thân truyền đệ tử, đã thay ngươi trông coi thú viên, tiếng sáo chăn thú của nó vang khắp sườn núi.'
+      : f.tong_chu_di_tong_story_de_tu_thu
+        ? 'A Thanh qua ba tháng thử thách bằng đôi tay chai sần; từ đó nó gọi sơn trang là nhà, gọi ngươi là sư phụ không chút do dự.'
+        : '';
+    return { lc_lua: lua, lc_lan_can: lanCan, lc_gian_te: gianTe, lc_de_tu: deTu };
+  }
+  const STORY_CUTS = {
+    1: { img: 'img/cot_truyen/chuong1_son_mon.webp', btn: 'Dựng sơn môn',
+      lines: ['Mấy mùa mưa qua. Mái tranh đã lợp, sân phơi dược đã quét, thú viên đã rào. Chỉ còn thiếu một sơn môn cho ra dáng tông môn.',
+        'Đêm đêm ngươi vẫn mơ thấy cổng đá xưa cháy đỏ trong mưa, biển "Vạn Thú Sơn Trang" rơi xuống tro.',
+        'Hôm nay, dựng lại sơn môn. Dựng lại cái tên đã bị chôn cùng đêm diệt môn.'] },
+    2: { img: 'img/cot_truyen/chuong2_de_tu.webp', btn: 'Nhận đệ tử',
+      lines: ['A Thanh đến sơn trang vào một buổi sớm sương, tay dắt con nai què, áo vải vá chằng vá đụp, mắt sáng như thú hoang.',
+        '“Con không có nhà. Thú ở đây không cắn con. Cho con ở lại trông thú, con ăn ít lắm.”',
+        'Lão tông chủ từng nói: tông môn không nằm ở điện đài, nằm ở người còn nhớ nó.'] },
+    3: { img: 'img/cot_truyen/chuong3_ky_uc.webp', btn: 'Nhìn vào ký ức',
+      lines: ['Mặc Ngọc ngồi trên biển sơn môn, mắt xanh ngọc nhìn về phía núi xa, bỗng kêu một tiếng dài không giống tiếng mèo.',
+        'Ấn ngọc trong tay áo ấm lên. Trước mắt ngươi, sương núi cuộn thành cờ đen, xích sắt, một bàn tay đeo nhẫn sắt đen.',
+        'Ký ức của hộ sơn thần thú, truyền qua huyết mạch, nay mở ra trước truyền nhân.'] },
+    4: { img: 'img/cot_truyen/chuong4_lan_can.webp', btn: 'Tiếp sứ giả',
+      lines: ['Danh tiếng sơn trang mới dựng đã truyền xuống trấn. Thanh Tùng Môn sai sứ giả tới "chúc mừng".',
+        'Người dẫn đoàn là Tống Viễn Sơn, trưởng lão tóc bạc, cố nhân của lão tông chủ Tạ Vân Sơn. Mắt ông dừng rất lâu trên quả ấn bên hông ngươi.',
+        '“Vạn Thú Sơn Trang… cái tên này, lão phu tưởng đã chôn theo đêm mưa năm ấy.”'] },
+    5: { img: 'img/cot_truyen/chuong5_lenh_bai.webp', btn: 'Hỏi cho rõ',
+      lines: ['Quán trà ven đường núi, bà Liễu già rót trà tay run khi thấy nửa tấm lệnh bài sắt đen ngươi nhặt được.',
+        'Mặt lệnh khắc xích khóa thú, giống hệt ký ức Mặc Ngọc cho thấy.',
+        '“Cất đi, cậu. Thứ này của Hắc Thiết Môn. Mười mấy năm trước, chính chúng san bằng một tông ngự thú trong một đêm mưa.”'] },
+    6: { img: 'img/cot_truyen/chuong6_gian_te.webp', btn: 'Đối chất',
+      lines: ['Đêm trăng, Mặc Ngọc chặn một bóng người ở góc thú viên. Bản vẽ địa hình sơn trang rơi xuống đất.',
+        'Hứa Tam, tạp dịch mới vào, quỳ sụp: “Tông chủ tha mạng. Em gái con bị chúng giữ. Con không vẽ, nó chết.”',
+        'Trong người hắn, lệnh bài sắt đen nguyên vẹn lạnh ngắt. Hắc Thiết Môn đã biết di tông còn sống.'] },
+    7: { img: 'img/cot_truyen/chuong7_an_thuc_tinh.webp', btn: 'Nhận truyền thừa',
+      lines: ['Đêm trăng tròn, Vạn Thú Ngự Ấn ấm lên như có tim đập. Kỳ lân trên ấn mở mắt.',
+        'Bốn phía rừng sâu, đàn thú ngẩng đầu đáp lại. Mặc Ngọc ngồi thẳng trên bậc đá, mắt xanh sáng như hai ngọn đèn.',
+        'Truyền thừa di tông không nằm trong điện đài đã cháy. Nó nằm trong quả ấn này.'] },
+    8: { img: 'img/cot_truyen/chuong8_chien_thu.webp', btn: 'Đọc chiến thư',
+      lines: ['Mũi tên sắt đen ghim chiến thư lên cổng sơn môn lúc hoàng hôn. Chữ viết cứng như khắc đá.',
+        '“Tạ Vân Sơn chết rồi, ấn phải về tay người xứng đáng. Hẹn quyết chiến trước sơn môn. — Thiết Vô Ngân.”',
+        'Thiết Vô Ngân. Đại đệ tử năm xưa của Vạn Thú Sơn Trang, bị lão tông chủ trục xuất vì lấy xích sắt khóa linh thú.'] },
+    9: { img: 'img/cot_truyen/chuong9_quyet_chien.webp', btn: 'Nghênh chiến',
+      lines: ['Bình minh. Cờ đen Hắc Thiết Môn dựng dưới chân núi, xích sắt loảng xoảng trong sương sớm.',
+        'Sau lưng ngươi là sơn môn mới dựng, A Thanh và đệ tử, đàn thú, Mặc Ngọc trên bậc đá. Ấn ngọc ấm lên trong tay.',
+        'Mười mấy năm trước ngươi ôm ấn chạy vào mưa. Hôm nay, ngươi giơ ấn lên trước kẻ diệt môn.'] },
+    10: { img: 'img/cot_truyen/ket_cuc.webp', btn: 'Khép lại cốt truyện',
+      lines: ['Khói trận tan dần trên sườn núi. Sơn môn vẫn đứng đó, biển gỗ vẫn treo, đàn thú trở về thú viên.',
+        'Ngươi đặt tay lên biển sơn môn, nhớ lời lão tông chủ: di tông chưa chết, chừng nào còn một người nhớ tên nó.',
+        'Giờ thì cả vùng núi này đều nhớ.'] },
+  };
 
   // Cutscene visual novel: overlay tranh thủy mặc, bấm tiếp tục, bỏ qua
   // được (bỏ qua = chọn ẩn nhẫn mặc định để không kẹt tiến trình).
@@ -547,8 +624,9 @@
     show();
     return true;
   }
-  function openFinaleCutscene(tt, then) {
-    if (!storyMod || typeof document === 'undefined') { then(); return; }
+  function openChapterCutscene(tt, beat, stage, then) {
+    const cut = STORY_CUTS[stage];
+    if (!cut || !storyMod || typeof document === 'undefined') { then(); return; }
     if (document.querySelector('.tcdt-overlay')) return;
     if (!document.getElementById('tcdt-css')) {
       const style = document.createElement('style');
@@ -561,34 +639,36 @@
     const img = document.createElement('img');
     img.className = 'tcdt-img'; img.alt = '';
     img.onerror = () => { img.style.display = 'none'; };
-    try { img.src = storyMod.assetUrl('img/cot_truyen/phuc_thu.webp'); } catch (e) { img.style.display = 'none'; }
+    try { img.src = storyMod.assetUrl(cut.img); } catch (e) { img.style.display = 'none'; }
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
+    const top = document.createElement('div'); top.className = 'tcdt-top';
+    const title = document.createElement('div'); title.className = 'tcdt-title';
+    title.textContent = beat.chuong;
+    const skip = document.createElement('button'); skip.className = 'tcdt-btn';
+    skip.textContent = 'Bỏ qua ✕';
+    top.append(title, skip);
     const box = document.createElement('div'); box.className = 'tcdt-box';
     const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
-    nameEl.textContent = 'Quyết chiến phục thù';
+    nameEl.textContent = beat.chuong;
     const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
     const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
     const hint = document.createElement('div'); hint.className = 'tcdt-hint';
     box.append(nameEl, textEl, choicesEl, hint);
-    overlay.append(img, veil, box);
+    overlay.append(img, veil, top, box);
     document.body.append(overlay);
-    const lines = [
-      'Bình minh. Cờ đen Hắc Thiết Môn dựng dưới chân núi, xích sắt loảng xoảng trong sương sớm.',
-      'Sau lưng ngươi là sơn môn mới dựng, đệ tử, đàn thú, và linh miêu đen ngồi trên bậc đá. Ấn ngọc ấm lên trong tay.',
-      'Mười mấy năm trước ngươi ôm ấn chạy vào mưa. Hôm nay, ngươi giơ ấn lên trước kẻ diệt môn.',
-    ];
     let idx = 0;
+    let done = false;
+    const finish = () => { if (done) return; done = true; overlay.remove(); then(); };
+    skip.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
     const show = () => {
-      textEl.textContent = lines[idx];
+      textEl.textContent = cut.lines[idx];
       choicesEl.innerHTML = '';
-      if (idx === lines.length - 1) {
+      if (idx === cut.lines.length - 1) {
         hint.style.display = 'none';
         const b = document.createElement('button');
         b.className = 'tcdt-choice';
-        b.textContent = 'Nghênh chiến';
-        b.addEventListener('click', (e) => {
-          e.stopPropagation(); overlay.remove(); then();
-        });
+        b.textContent = cut.btn;
+        b.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
         choicesEl.append(b);
       } else {
         hint.style.display = '';
@@ -596,10 +676,12 @@
       }
     };
     box.addEventListener('click', () => {
-      if (idx < lines.length - 1) { idx++; show(); }
+      if (idx < cut.lines.length - 1) { idx++; show(); }
     });
     show();
   }
+  let storyQueued = false;      // mốc sẵn sàng nhưng encounter/trận đang mở
+  let storyOpeningStage = -1;   // chương đang mở/đang chờ đóng, chống mở trùng
   function tryAdvanceStory(tt, manual) {
     try {
       const s = tt.state();
@@ -607,25 +689,33 @@
       const beat = storyBeat(run);
       if (!beat) return 'none';
       if (beat.done || beat.waiting) return 'waiting';
-      if (beat.cutscene) { openStoryCutscene(tt, {}); return 'cutscene'; }
-      if (beat.id === 'ev.tong_chu_di_tong_quyet_chien' && !manual) return 'waiting';
+      const stage = (run.flags && run.flags[FLAG_STORY]) || 0;
+      if (storyOpeningStage === stage) return 'queued'; // đã mở chương này, chờ đóng
+      if (run.active) { storyQueued = true; return 'queued'; } // đang có encounter/trận: xếp hàng, không spam
+      if (beat.cutscene) { storyOpeningStage = 0; openStoryCutscene(tt, {}); return 'cutscene'; }
+      if (stage === 9 && !manual) return 'waiting';
+      storyOpeningStage = stage;
+      storyQueued = false;
       const open = () => {
         try { tt.game.modAction(MOD_ID, 'mo_cot_truyen', {}); }
-        catch (e) { if (storyMod) storyMod.log('Mở mốc cốt truyện lỗi: ' + e.message); }
+        catch (e) { storyOpeningStage = -1; storyQueued = true; }
       };
-      if (beat.id === 'ev.tong_chu_di_tong_quyet_chien') openFinaleCutscene(tt, open);
-      else open();
+      openChapterCutscene(tt, beat, stage, open);
       return 'opened';
     } catch (e) {
-      if (storyMod) storyMod.log('Kiểm mốc cốt truyện lỗi: ' + e.message);
       return 'error';
     }
+  }
+  function storyRetry(tt) {
+    storyOpeningStage = -1;
+    if (storyQueued) { storyQueued = false; setTimeout(() => tryAdvanceStory(tt, false), 800); }
+    else setTimeout(() => tryAdvanceStory(tt, false), 800);
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.2.0',
+    version: '2.3.0',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       storyMod = mod;
@@ -647,21 +737,17 @@
           mod.log('Cốt truyện Di tông phục hưng bắt đầu: '
             + (lua === 'phuc_thu' ? 'thề phục thù.' : 'giữ ấn ẩn nhẫn.'));
         }
+        storyOpeningStage = -1;
         return 'khong_tick';
       });
       mod.addAction('mo_cot_truyen', (ctx, args, h) => {
         const beat = storyBeat(ctx.run);
-        if (!beat || beat.done || beat.waiting || beat.cutscene || !beat.id) {
-          throw new tt.core['kernel/context'].LoiNguoiChoi(
-            beat && beat.muc ? 'Mục tiêu hiện tại: ' + beat.muc : 'Chưa tới mốc cốt truyện.');
-        }
+        if (!beat || beat.done || beat.waiting || beat.cutscene || !beat.id) return 'khong_tick';
+        if (ctx.run.active) { storyQueued = true; return 'khong_tick'; }
         let opened = false;
-        try { opened = h.openEncounter(beat.id, {}); }
-        catch (e) { mod.log('mo_cot_truyen lỗi: ' + e.message); }
-        if (!opened) {
-          throw new tt.core['kernel/context'].LoiNguoiChoi(
-            'Chưa mở được lúc này (đang có sự kiện hoặc trận đấu đang mở).');
-        }
+        try { opened = h.openEncounter(beat.id, storyVars(ctx.run)); }
+        catch (e) { storyQueued = true; }
+        if (!opened) storyQueued = true;
         return 'khong_tick';
       });
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
@@ -806,6 +892,9 @@
         } catch (e) { /* chưa vào kiếp */ }
       };
       tt.on('timePass', auto);
+      tt.on('encounterEnd', () => storyRetry(tt));
+      tt.on('combatEnd', () => storyRetry(tt));
+      setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
       tt.on('runStart', () => setTimeout(() => tryAdvanceStory(tt, false), 900));
       tt.on('breakthrough', () => setTimeout(() => tryAdvanceStory(tt, false), 600));
       tt.on('itemGained', (e) => {
