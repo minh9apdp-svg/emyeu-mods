@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:57",
+  "updated": "2026-12-27 06:12",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,14 +325,14 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.3.1",
-      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng viết sâu: cutscene tranh thủy mặc từng chương, nhân vật A Thanh/Tống Viễn Sơn/Hứa Tam/Thiết Vô Ngân, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
+      "version": "2.4.0",
+      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, cutscene tranh từng chương, lựa chọn ảnh hưởng chương sau. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "7ac014453db0f0379370252455d36be1f46b3485ac16f33bffd8187fdb14c55f"
+          "sha256": "42ec37d14e6411669c0089e14cbfb11e81724cfeb491a0fcb73c7f4e40dfbe05"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/hac_thiet.yaml",
@@ -427,15 +427,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "706d1248149cda646be3effb836c05ea1868a9e7c029b96c30f5115ff5257e0b"
+          "sha256": "fc401b618f7624a3e54104a50c32507713ff1bb1e4d293c9c58cc415469c5107"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "e52679a212e2afe25c9914039e6fcbf163d67cd8e915f2b810688c9ae23cfbfc"
+          "sha256": "055d77157b429bbdeb1c257c2a383411615fa47a9989c816697c8b3725aa755f"
         }
       ],
       "changes": [
+        {
+          "v": "2.4.0",
+          "notes": [
+            "Gộp chương Dựng lại sơn môn vào cutscene mở đầu, chuyển cảnh Sáu năm sau.",
+            "Chương Đệ tử đầu tiên: đạt Luyện Khí mới hiện ở mục Trước mắt của sơn môn, chờ 5 năm, bấm vào mới hiện cutscene.",
+            "Đệ tử vào tông thật: NPC tên ngẫu nhiên, thiên linh căn, nhân mạch sư đồ và thiện cảm với tông chủ."
+          ]
+        },
         {
           "v": "2.3.1",
           "notes": [
