@@ -444,7 +444,7 @@
 
   // Cutscene visual novel: overlay tranh thủy mặc, bấm tiếp tục, bỏ qua
   // được (bỏ qua = chọn ẩn nhẫn mặc định để không kẹt tiến trình).
-  const STORY_CSS = '.tcdt-overlay{position:fixed;inset:0;z-index:99999;background:#0b0e14;overflow:hidden;'
+  const STORY_CSS = '.tcdt-overlay{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,#3a4356 0%,#1c2230 55%,#0b0e14 100%);overflow:hidden;'
     + 'font-family:Georgia,serif;color:#f5eedd}'
     + '.tcdt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
     + 'animation:tcdt-zoom 16s ease-in-out infinite alternate}'
@@ -491,7 +491,8 @@
     const img = document.createElement('img');
     img.className = 'tcdt-img';
     img.alt = '';
-    try { img.src = storyMod.assetUrl('img/cot_truyen/tra_an.webp'); } catch (e) { /* tranh lỗi vẫn đọc thoại */ }
+    img.onerror = () => { img.style.display = 'none'; };
+    try { img.src = storyMod.assetUrl('img/cot_truyen/trao_an.webp'); } catch (e) { img.style.display = 'none'; }
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
     const top = document.createElement('div'); top.className = 'tcdt-top';
     const title = document.createElement('div'); title.className = 'tcdt-title';
@@ -559,7 +560,8 @@
     overlay.className = 'tcdt-overlay';
     const img = document.createElement('img');
     img.className = 'tcdt-img'; img.alt = '';
-    try { img.src = storyMod.assetUrl('img/cot_truyen/phuc_thu.webp'); } catch (e) { /* bỏ qua */ }
+    img.onerror = () => { img.style.display = 'none'; };
+    try { img.src = storyMod.assetUrl('img/cot_truyen/phuc_thu.webp'); } catch (e) { img.style.display = 'none'; }
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
     const box = document.createElement('div'); box.className = 'tcdt-box';
     const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:33",
+  "updated": "2026-12-27 05:37",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene đêm diệt môn trao Ấn, 9 chương theo tiến triển sơn trang, quyết chiến Hắc Thiết Môn. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -377,15 +377,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "a76bb8c43b6785be2aae8d53a1ac3972544c4f8aae922f83d49af149a289c97a"
+          "sha256": "87dde598ed652daa4aa92cfa876940f2747ef36bd450253660cef2cfec50a38d"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "6af49a88004ab5049fdd6c3995c68f8db65cf62966a866a9c7c4e308c26b6566"
+          "sha256": "47b26761ba86f440f515107317568ac4914b25d23e88b5b75eb35ed1e206b249"
         }
       ],
       "changes": [
+        {
+          "v": "2.2.1",
+          "notes": [
+            "Sửa đường dẫn tranh cutscene trao Ấn (tra_an -> trao_an) khiến ảnh đen; thêm nền dự phòng khi ảnh lỗi."
+          ]
+        },
         {
           "v": "2.2.0",
           "notes": [
