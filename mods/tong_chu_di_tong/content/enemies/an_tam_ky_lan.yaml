@@ -12,10 +12,10 @@
   ho_the: 0.1
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   tien_hoa:
     - id: enemy.tong_chu_di_tong_thanh_ngoc_ky_lan
-      lieu: { item.yeu_dan_2: 1 }
   roi:
     - linh_thach: 20
   mo_ta: Kỳ lân con thánh huyết bằng con dê nhỏ, vảy ngọc bích còn mềm, sừng vàng mới nhú như mầm măng, ấn văn mờ trên trán. Nó chỉ nghe tiếng Ấn của tông chủ.
@@ -32,10 +32,10 @@
   ho_the: 0.14
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   tien_hoa:
     - id: enemy.tong_chu_di_tong_van_thu_ky_lan
-      lieu: { item.yeu_dan_3: 1 }
   roi:
     - linh_thach: 60
   mo_ta: Kỳ lân thiếu niên vảy ngọc xanh, bờm vàng rủ như tơ lửa, đi qua chỗ nào cỏ non mọc theo dấu chân, khói linh quấn quanh móng.
@@ -52,10 +52,10 @@
   ho_the: 0.18
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   tien_hoa:
     - id: enemy.tong_chu_di_tong_an_tam_ky_lan
-      lieu: { item.yeu_dan_4: 1 }
   roi:
     - linh_thach: 180
   mo_ta: Kỳ lân trưởng thành cao hơn ngựa chiến, vảy ngọc khắc vân bách thú, một tiếng gầm khiến đàn thú trong mười dặm cúi đầu triều bái.
@@ -72,10 +72,10 @@
   ho_the: 0.22
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   tien_hoa:
     - id: enemy.tong_chu_di_tong_ho_son_ky_lan
-      lieu: { item.yeu_dan_5: 1 }
   roi:
     - linh_thach: 540
   mo_ta: Kỳ lân hộ sơn sừng vàng như ấn tín, hào quang ngọc bích quanh thân, đứng trên cổng sơn môn trấn áp sơn hà, tà khí không dám bén mảng.
@@ -92,10 +92,10 @@
   ho_the: 0.26
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   tien_hoa:
     - id: enemy.tong_chu_di_tong_ky_lan_vuong
-      lieu: { item.yeu_dan_6: 1 }
   roi:
     - linh_thach: 1620
   mo_ta: Kỳ lân hóa hình giữ dáng thú, đạp mây cửu thiên, bờm lửa vàng cháy không tắt, thánh huyết trong người sôi như sông ngọc.
@@ -112,7 +112,8 @@
   ho_the: 0.3
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  dong: an_tam
+  ho_quai: ho_quai.lan_due
+  dong: hoa
   roi:
     - linh_thach: 4860
   mo_ta: Thánh huyết kỳ lân vương khổng lồ trên mây, ấn văn vàng rực khắp thân, sừng như ấn tín trời. Bách thú triều bái, Vạn Thú Sơn Trang không còn là di tông nữa.
