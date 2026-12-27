@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 06:32",
+  "updated": "2026-12-27 06:36",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,14 +325,14 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
           "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
           "pack": "content/encounters/di_tong_phuc_hung.yaml",
-          "sha256": "4c732e13432a780597b339853aac330518e75b5fe34383e322c47fcd118439e8"
+          "sha256": "0144023801140f7b7260b02fe7f829f9c9dde1836b3d33970515ad1833e145e3"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
@@ -397,15 +397,41 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "948ae7fd2d8da3e33a3b082d01724f5ebd9059016fca654a04fd2eac59e342d0"
+          "sha256": "b8c8373d2c2d81825cd8d8534c3d3e5ace95b522f9ea444e5a2694f2ddcb3a97"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "6d3eec4b8109653bfecb350b73fdd2b00a2070a50b88abe52bfa4639d2a443ac"
+          "sha256": "92d7c82a2251582f7f1394aa84a86da7e68ccf9e415ff46c188fceb8827c2c9d"
+        },
+        {
+          "pack": "img/cot_truyen/hoi_tuong_day_thu.webp",
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_day_thu.webp",
+          "sha256": "b91b4011163e5584e6c1b2e17fa78520614fd692bc02f1928c1141629e21c711"
+        },
+        {
+          "pack": "img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "sha256": "555e47619da52f4afbac860796b3b78ab0cb583097831918dc60ba680274ba88"
+        },
+        {
+          "pack": "img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "sha256": "b8ff198a1b54649f4cc60721100a8704f3f76321a3b8b40d726f2dcfe8566f94"
+        },
+        {
+          "pack": "img/cot_truyen/son_trang_bi_diet.webp",
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_trang_bi_diet.webp",
+          "sha256": "84bfc42b171dd03b6200166b083cfca47c051d5b77bede6feb0594e765bb3ec5"
         }
       ],
       "changes": [
+        {
+          "v": "2.6.0",
+          "notes": [
+            "Quyết chiến sinh tử 2 kết cục: thắng cutscene hồi tưởng tông chủ cũ 4 tranh, đạo tâm +30; thua cutscene sơn trang bị diệt, chết vào luân hồi. Kẻ diệt tông không tự gây chiến, chỉ người chơi chủ động quyết chiến."
+          ]
+        },
         {
           "v": "2.5.0",
           "notes": [

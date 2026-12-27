@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.5.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.6.0 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -332,7 +332,7 @@
     }
   }
 
-  // ── Cốt truyện "Di tông phục hưng" 2.5.0 ─────────────────────────────
+  // ── Cốt truyện "Di tông phục hưng" 2.6.0 ─────────────────────────────
   // Gọn còn 4 mốc: mở đầu gộp dựng sơn môn (sáu năm sau) -> đệ tử đầu
   // tiên (Luyện Khí, sự kiện Trước mắt) -> lên Nguyên Anh nghe đồn kẻ
   // diệt tông là đại tu sĩ Hóa Thần sơ kỳ, qua nhân mạch biết danh tính
@@ -388,7 +388,7 @@
     3: { id: 'ev.tong_chu_di_tong_nghe_don', chuong: 'Nghe đồn kẻ diệt tông',
       muc: 'Tu luyện tới Nguyên Anh; khi ấy nhân mạch sẽ lần ra kẻ diệt tông năm xưa.' },
     4: { id: 'ev.tong_chu_di_tong_quyet_chien', chuong: 'Quyết chiến phục thù',
-      muc: 'Quyết chiến với kẻ diệt tông, đại tu sĩ Hóa Thần sơ kỳ. Bấm Tiếp tục cốt truyện khi đã sẵn sàng.' },
+      muc: 'Quyết chiến sinh tử với kẻ diệt tông, đại tu sĩ Hóa Thần sơ kỳ: thắng đạo tâm +30, thua chết vào luân hồi. Hắn không tự tìm tới gây chiến, chỉ ngươi chủ động bấm Tiếp tục cốt truyện mới đánh.' },
     5: { id: null, chuong: 'Kết cục · Di tông phục hưng', muc: 'Khép lại cốt truyện.' },
   };
   function storyBeat(run) {
@@ -401,7 +401,7 @@
     if (stage === 0) return { cutscene: true, chuong: 'Mở đầu · Đêm diệt môn',
       muc: 'Xem cutscene mở đầu và chọn con đường của truyền nhân.' };
     if (stage === 5) {
-      const ket = run.flags[FLAG_STORY_KET] || 'hoa';
+      const ket = run.flags[FLAG_STORY_KET] === 'thua' ? 'thua' : 'thang';
       return { id: 'ev.tong_chu_di_tong_ket_' + ket,
         chuong: 'Kết cục · Di tông phục hưng', muc: 'Khép lại cốt truyện.' };
     }
@@ -445,6 +445,20 @@
     nv.chiSo = nv.chiSo || {};
     for (const k of ['dao_tam', 'khi_van', 'than_thuc']) {
       if (value[k]) nv.chiSo[k] = (nv.chiSo[k] || 0) + value[k];
+    }
+    if (value.chet) {
+      // Thua quyết chiến = chết thật, vào luân hồi (sau cutscene sơn
+      // trang bị diệt + encounter kết cục). endRun gốc đặt run.ketThuc,
+      // lifeEnd xóa sơn trang tan theo chủ.
+      run.flags[FLAG_STORY] = 6;
+      try {
+        storyTt.core['kernel/time'].endRun(ctx,
+          'tử chiến phục thù trước sơn môn Vạn Thú Sơn Trang', enemyName(run));
+      } catch (e) {
+        if (storyMod) storyMod.log('endRun lỗi, dùng thương thế chí mạng: ' + e.message);
+        try { storyTt.core['kernel/effects'].applyEffects([{ injury: 3 }, { injury: 1 }], ctx); } catch (e2) {}
+      }
+      return;
     }
     if (value.de_tu) createStoryDisciple(ctx, h, value.de_tu);
     if (value.ke_thu) createStoryEnemy(ctx, h);
@@ -548,6 +562,11 @@
     n.haoCam = -100;
     n.pinned = true;
     n.chuaGap = false;
+    // Kẻ diệt tông KHÔNG chủ động gây chiến: giữ nhãn tử thù/hảo cảm -100
+    // trong Nhân mạch, nhưng reserveNpc giữ hắn yên một chỗ và các patch
+    // huntsPlayer/keThuChuDong/scanFoes bên dưới loại hắn khỏi danh sách
+    // kẻ thù tự tìm tới/truy sát. Chỉ người chơi bấm quyết chiến mới đánh.
+    try { if (h.reserveNpc) h.reserveNpc(id, { label: 'Kẻ diệt tông' }); } catch (e) { /* patch vẫn chặn */ }
     run.flags[FLAG_KE_THU_ID] = id;
     run.flags[FLAG_KE_THU_TEN] = n.ten || '';
     if (storyMod) storyMod.log('Kẻ diệt tông lộ diện qua nhân mạch: ' + (n.ten || id)
@@ -594,6 +613,19 @@
       lines: ['Khói trận tan dần trên sườn núi. Sơn môn vẫn đứng đó, biển gỗ vẫn treo, đàn thú trở về thú viên.',
         'Ngươi đặt tay lên biển sơn môn, nhớ lời lão tông chủ: di tông chưa chết, chừng nào còn một người nhớ tên nó.',
         'Giờ thì cả vùng núi này đều nhớ.'] },
+    // Thắng: hồi tưởng 4 tranh (dạy ngự thú, thịnh thời, đêm cháy, phục hưng)
+    thang: { img: 'img/cot_truyen/hoi_tuong_day_thu.webp', btn: 'Đạo tâm viên mãn (+30)',
+      lines: [
+        { img: 'img/cot_truyen/hoi_tuong_day_thu.webp', text: 'Ký ức ùa về. Sân thú viên năm xưa, lão tông chủ Tạ Vân Sơn nắm tay đứa trẻ là ngươi, dạy cách lắng nghe tiếng thở của linh thú: “Ngự thú không phải cưỡi lên lưng chúng, là để chúng nguyện đi cùng ngươi.”' },
+        { img: 'img/cot_truyen/hoi_tuong_thinh_thoi.webp', text: 'Vạn Thú Sơn Trang thịnh thời: điện đài san sát sườn núi, hạc trắng bay qua biển sơn môn, đệ tử trăm người luyện thú trong sương sớm. Một đại tông ngự thú, ai đi qua cũng phải ngước nhìn.' },
+        { img: 'img/cot_truyen/hoi_tuong_dem_chay.webp', text: 'Rồi đêm mưa ấy. Lửa đỏ cả sườn núi, lão tông chủ quay lưng đi vào biển lửa giữ cổng, để đứa trẻ ôm ấn chạy thoát. Mười mấy năm, hình bóng ấy chưa từng rời khỏi giấc mơ ngươi.' },
+        { img: 'img/cot_truyen/ket_cuc.webp', text: 'Nay sơn môn lại đứng vững, kẻ diệt tông đã bại dưới tay truyền nhân. Ngươi đặt tay lên biển gỗ, khẽ nói: “Sư phụ, di tông đã về nhà.” Đạo tâm thông suốt như gương sáng.' },
+      ] },
+    // Thua: 1 tranh sơn trang bị diệt, rồi chết vào luân hồi
+    thua: { img: 'img/cot_truyen/son_trang_bi_diet.webp', btn: 'Nhắm mắt, vào luân hồi',
+      lines: [
+        { img: 'img/cot_truyen/son_trang_bi_diet.webp', text: 'Uy áp Hóa Thần nghiền nát sơn môn. Biển "Vạn Thú Sơn Trang" gãy đôi trong khói lửa, đệ tử tản vào rừng, Mặc Ngọc gào lên một tiếng rồi lặng dần. Ngươi ngã xuống bậc đá, ấn ngọc tuột khỏi tay. Di tông, lại một lần nữa, tan theo chủ.' },
+      ] },
   };
 
   // Cutscene visual novel: overlay tranh thủy mặc, bấm tiếp tục, bỏ qua
@@ -740,7 +772,8 @@
     return true;
   }
   function openChapterCutscene(tt, beat, stage, run, then) {
-    const cut = STORY_CUTS[stage];
+    const ket = run && run.flags ? run.flags[FLAG_STORY_KET] : null;
+    const cut = stage === 5 && (ket === 'thang' || ket === 'thua') ? STORY_CUTS[ket] : STORY_CUTS[stage];
     if (!cut || !storyMod || typeof document === 'undefined') { then(); return; }
     if (document.querySelector('.tcdt-overlay')) return;
     if (!document.getElementById('tcdt-css')) {
@@ -776,13 +809,14 @@
     const tenDeTu = discipleName(run);
     const rawLines = consequence ? [consequence, ...cut.lines] : cut.lines;
     const tenKeThu = enemyName(run);
-    const lines = rawLines.map((l) => l.split('{de_tu}').join(tenDeTu).split('{ke_thu}').join(tenKeThu));
+    const lines = rawLines.map((l) => { const t = typeof l === 'string' ? l : l.text; return { img: typeof l === 'string' ? null : l.img, text: t.split('{de_tu}').join(tenDeTu).split('{ke_thu}').join(tenKeThu) }; });
     let idx = 0;
     let done = false;
     const finish = () => { if (done) return; done = true; overlay.remove(); then(); };
     skip.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
     const show = () => {
-      textEl.textContent = lines[idx];
+      textEl.textContent = lines[idx].text;
+      if (lines[idx].img) { img.style.display = ''; storyCorner(box, lines[idx].img); try { img.src = storyMod.assetUrl(lines[idx].img); } catch (e) { img.style.display = 'none'; } }
       choicesEl.innerHTML = '';
       if (idx === lines.length - 1) {
         hint.style.display = 'none';
@@ -841,7 +875,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.5.0',
+    version: '2.6.0',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       storyMod = mod;
@@ -935,6 +969,22 @@
         if (!opened) storyQueued = true;
         return 'khong_tick';
       });
+      // Kẻ diệt tông không thể gây chiến trước: loại NPC này khỏi mọi
+      // cơ chế kẻ thù chủ động tìm tới/truy sát của game. Nhãn tử thù và
+      // hảo cảm -100 trong Nhân mạch giữ nguyên; chỉ người chơi bấm
+      // quyết chiến trong panel mới có trận đánh.
+      const laKeDietTong = (run, n) => {
+        const id = run && run.flags ? run.flags[FLAG_KE_THU_ID] : null;
+        return !!(id && n && run.npc && run.npc[id] === n);
+      };
+      try {
+        mod.patch('core/character/npc', 'huntsPlayer', (goc) => (run, n) =>
+          laKeDietTong(run, n) ? false : goc(run, n));
+        mod.patch('core/character/npc', 'scanFoes', (goc) => (run) =>
+          goc(run).filter(([id]) => id !== (run.flags && run.flags[FLAG_KE_THU_ID])));
+        mod.patch('core/character/npc', 'keThuChuDong', (goc) => (ctx) =>
+          goc(ctx).filter((id) => id !== (ctx.run.flags && ctx.run.flags[FLAG_KE_THU_ID])));
+      } catch (e) { mod.log('Chặn kẻ diệt tông gây chiến lỗi: ' + e.message); }
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
       // trang); ngoài ra gọi hàm gốc nguyên trạng.
       mod.patch('core/admin/found', 'foundBlock', (goc) => (ctx, route, skipCost) =>
