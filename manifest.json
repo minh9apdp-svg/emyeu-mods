@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 04:19",
+  "updated": "2026-12-27 04:32",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,27 +325,44 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.0.0",
-      "desc": "Xuất thân bắt đầu tại phế tích tông môn giữa rừng, lập lại sơn môn bằng cơ chế lập tông gốc. Có công tắc đảm bảo nhận xuất thân.",
+      "version": "2.0.0",
+      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang: tông môn mới lập sẵn giữa rừng, kèm Vạn Thú Ngự Ấn cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
         {
+          "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
+          "pack": "content/items/van_thu_ngu.yaml",
+          "sha256": "320ed9d25ce08f898744f13b8c97be1920916192064e6da5a1afaaac3e0ea16e"
+        },
+        {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
           "pack": "content/player/tong_chu_di_tong.yaml",
-          "sha256": "a80592831cba2182954eb749cb07d4170f54f543ff5385c0aeaee92121a91090"
+          "sha256": "42f242f686214bbba2bede59bedf5fda205ff4fbd76eda449cf10fdf1a6f5e8a"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
+          "pack": "img/vat/van_thu_ngu_an.webp",
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
         },
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "ab75fccba2e3b0ba74ebe071bef8c5bf0d935cff020ac1b741a9583d92614a4f"
+          "sha256": "34ef257b83dca54e9498ef8155ad60bb5086170ed9463dee51577880de94d3a4"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "1f39a1a9f1dbad75a6e01dc25e1a20b209b08ef73d0dcf65c84e29d55d04eaf8"
+          "sha256": "55d0278ca7f43b31c2d0dfd5738ca5c0ec6472784f3ca69e9f11da2d9906301c"
         }
       ],
       "changes": [
+        {
+          "v": "2.0.0",
+          "notes": [
+            "Lập sẵn Vạn Thú Sơn Trang bằng cơ chế gốc, người chơi là tông chủ, không cần Nguyên Anh.",
+            "Gộp Vạn Thú Ngự Ấn vào gói, trao cho tông chủ khi vào kiếp."
+          ]
+        },
         {
           "v": "1.0.0",
           "notes": [

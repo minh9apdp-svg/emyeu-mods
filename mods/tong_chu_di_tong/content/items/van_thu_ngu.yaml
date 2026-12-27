@@ -1,0 +1,27 @@
+# Vạn Thú Ngự Ấn — gộp nguyên trạng từ mod van_thu_ngu 1.0.3 (chuyển khóa Anh -> Việt,
+# số liệu/hiệu ứng giữ nguyên). id giữ item.van_thu_ngu_an để save tương thích;
+# mod.yaml khai overrides nên bật cùng mod van_thu_ngu riêng không lỗi trùng id
+# (bản nạp sau thắng, hai định nghĩa giống hệt nhau).
+- id: item.van_thu_ngu_an
+  ten: Vạn Thú Ngự Ấn
+  loai: phap_khi
+  pham_cap: 8
+  canh_gioi: 2
+  he: [moc]
+  hinh: ["X"]
+  chieu:
+    ten: Vạn Thú Hồi Xuân Lệnh
+    phi: 2
+    hoi: 1
+    uy: 3
+    dang: hoi_phuc
+    scope: allies
+  bi_dong:
+    toc_do: 0.8
+  net:
+    - { "on": cast, own: true, do: shield, to: mates, base: skill, ratio: 0.5 }
+    - { "on": turnStart, every: 2, do: heal, to: allies, ratio: 0.06 }
+    - { "on": battleStart, do: effect, to: allies, effect: { kind: regen, turns: 3, chance: 1, ratio: 0.3 } }
+  gia: 30000
+  goi_y: Ấn đồng còn sót lại hơi ấm của bầy thú, người nào nghe được tiếng gọi sẽ không đơn độc nơi chiến trận.
+  mo_ta: Ấn đồng khắc hình bách thú, đeo lên ngực thì linh khí bầy thú quanh thân. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực và khoác thêm lớp hộ giáp.

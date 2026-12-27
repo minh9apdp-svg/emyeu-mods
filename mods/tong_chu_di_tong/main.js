@@ -1,25 +1,32 @@
-// Tông chủ di tông — xuất thân bắt đầu tại phế tích tông môn giữa rừng.
+// Tông chủ di tông 2.0.0 — Tông chủ Vạn Thú Sơn Trang.
 //
-// Cách hoạt động:
-// - Xuất thân khai báo ở content/player/tong_chu_di_tong.yaml, tham gia pool
-//   bốc gốc (xuatThanCoThe/createRun), điểm xuất phát lọc theo loại địa danh
-//   "rung" (xuat_phat_theo) nên game tự bốc một khu rừng ngẫu nhiên làm quê.
-// - Mod bọc core/kernel/run.createRun: nếu công tắc đảm bảo đang bật thì ép
-//   opts.xuatThan về xuất thân này (trừ kiếp vào bằng mã kiếp); sau khi game
-//   tạo xong kiếp, nếu xuất thân là Tông chủ di tông thì chuyển đúng slot
-//   quê (một khu rừng) thành phế tích: thêm thế lực lớp phủ kind 'sect' đã
-//   diệt (factionLive.fallen) + noiChon[slot].biDiet, để placeKind ra
-//   noi.phe_tich và core/admin/found.ruinAt nhận diện, mở đường lập tông
-//   'ruin' gốc. Không tự viết lập tông, không bỏ điều kiện/chi phí gốc.
-// - Chỉ chạy lúc tạo kiếp mới; tải save cũ không đụng gì (cờ trong run.flags
-//   chống tạo lại). Trạng thái công tắc lưu localStorage của trình duyệt.
+// - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
+//   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
+// - Bọc core/kernel/run.createRun: công tắc đảm bảo bật thì ép xuất thân
+//   (trừ mã kiếp). Sau khi game tạo kiếp, nếu đúng xuất thân này thì gọi
+//   hàm lập tông GỐC core/admin/found.foundPlayerSect(ctx, 'wild',
+//   { name: 'Vạn Thú Sơn Trang', invite: [] }): tông môn mới hoàn toàn
+//   (lớp phủ origin 'player', đời FOUND_P, người chơi ngồi leader.0, quản lý
+//   createAdmin, kho khởi đầu theo luật gốc), không kế thừa tông cũ nào.
+// - Chỉ riêng lúc khởi tạo này, tạm hạ các hằng cân bằng lập tông
+//   (FOUND_REALM, FOUND_GAP, FOUND_COST.wild, FOUND_YEARS.wild) bằng
+//   mod.setBalance rồi khôi phục ngay sau khi gọi, để không cần Nguyên Anh,
+//   không tốn linh thạch/năm dựng; xuất thân khác và lần lập tông thường
+//   không bị ảnh hưởng.
+// - Vạn Thú Ngự Ấn (gộp từ mod van_thu_ngu, giữ nguyên id/hiệu ứng) trao
+//   thẳng vào túi người chơi qua applyEffects add_item: bảo vật cá nhân của
+//   tông chủ, không vào kho tông môn, không cấp đệ tử, cờ sở hữu lưu trong
+//   run.flags theo nhân vật/kiếp, không theo ID tông môn.
+// - Chỉ chạy lúc tạo kiếp mới; cờ run.flags chống tạo lại khi tải save.
 (() => {
   'use strict';
   const MOD_ID = 'tong_chu_di_tong';
-  const ORIGIN_SHORT = 'tong_chu_di_tong_tong_chu'; // nhanVat.xuatThan không tiền tố origin.
+  const ORIGIN_SHORT = 'tong_chu_di_tong_tong_chu';
+  const SECT_NAME = 'Vạn Thú Sơn Trang';
+  const ITEM_ID = 'item.van_thu_ngu_an';
   const LS_KEY = 'tong_chu_di_tong:dam-bao';
-  const FLAG = 'tong_chu_di_tong_ruin';
-  const SECT_NAMES = ['Thanh Mộc', 'Vân Tùng', 'Tùng Hạc', 'Lâm Tuyền', 'Mộc Hoa', 'Tùng Vân', 'Thanh Lâm', 'Hạc Lâm'];
+  const FLAG_SECT = 'tong_chu_di_tong_sect';
+  const FLAG_SEAL = 'tong_chu_di_tong_an';
 
   const guaranteeOn = () => {
     try { return localStorage.getItem(LS_KEY) === '1'; } catch (e) { return false; }
@@ -28,83 +35,93 @@
     try { localStorage.setItem(LS_KEY, on ? '1' : '0'); } catch (e) { /* bỏ qua */ }
   };
 
-  function nextOverlayKey(run) {
-    let max = -1;
-    for (const key of Object.keys(run.factionOverlay || {})) {
-      const m = /^new:(\d+)$/.exec(key);
-      if (m) max = Math.max(max, parseInt(m[1], 10));
-    }
-    return 'new:' + (max + 1);
+  function makeCtx(tt, env, meta, run) {
+    const Rng = tt.core['kernel/rng'].Rng;
+    const seed = String(run.seed || 'tong_chu_di_tong');
+    return {
+      ...env,
+      run,
+      meta,
+      rng: Rng.fromSeed(seed + ':tong_chu_di_tong'),
+      rngFor: (key) => Rng.fromSeed(seed + ':' + key),
+    };
   }
 
-  // Chuyển slot quê (rừng) thành phế tích của một tông đã diệt.
-  function makeRuin(tt, mod, env, meta, run) {
+  function foundSect(tt, mod, env, meta, run) {
+    const found = tt.core['admin/found'];
+    const bal = tt.core['balance/admin'] || {};
+    const ctx = makeCtx(tt, env, meta, run);
+    const saved = {
+      'admin.FOUND_REALM': bal.FOUND_REALM,
+      'admin.FOUND_GAP': bal.FOUND_GAP,
+      'admin.FOUND_COST.wild': bal.FOUND_COST && bal.FOUND_COST.wild,
+      'admin.FOUND_YEARS.wild': bal.FOUND_YEARS && bal.FOUND_YEARS.wild,
+    };
+    let result;
+    try {
+      mod.setBalance({
+        'admin.FOUND_REALM': 0,
+        'admin.FOUND_GAP': 0,
+        'admin.FOUND_COST.wild': 0,
+        'admin.FOUND_YEARS.wild': 0,
+      });
+      result = found.foundPlayerSect(ctx, 'wild', { name: SECT_NAME, invite: [] });
+    } finally {
+      const restore = {};
+      for (const [k, v] of Object.entries(saved)) if (v !== undefined) restore[k] = v;
+      try { mod.setBalance(restore); } catch (e) { mod.log('Khôi phục cân bằng lập tông lỗi: ' + e.message); }
+    }
+    if (result && result.key) {
+      run.flags[FLAG_SECT] = result.key;
+      mod.log('Đã lập ' + SECT_NAME + ' (khóa ' + result.key + '), người chơi là tông chủ.');
+      return true;
+    }
+    mod.log('Chưa lập được ' + SECT_NAME + ': ' + ((result && result.why) || 'không rõ lý do'));
+    return false;
+  }
+
+  function grantSeal(tt, mod, env, meta, run) {
+    if (run.flags[FLAG_SEAL]) return;
+    const ctx = makeCtx(tt, env, meta, run);
+    tt.core['kernel/effects'].applyEffects([{ add_item: ITEM_ID }], ctx);
+    run.flags[FLAG_SEAL] = 'player'; // sở hữu theo nhân vật, không theo tông môn
+    mod.log('Đã trao Vạn Thú Ngự Ấn cho tông chủ (bảo vật cá nhân).');
+  }
+
+  function initLife(tt, mod, env, meta, run) {
     if (!run || !run.nhanVat || run.nhanVat.xuatThan !== ORIGIN_SHORT) return;
     run.flags = run.flags || {};
-    if (run.flags[FLAG]) return; // mỗi kiếp một phế tích, không tạo lại
-    const slot = run.xuatPhat;
-    if (!slot) return;
-    const year = typeof run.nam === 'number' ? run.nam : 1000;
-    const foundedYear = year - 120;
-    const fallenYear = year - 37;
-    let hash = 0;
-    const seedText = String(run.seed || slot);
-    for (let i = 0; i < seedText.length; i++) hash = (hash * 31 + seedText.charCodeAt(i)) >>> 0;
-    const name = SECT_NAMES[hash % SECT_NAMES.length] + ' tông';
-
-    run.factionOverlay = run.factionOverlay || {};
-    run.factionLive = run.factionLive || {};
-    const key = nextOverlayKey(run);
-    run.factionOverlay[key] = {
-      kind: 'sect',
-      name,
-      chinhMa: 'chinh',
-      slot,
-      origin: 'founded',
-      year: foundedYear,
-    };
-    run.factionLive[key] = {
-      p: 0,
-      traits: [],
-      fallen: fallenYear,
-      annals: [[foundedYear, 'founded'], [fallenYear, 'war_lose']],
-    };
-    if (Array.isArray(run.destroyedSects) && !run.destroyedSects.includes(key)) {
-      run.destroyedSects.push(key);
-    }
-    run.noiChon = run.noiChon || {};
-    run.noiChon[slot] = { ...(run.noiChon[slot] || {}), biDiet: fallenYear };
-    run.flags[FLAG] = slot;
-
-    // Kiểm chứng bằng chính hàm gốc: ruinAt phải nhận diện phế tích này.
-    try {
-      const found = tt && tt.core && tt.core['admin/found'];
-      if (found && found.ruinAt) {
-        const ruin = found.ruinAt({ ...env, run, meta }, slot);
-        mod.log(ruin
-          ? 'Phế tích ' + ruin.name + ' tại ' + slot + ' (diệt năm ' + ruin.fallen + '), lập tông đường ruin sẵn sàng.'
-          : 'CẢNH BÁO: ruinAt chưa nhận diện phế tích tại ' + slot + '.');
-      }
-    } catch (e) {
-      mod.log('Không kiểm chứng được ruinAt: ' + e.message);
-    }
+    if (!run.flags[FLAG_SECT]) foundSect(tt, mod, env, meta, run);
+    grantSeal(tt, mod, env, meta, run);
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.0.0',
+    version: '2.0.0',
+    overrides: [ITEM_ID],
     boot(tt, mod) {
       mod.patch('core/kernel/run', 'createRun', (goc) => (env, meta, opts) => {
         let o = opts || {};
         if (guaranteeOn() && !o.fromCode) {
           o = { ...o, xuatThan: ORIGIN_SHORT };
-          delete o.slot; // bỏ quê tự chọn, để game bốc rừng theo xuất thân
+          delete o.slot;
         }
         const run = goc(env, meta, o);
-        try { makeRuin(tt, mod, env, meta, run); }
-        catch (e) { mod.log('Tạo phế tích lỗi: ' + e.message); }
+        try { initLife(tt, mod, env, meta, run); }
+        catch (e) { mod.log('Khởi tạo Vạn Thú Sơn Trang lỗi: ' + e.message); }
         return run;
+      });
+
+      // Nhận lại Ấn nếu lỡ mất (bảo vật cá nhân của tông chủ).
+      mod.addAction('nhan_an', (ctx) => {
+        try {
+          tt.core['kernel/effects'].applyEffects([{ add_item: ITEM_ID }], ctx);
+        } catch (e) {
+          mod.log('nhan_an lỗi: ' + e.message);
+          throw new tt.core['kernel/context'].LoiNguoiChoi('Chưa nhận được lúc này. Kiểm tra log Mods.');
+        }
+        return 'khong_tick';
       });
 
       mod.ui.addPanel({
@@ -117,10 +134,12 @@
             const box = document.createElement('div');
             box.style.cssText = 'font:14px/1.5 system-ui,sans-serif;padding:4px 2px';
             box.innerHTML =
-              '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu tại phế tích '
-              + 'một tông môn đã diệt vong giữa rừng, lập lại sơn môn bằng cơ chế lập tông gốc.</p>'
+              '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
+              + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
+              + 'kèm bảo vật cá nhân <b>Vạn Thú Ngự Ấn</b> trong túi đồ.</p>'
               + '<p style="margin:0 0 10px;opacity:.85">Tắt: xuất thân nằm trong pool bốc ngẫu nhiên như thường. '
-              + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi.</p>';
+              + 'Bật: kiếp mới tiếp theo luôn nhận xuất thân này. Không đổi save đang chơi. '
+              + 'Đã gộp sẵn Vạn Thú Ngự Ấn, không cần bật mod Vạn Thú Ngự Ấn riêng.</p>';
             const label = document.createElement('label');
             label.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600';
             const input = document.createElement('input');
@@ -132,13 +151,25 @@
             const state = document.createElement('div');
             state.style.cssText = 'margin-top:8px;opacity:.85';
             state.textContent = on
-              ? 'Đang bật: kiếp mới sẽ là Tông chủ di tông.'
+              ? 'Đang bật: kiếp mới sẽ là tông chủ Vạn Thú Sơn Trang.'
               : 'Đang tắt: bốc xuất thân ngẫu nhiên như game gốc.';
-            box.append(label, state);
+            const btn = document.createElement('button');
+            btn.textContent = 'Nhận lại Vạn Thú Ngự Ấn';
+            btn.style.cssText = 'margin-top:10px;padding:6px 12px;cursor:pointer';
+            btn.onclick = () => {
+              try { tt.game.modAction(MOD_ID, 'nhan_an', {}); }
+              catch (e) { state.textContent = 'Lỗi: ' + e.message; }
+            };
+            box.append(label, state, btn);
             el.append(box);
           };
           draw();
         },
+      });
+    },
+    ready(tt) {
+      tt.on('itemGained', (e) => {
+        if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
       });
     },
   });

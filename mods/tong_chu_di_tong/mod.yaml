@@ -1,12 +1,14 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 1.0.0
+version: 2.0.0
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
+overrides: [item.van_thu_ngu_an]
 description: |
-  Xuất thân mới "Tông chủ di tông": bắt đầu tại phế tích một tông môn đã
-  diệt vong giữa rừng, lập lại tông môn bằng cơ chế lập tông gốc (đường
-  phế tích). Xuất thân tham gia pool bốc ngẫu nhiên như xuất thân gốc.
+  Xuất thân "Tông chủ di tông": bắt đầu kiếp mới làm tông chủ Vạn Thú Sơn
+  Trang, tông môn mới hoàn toàn lập bằng cơ chế lập tông gốc giữa rừng,
+  không cần Nguyên Anh. Kèm bảo vật cá nhân Vạn Thú Ngự Ấn (gộp từ mod
+  Vạn Thú Ngự Ấn, giữ nguyên hiệu ứng; không cần bật mod riêng).
   Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
 script: main.js
