@@ -38,63 +38,69 @@
     {
       "id": "thien_menh_nghich_thien",
       "name": "Thiên Mệnh Nghịch Thiên",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "files": [
         {
           "pack": "main.js",
-          "sha256": "0014ea395f99abd3f0cfc6d6e52cb950c5370b1deea43b052926e81bdbf63c23",
+          "sha256": "80983b0470e69b7bead59d4eef7daf54d0390307d51c18cb1202c24b03dbe667",
           "parts": [
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part01",
-              "sha256": "78b2cd75faafd7c80f329f8baa0a9889e112e8cdbd252cbf1f8c379cb20b325d"
+              "sha256": "eeca9ea9eb1411a4d004ef8be644408d4148f2d6a54d97c083961d67c10b33ed"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part02",
-              "sha256": "69029ff1c153060780e09876f8b5ab2dce70eada6a06aecece8f30f24886fa12"
+              "sha256": "9454988ef9773c6ddf318191d96b28675d0092044c37fe72ffb3b96c4616396e"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part03",
-              "sha256": "5aa54522fc1df03c1b5acd1293629b62ce2115ea1f9c5827ad4e29ed30936674"
+              "sha256": "41fbe178280f4dece94dad678881b09cd0f6b6abe67589977c9aafd66f662269"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part04",
-              "sha256": "d03de60ad198a4081c507d281b15d2342bb448b3d0821ae04ee32acee61d4c1b"
+              "sha256": "c3b12aa3a674837b89d82a1c907b4830d94763fc6b69a17c7499e56d4e53c969"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part05",
-              "sha256": "20f49d0fd3c03b62852cb169da3178df05176ddfb267477fd7510dd9ea297fd3"
+              "sha256": "9337128a2baf876eb051f3498f41e69ee3d633028552210939b5dd875b2d176b"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part06",
-              "sha256": "af754849d8efb029716cb222c020c37aece80ef74a8e24d51998550eefdad07f"
+              "sha256": "9b851816734cf437a32ac94e69e35578fa4ffc726d9bf5283543b2e825ed3ee5"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part07",
-              "sha256": "5b125e6ab458cfc3b837792e409e46c8ddd3f781fe1517d7820d22ea302eb96a"
+              "sha256": "d9508369184958af1e0c3cac7a55e8623a1d27df9e5493483d9f9424c89d01a8"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part08",
-              "sha256": "fe355d3a3afead473f769eb7227916d28988474b250ff2cdf232304b8e956371"
+              "sha256": "0c1d8c373f572a9a38fc577e6a5d0306b87c3974ae8c8f52a2fae0cae005d006"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part09",
-              "sha256": "ba87342d001f220e89060b4d6cac2fb87964ee6ef87588aa763cc6dac6c515c3"
+              "sha256": "57a22e520a261fe03226b33573c8c3ffbdb8225e53960e125d29f8dca81e94df"
             },
             {
               "path": "mods/thien_menh_nghich_thien/main.js.part10",
-              "sha256": "8749ad59de4d78c2494ac1e8f6d9216294159ddf3520e1f3a9ea121ffe413fe8"
+              "sha256": "60952073725ee429c73974382ab3dce29a6fefbba1b833dfef09a110e2ecf880"
             }
           ]
         },
         {
           "path": "mods/thien_menh_nghich_thien/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "f94966bf5804d3cce87b5a18ddb2510e04ac735328d2e6e1f2aea9fd3b39c3fa"
+          "sha256": "1c38d44fa2da0689f9b7df5d184cbf900a3311fba949896233e3343eda7b0a11"
         }
       ],
       "desc": "Đại tu endgame của Phạm Lê Hoàng Nam: bảy nhánh Thiên Mệnh, Luyện Hư → Hợp Thể → Độ Kiếp → Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. Sao lưu tiến trình trước khi cài/cập nhật.",
       "rules": true,
       "changes": [
+        {
+          "v": "2.7.3",
+          "notes": [
+            "Loại Hàn Hư Tỏa Không Quyết khỏi lô đấu giá và kho tông môn: vật phẩm này không đăng ký được trong game, khiến validator báo lỗi nội dung và kéo theo content của mod khác bị loại."
+          ]
+        },
         {
           "v": "2.7.2",
           "notes": [
@@ -106,13 +112,8 @@
     {
       "id": "van_thu_ngu",
       "name": "Vạn Thú Ngự Ấn",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": [
-        {
-          "path": "mods/van_thu_ngu/content/encounters/van_thu_ngu_nhan.yaml",
-          "pack": "content/encounters/van_thu_ngu_nhan.yaml",
-          "sha256": "a16454e914c244333e0dd7b3134bb35ae4cc17b2b30088f06ed46c940b742c2a"
-        },
         {
           "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
@@ -127,17 +128,23 @@
         {
           "path": "mods/van_thu_ngu/main.js",
           "pack": "main.js",
-          "sha256": "1499e67f54224b847fc1fb9be950742cf4dfbb4be635f9c7eb1737bc9d6dad04"
+          "sha256": "f7e59720a4954b194856ea4720ad5378660b617f6ae54173604ee1cd5700faf3"
         },
         {
           "path": "mods/van_thu_ngu/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "c7f545dd5df18f177de303b73c25262e2839d0d7b57111e4408f882832eaf729"
+          "sha256": "219e04c758215f87d255d427beebbbeb687d55533e0567b89f16445f3fe0e928"
         }
       ],
       "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
       "rules": true,
       "changes": [
+        {
+          "v": "1.0.2",
+          "notes": [
+            "Hub trao vật phẩm thẳng trong action, không còn mở sự kiện nhận đồ (sự kiện có thể mất khỏi registry khi content bị loại vì lỗi của mod khác)."
+          ]
+        },
         {
           "v": "1.0.1",
           "notes": [

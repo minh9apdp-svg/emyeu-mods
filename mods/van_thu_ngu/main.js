@@ -1,7 +1,6 @@
 // Hub Vạn Thú Ngự Ấn: nút trong bảng Mod (nút Mod ở góc phải dưới), bấm là đưa vật phẩm vào túi đồ.
 // id phải trùng với id trong mod.yaml.
 const ITEM_ID = 'item.van_thu_ngu_an';
-const EVENT_ID = 'ev.van_thu_ngu_nhan';
 
 (window.tuTienMods ??= []).push({
   id: 'van_thu_ngu',
@@ -12,15 +11,15 @@ const EVENT_ID = 'ev.van_thu_ngu_nhan';
       // Mở sự kiện ev.van_thu_ngu_nhan: bấm Nhận sẽ thêm vật phẩm qua hiệu ứng add_item của game.
       // openEncounter ném lỗi khi đang có sự kiện/trận mở (docs/api/hooks.md);
       // bắt lỗi và báo kiểu "chưa làm được" để mod không bị tắt vì lỗi code.
-      let opened = false;
+      // Trao thẳng trong action qua applyEffects (docs/api/events.md): không phụ thuộc
+      // registry sự kiện — bản 1.0.1 mở encounter bị lỗi "không có encounter" khi
+      // content section bị loại vì lỗi nội dung của mod khác.
       try {
-        opened = h.openEncounter(EVENT_ID, {});
+        tt.core['kernel/effects'].applyEffects([{ add_item: ITEM_ID }], ctx);
       } catch (e) {
-        mod.log(`nhan_an: khong mo duoc su kien (${e?.message ?? e})`);
-      }
-      if (!opened) {
+        mod.log(`nhan_an: khong trao duoc vat pham (${e?.message ?? e})`);
         throw new tt.core['kernel/context'].LoiNguoiChoi(
-          'Chưa nhận được lúc này (đang có sự kiện hoặc trận đấu đang mở).'
+          'Chưa nhận được lúc này. Kiểm tra log Mods xem nội dung mod có bị loại không.'
         );
       }
       return 'khong_tick'; // không tốn thời gian trong thế giới
