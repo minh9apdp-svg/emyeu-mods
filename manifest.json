@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.8.2",
+      "version": "2.9.0",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -337,7 +337,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "180240d175add275997eb7c93d03df3f535cb459422a90198760e566f86f2879"
+          "sha256": "671e7809c27ca0f7e366a83dd03cc601f477f1cba7c029a920b7aaa614312bf7"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
@@ -477,10 +477,21 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "0def8f335e6a02adff51654d93ea3581fec1265b454b9f0759d171ccf137df37"
+          "sha256": "d431767ae3afbf1aa739181b3b5870dda4962667a7cce4154a8c661224f0afea"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
+          "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
+          "sha256": "b857db4f7f18ef615c5da23aa0afcd525227bc26f9ef87227b479bcad751a0f2"
         }
       ],
       "changes": [
+        {
+          "v": "2.9.0",
+          "notes": [
+            "Ấn Tâm Kỳ Lân có tộc riêng: Ấn Tâm Kỳ Lân tộc (họ quái riêng của mod), dòng thánh huyết hộ chủ, thay họ Lân duệ gốc."
+          ]
+        },
         {
           "v": "2.8.2",
           "notes": [

@@ -12,8 +12,8 @@
   ho_the: 0.1
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   tien_hoa:
     - id: enemy.tong_chu_di_tong_thanh_ngoc_ky_lan
   roi:
@@ -32,8 +32,8 @@
   ho_the: 0.14
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   tien_hoa:
     - id: enemy.tong_chu_di_tong_van_thu_ky_lan
   roi:
@@ -52,8 +52,8 @@
   ho_the: 0.18
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   tien_hoa:
     - id: enemy.tong_chu_di_tong_an_tam_ky_lan
   roi:
@@ -72,8 +72,8 @@
   ho_the: 0.22
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   tien_hoa:
     - id: enemy.tong_chu_di_tong_ho_son_ky_lan
   roi:
@@ -92,8 +92,8 @@
   ho_the: 0.26
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   tien_hoa:
     - id: enemy.tong_chu_di_tong_ky_lan_vuong
   roi:
@@ -112,8 +112,8 @@
   ho_the: 0.3
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
   ngu_linh: { loai: [linh_thu], do_kho: 0.95 }
-  ho_quai: ho_quai.lan_due
-  dong: hoa
+  ho_quai: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  dong: thanh_huyet
   roi:
     - linh_thach: 4860
   mo_ta: Thánh huyết kỳ lân vương khổng lồ trên mây, ấn văn vàng rực khắp thân, sừng như ấn tín trời. Bách thú triều bái, Vạn Thú Sơn Trang không còn là di tông nữa.

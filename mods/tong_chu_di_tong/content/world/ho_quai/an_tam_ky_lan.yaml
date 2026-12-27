@@ -1,0 +1,17 @@
+# Tộc kỳ lân riêng của xuất thân Tông chủ di tông.
+# Họ quái mới (ho_quai) theo docs content.md: id mới dạng ho_quai.<mod_id>_<tên>;
+# chỉ quoc./toc. mới cấm thêm. Dòng thánh huyết là dòng con ngự linh riêng.
+- id: ho_quai.tong_chu_di_tong_an_tam_ky_lan
+  ten: Ấn Tâm Kỳ Lân tộc
+  nhom_quai: than_thu
+  dia_hinh: [son_mach, rung_ram]
+  he: [moc, tho]
+  roi:
+    - { id: item.hoa_lan_giac, ti_le: 0.08, canh_gioi: [4, 5] }
+  mo_ta: Tộc kỳ lân thánh huyết chỉ còn một huyết mạch, phong trong núm kỳ lân của Vạn Thú Ngự Ấn, bản mệnh đồng sinh cùng tông chủ Vạn Thú Sơn Trang. Không ăn sinh vật sống, dấu chân qua đâu cỏ ngọc mọc theo đó.
+  dong:
+    thanh_huyet:
+      ten: Thánh Huyết
+      net:
+        - { on: battleStart, do: shield, ratio: 0.08 }
+        - { on: turnStart, do: heal, to: owner, ratio: 0.02 }
