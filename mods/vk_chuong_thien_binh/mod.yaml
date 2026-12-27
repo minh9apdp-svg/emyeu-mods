@@ -1,0 +1,21 @@
+# Vạn Kiếp Chưởng Thiên Bình — cài: Cấu hình → Mods → Cài mod → chọn file zip này → bật → tải lại trang.
+id: vk_chuong_thien_binh
+name: Vạn Kiếp Chưởng Thiên Bình
+version: 1.1.1
+api_version: 1
+author: "Tác giả: Kdarknessk"
+description: |
+  Thêm dị bảo Nghịch Thiên Chưởng Thiên Bình: pháp khí theo kiếp, chiêu hồi phục Lục Dịch Hồi Xuân, cây linh điền chín nhanh.
+  Tùy chọn Cách nhận bình: nhặt ở sự kiện "Bình xanh bên suối" ngoài hoang dã (mặc định) hoặc vào kiếp là có sẵn trong túi.
+script: main.js
+options:
+- key: cach_nhan
+  label: "Cách nhận bình"
+  hint: "Sự kiện: gặp \"Bình xanh bên suối\" ngoài hoang dã rồi có cơ duyên nhận bình. Vào thẳng túi: vào kiếp là bình nằm sẵn trong túi, mỗi kiếp một lần, đã có thì thôi (không có sự kiện). Đổi xong tải lại trang."
+  type: choice
+  default: su_kien
+  choices:
+  - value: su_kien
+    label: "Nhặt ở sự kiện bên suối"
+  - value: vao_tui
+    label: "Vào thẳng túi"

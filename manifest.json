@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 02:23",
+  "updated": "2026-12-27 02:28",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -199,6 +199,43 @@
           "v": "0.20.6",
           "notes": [
             "Thêm vào Emyeu Hub."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vk_chuong_thien_binh",
+      "name": "Vạn Kiếp Chưởng Thiên Bình",
+      "version": "1.1.1",
+      "desc": "Thêm dị bảo Nghịch Thiên Chưởng Thiên Bình (có ảnh riêng): pháp khí theo kiếp, chiêu hồi phục Lục Dịch Hồi Xuân, cây linh điền chín nhanh. Tùy chọn Cách nhận bình: nhặt ở sự kiện Bình xanh bên suối ngoài hoang dã, hoặc vào kiếp là có sẵn trong túi. (tác giả Kdarknessk, nguồn Vạn Kiếp Hub)",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/vk_chuong_thien_binh/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "ff64d79ff6c8dacf3dd9baca499efa20f7a39befbce4257c0b7702334d300ebc"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/main.js",
+          "pack": "main.js",
+          "sha256": "87a2ce624f06393c069a5040179b79d307b17fa0b5e8c55907948b7121bcf096"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/README.md",
+          "pack": "README.md",
+          "sha256": "ebe356ddba6ccda603a6257ac7e8026198313d592d67fe8595e5c96c58d435e9"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/img/chuong_thien_binh.webp",
+          "pack": "img/chuong_thien_binh.webp",
+          "sha256": "f88b6098f289d5ded61ed6bc185ee191ea04d20b7434439e68aee4084461f09b"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.1.1",
+          "notes": [
+            "Thêm vào Emyeu Hub, lấy từ Vạn Kiếp Hub của Kdarknessk."
           ]
         }
       ]
