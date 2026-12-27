@@ -77,7 +77,7 @@
     {
       "id": "van_thu_ngu",
       "name": "Vạn Thú Ngự Ấn",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "files": [
         {
           "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
@@ -85,10 +85,9 @@
           "sha256": "85b94d7acfe56647e016f28620b8870b9292c15a7f7524243c64bc8d3d5aee9a"
         },
         {
-          "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp.b64",
+          "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp",
           "pack": "img/vat/van_thu_ngu_an.webp",
-          "encoding": "base64",
-          "sha256": "c892ee37401f932241a9e43e9398232e2646547644d86019a2efd2a70ac62e4a"
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
         },
         {
           "path": "mods/van_thu_ngu/main.js",
@@ -98,12 +97,16 @@
         {
           "path": "mods/van_thu_ngu/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "219e04c758215f87d255d427beebbbeb687d55533e0567b89f16445f3fe0e928"
+          "sha256": "7da875e451dc3eba7a0a23f44e1231901aeafd37d9b8c6b74827d1f5f2d384f8"
         }
       ],
       "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
       "rules": true,
       "changes": [
+        {
+          "v": "1.0.3",
+          "notes": "Icon mới: ấn ngọc kỳ lân phong cách công bút đạm thái khớp art game."
+        },
         {
           "v": "1.0.2",
           "notes": [

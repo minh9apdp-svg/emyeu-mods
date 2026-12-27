@@ -2,7 +2,7 @@
 # Đã đối chiếu với bản game 0.3.5j (docs mod mẫu + bảng CSV 0.3.5j).
 id: van_thu_ngu
 name: Vạn Thú Ngự Ấn
-version: 1.0.2
+version: 1.0.3
 api_version: 1
 # Khóa và giá trị trong content/ dùng tên tiếng Anh (docs/api/keys.md của mod mẫu). Giữ dòng này.
 content_keys: en
