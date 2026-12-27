@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.11.2 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.12.1 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -1159,6 +1159,18 @@
           return u;
         });
       } catch (e) { mod.log('Patch kỳ lân thánh huyết lỗi: ' + e.message); }
+      // Ngự lực: kỳ lân Thánh huyết (tư chất 6) giá gốc 22 x1,33 linh thú
+      // = 29, ngân sách đầu kiếp chỉ ~25-28 (nền 23 + thần thức/4) nên
+      // Phàm Nhân không đeo nổi. Ấn trấn ngự + bản mệnh tương liên: kỳ lân
+      // này tốn ít ngự lực hơn 30% (29 -> 20, vừa ngân sách Phàm Nhân),
+      // chỉ riêng Ấn Tâm Kỳ Lân, ngân sách chung và con khác nguyên trạng.
+      try {
+        mod.patch('core/familiar/budget', 'familiarCost', (goc) => (f, masterRealm, discount) => {
+          const cost = goc(f, masterRealm, discount);
+          if (!f || !KY_LAN_TEMPLATES.has(f.template)) return cost;
+          return Math.max(2, Math.round(cost * 0.7));
+        });
+      } catch (e) { mod.log('Patch ngự lực kỳ lân lỗi: ' + e.message); }
       mod.addEffect('tong_chu_di_tong_story', (value, ctx, effect, h) => applyStory(value || {}, ctx, h), {
         validate: (v) => (v && typeof v === 'object' ? undefined : 'cần object mốc cốt truyện'),
       });

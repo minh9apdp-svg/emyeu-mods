@@ -1,6 +1,6 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 2.12.0
+version: 2.12.1
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
@@ -17,5 +17,5 @@ description: |
   Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật
   tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù
   và kết cục. Mỗi mốc một cutscene tranh thủy mặc, hộp thoại ở góc tranh.
-  Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp đồng bộ cảnh giới chủ Phàm Nhân tới Hóa Thần, máu/công 2,5 lần chủ, nở ra Thánh huyết đúng bậc huyết mạch, dòng độc nhất Nhân Đức Thánh Huyết hộ chủ, chiêu Tường Thụy Nhân Đức, thuộc Ấn Tâm Kỳ Lân tộc riêng, chân dung ngự linh riêng từng cấp. Kèm tâm pháp ngự thú gốc Dưỡng Thú Quyết (phẩm 2, học được từ Phàm Nhân). Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
+  Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp đồng bộ cảnh giới chủ Phàm Nhân tới Hóa Thần, máu/công 2,5 lần chủ, nở ra Thánh huyết đúng bậc huyết mạch, dòng độc nhất Nhân Đức Thánh Huyết hộ chủ, chiêu Tường Thụy Nhân Đức, thuộc Ấn Tâm Kỳ Lân tộc riêng, chân dung ngự linh riêng từng cấp. Kèm tâm pháp ngự thú gốc Dưỡng Thú Quyết (phẩm 2, học được từ Phàm Nhân). Ấn trấn ngự bản mệnh: kỳ lân tốn ít ngự lực hơn 30%, đủ đeo từ Phàm Nhân. Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
 script: main.js

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 07:38",
+  "updated": "2026-12-27 07:59",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.12.0",
+      "version": "2.12.1",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -352,7 +352,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
           "pack": "content/items/trung_an_tam_ky_lan.yaml",
-          "sha256": "f476baa809a1e4502e66f607d40c96699c5cfcc8c054975e29392c7b40c0e256"
+          "sha256": "ee2451e9840d876dab68c649e43ec36a375229a5baf52c714d9b6a691062c8a1"
         },
         {
           "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
@@ -362,7 +362,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "5b59b392455201cd1a9bdcbcb5ef8e8fc26614d6a979202eb7ca15dad130def6"
+          "sha256": "efbbf51576016ac2efb1152a4d15c7bd5b573cabba9f14be9c0977406299c51f"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -472,12 +472,12 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "da82e3137bafc29dbb5a0f7f360513de3add8560cccfb7efa6fba73caa014dc4"
+          "sha256": "074feff68d0466fc44a44feb663f5bca7f3637953dacb9c1b182757337de2983"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "20727c8dceb081d37f393b37e1bd21a227ecd4936e719688ea4bd4246f968517"
+          "sha256": "4e35f937becc4e9d77322a7e07c27956d9956291d39c6a7297ff8ea2d64774c7"
         },
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
@@ -516,6 +516,12 @@
         }
       ],
       "changes": [
+        {
+          "v": "2.12.1",
+          "notes": [
+            "Ấn trấn ngự bản mệnh: Ấn Tâm Kỳ Lân tốn ít ngự lực hơn 30% (29 -> 20), Phàm Nhân đeo được ngay, hết lỗi ngự lực không đủ."
+          ]
+        },
         {
           "v": "2.12.0",
           "notes": [
