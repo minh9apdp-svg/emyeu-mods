@@ -6,15 +6,7 @@ game_version: "0.3.5k"
 author: emyeu
 overrides: [item.van_thu_ngu_an]
 description: |
-  【TÔNG CHỦ DI TÔNG — BẢN 1.0.0 CHÍNH THỨC】
+  Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.
 
-  Đêm mưa diệt môn, lão tông chủ trao trấn tông chi bảo cho đứa trẻ cuối cùng của Vạn Thú Sơn Trang. Sáu năm sau, ngươi tự tay dựng lại sơn môn.
-
-  Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo nhận xuất thân. Vào kiếp là tông chủ Vạn Thú Sơn Trang ngay, không cần Nguyên Anh hay linh thạch lập tông. Sơn trang là ngự thú tông đúng phái Ngự thú, lập mới mỗi kiếp, chết là tan theo chủ, kiếp sau dựng lại từ đầu.
-
-  Bảo vật cá nhân của tông chủ: Vạn Thú Ngự Ấn phẩm 8 gộp sẵn trong mod, kèm Dưỡng Thú Quyết học từ Phàm Nhân và Thông Thần Đan đủ ngự lực đeo kỳ lân. Trứng ngọc bích ấp nở Ấn Tâm Kỳ Lân thánh huyết bản mệnh, 6 cấp đồng bộ cảnh giới từ Phàm Nhân tới Hóa Thần, máu và công gấp 2,5 lần chủ, hai chiêu độc nhất, gục xuống dựng dậy sống lại một lần.
-
-  Cốt truyện Di tông phục hưng mở đầu bằng cutscene video lồng tiếng: sơn môn bị đánh, trao Ấn, trốn vào rừng mưa, sáu năm sau dựng lại sơn môn. Luyện Khí nhận đệ tử đầu tiên, cô bé mười hai tuổi thiên linh căn vào tông thật. Nguyên Anh biết kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ, gắn nhãn tử thù nhưng không chủ động gây chiến; ngươi tự bấm quyết chiến sinh tử, thắng đạo tâm +30, thua chết vào luân hồi.
-
-  Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật chơi, khóa Tỉ thí, sao lưu save trước khi cài. Hợp game 0.3.5k.
+  Ấn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.
 script: main.js
