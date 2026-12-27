@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 05:37",
+  "updated": "2026-12-27 05:39",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,7 +325,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng: cutscene đêm diệt môn trao Ấn, 9 chương theo tiến triển sơn trang, quyết chiến Hắc Thiết Môn. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
       "rules": true,
       "files": [
@@ -377,15 +377,21 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "87dde598ed652daa4aa92cfa876940f2747ef36bd450253660cef2cfec50a38d"
+          "sha256": "ddf2aa231e955dc0080d5ae05228002130d4e3a8a4687ba5f4aed97cf05693c7"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "47b26761ba86f440f515107317568ac4914b25d23e88b5b75eb35ed1e206b249"
+          "sha256": "8aa1badc73a21931a0d2b5a88987ebbeb37d96ed4a2c877cfadac2570c8d6e6b"
         }
       ],
       "changes": [
+        {
+          "v": "2.2.2",
+          "notes": [
+            "Sửa lỗi phông cutscene: bỏ Georgia (thiếu glyph dấu tiếng Việt chồng), dùng Noto Serif của game + phông hệ thống dự phòng; giảm giãn chữ tiêu đề, tăng tương phản thoại."
+          ]
+        },
         {
           "v": "2.2.1",
           "notes": [

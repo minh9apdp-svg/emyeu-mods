@@ -445,20 +445,20 @@
   // Cutscene visual novel: overlay tranh thủy mặc, bấm tiếp tục, bỏ qua
   // được (bỏ qua = chọn ẩn nhẫn mặc định để không kẹt tiến trình).
   const STORY_CSS = '.tcdt-overlay{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,#3a4356 0%,#1c2230 55%,#0b0e14 100%);overflow:hidden;'
-    + 'font-family:Georgia,serif;color:#f5eedd}'
+    + 'font-family:"Noto Serif","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f5eedd;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}'
     + '.tcdt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
     + 'animation:tcdt-zoom 16s ease-in-out infinite alternate}'
     + '@keyframes tcdt-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}'
     + '.tcdt-veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(5,8,14,.6) 100%);pointer-events:none}'
     + '.tcdt-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}'
-    + '.tcdt-title{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#e8d9b0;text-shadow:0 1px 6px #000}'
-    + '.tcdt-btn{background:rgba(20,16,10,.55);color:#f5eedd;border:1px solid rgba(232,217,176,.55);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit}'
+    + '.tcdt-title{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#e8d9b0;text-shadow:0 1px 6px #000}'
+    + '.tcdt-btn{background:rgba(20,16,10,.55);color:#f5eedd;border:1px solid rgba(232,217,176,.55);border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:14px}'
     + '.tcdt-box{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));'
     + 'width:min(860px,calc(100% - 28px));box-sizing:border-box;cursor:pointer;'
     + 'background:linear-gradient(rgba(16,13,9,.85),rgba(16,13,9,.94));border:1px solid rgba(232,217,176,.45);'
     + 'border-radius:14px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}'
-    + '.tcdt-name{color:#e9c46a;font-size:15px;letter-spacing:.12em;margin-bottom:6px}'
-    + '.tcdt-text{font-size:clamp(16px,2.6vw,20px);line-height:1.65;min-height:3.3em}'
+    + '.tcdt-name{color:#e9c46a;font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:6px}'
+    + '.tcdt-text{font-size:clamp(16px,2.6vw,20px);line-height:1.65;min-height:3.3em;text-shadow:0 1px 3px rgba(0,0,0,.8)}'
     + '.tcdt-hint{text-align:right;font-size:13px;color:#cbbd93;margin-top:8px}'
     + '.tcdt-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}'
     + '.tcdt-choice{text-align:left;background:rgba(232,217,176,.08);color:#f5eedd;border:1px solid rgba(232,217,176,.5);'
@@ -725,7 +725,7 @@
             const on = guaranteeOn();
             el.innerHTML = '';
             const box = document.createElement('div');
-            box.style.cssText = 'font:14px/1.5 system-ui,sans-serif;padding:4px 2px';
+            box.style.cssText = 'font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Be Vietnam Pro",Arial,sans-serif;padding:4px 2px';
             box.innerHTML =
               '<p style="margin:0 0 8px">Xuất thân <b>Tông chủ di tông</b>: bắt đầu kiếp mới '
               + 'với tư cách tông chủ <b>Vạn Thú Sơn Trang</b> — tông môn mới lập giữa rừng, '
