@@ -1,4 +1,4 @@
-// Tông chủ di tông 2.10.0 — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 2.11.2 — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -615,6 +615,73 @@
   }
 
 
+
+  // ── Bảng nhân sự khớp ghế thật ─────────────────────────────────────
+  // Bảng phải của màn Nhân sự là SectScale (hạn ngạch theo tầng tông:
+  // trưởng lão 1, đại đệ tử 1) trong khi sơ đồ đếm ghế thật; tông tự lập
+  // ghế cao chỉ người thật ngồi nên hạn ngạch lệch thực tế. Đếm ghế thật
+  // còn sống cho hai bậc cao để bảng khớp sơ đồ.
+  function ownSeatTable(run) {
+    if (!run || !run.factionSeats) return null;
+    const key = run.flags && run.flags[FLAG_SECT];
+    if (key && run.factionSeats[key]) return run.factionSeats[key];
+    const slot = sectSlot(run);
+    if (slot && run.factionSeats[slot]) return run.factionSeats[slot];
+    for (const k of Object.keys(run.factionSeats)) {
+      const t = run.factionSeats[k] || {};
+      if (Object.values(t).includes('player')) return t;
+    }
+    return null;
+  }
+  function countRealSeats(run, rank) {
+    const t = ownSeatTable(run);
+    if (!t) return 0;
+    let n = 0;
+    for (const seat of Object.keys(t)) {
+      if (!seat.startsWith(rank + '.')) continue;
+      const v = t[seat];
+      if (typeof v !== 'string' || v === 'player') continue;
+      const npc = run.npc && run.npc[v];
+      if (npc && npc.song === false) continue;
+      n++;
+    }
+    return n;
+  }
+  // Dọn ghế sơn trang (save đang chơi tự sửa khi tải lại): đệ tử đầu tiên
+  // lỡ ngồi ghế thừa (core_disciple.1) trong khi ghế gốc .0 còn chờ
+  // { resumeYear } thì chuyển về ghế gốc, bỏ ghế thừa; ghế cao trống bỏ
+  // { resumeYear } như normalizeSeats gốc để không sinh người ảo thừa.
+  function repairOwnSeats(run) {
+    const t = ownSeatTable(run);
+    if (!t) return false;
+    let changed = false;
+    const deTuId = run.flags && run.flags[FLAG_DE_TU_ID];
+    if (deTuId) {
+      const cur = Object.keys(t).find((seat) => t[seat] === deTuId);
+      if (cur) {
+        const rank = cur.slice(0, cur.lastIndexOf('.'));
+        let i = 0;
+        while (typeof t[rank + '.' + i] === 'string') i++;
+        const target = rank + '.' + i;
+        if (target !== cur && parseInt(cur.slice(cur.lastIndexOf('.') + 1), 10) > i) {
+          t[target] = deTuId;
+          delete t[cur];
+          const n = run.npc && run.npc[deTuId];
+          if (n) { n.seat = target; n.factionRank = rank; }
+          changed = true;
+        }
+      }
+    }
+    for (const seat of Object.keys(t)) {
+      if ((seat.startsWith('elder.') || seat.startsWith('core_disciple.'))
+        && t[seat] && typeof t[seat] === 'object') {
+        delete t[seat];
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   // Đệ tử đầu tiên vào tông THẬT: NPC sinh bằng h.createNpc (tên ngẫu
   // nhiên theo khuôn npc.tre_linh_can), thiên linh căn một hệ, theLuc =
   // slot sơn môn, ghế trong bảng factionSeats của sơn trang, danh phận
@@ -661,8 +728,10 @@
       if (Object.values(t).includes('player')) { table = t; break; }
     }
     if (!table) { table = run.factionSeats[slot] = run.factionSeats[slot] || {}; }
+    // Lấy ghế gốc đang chờ { resumeYear } trước, không nhảy qua nó để
+    // tạo ghế thừa (sơ đồ hiện 2 đại đệ tử trong khi bảng đếm 1).
     let i = 0;
-    while (table[rank + '.' + i]) i++;
+    while (typeof table[rank + '.' + i] === 'string') i++;
     table[rank + '.' + i] = id;
     n.seat = rank + '.' + i;
     n.factionRank = rank;
@@ -1018,7 +1087,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '2.10.0',
+    version: '2.11.2',
     overrides: [ITEM_ID],
     boot(tt, mod) {
       storyMod = mod;
@@ -1172,6 +1241,33 @@
         dangLapSonTrang ? undefined : goc(ctx, route, skipCost));
       mod.patch('core/admin/found', 'canFoundSect', (goc) => (ctx, route) =>
         dangLapSonTrang ? true : goc(ctx, route));
+      // Bảng nhân sự: trưởng lão/đại đệ tử hiện số ghế thật của sơn trang
+      // thay vì hạn ngạch tầng tông (không trưởng lão thì 0).
+      try {
+        mod.patch('core/world/faction', 'sectScale', (goc) => (ctx, slot) => {
+          const scale = goc(ctx, slot);
+          try {
+            const run = ctx && ctx.run;
+            if (!run || !run.flags || !run.flags[FLAG_SECT]) return scale;
+            if (slot !== run.flags[FLAG_SECT] && slot !== sectSlot(run)) return scale;
+            return { ...scale, elder: countRealSeats(run, 'elder'),
+              coreDisciple: countRealSeats(run, 'core_disciple') };
+          } catch (e) { return scale; }
+        });
+      } catch (e) { mod.log('Vá bảng nhân sự lỗi: ' + e.message); }
+      mod.addAction('don_ghe', (ctx) => {
+        try {
+          if (ctx && ctx.run && repairOwnSeats(ctx.run)) {
+            const key = ctx.run.flags && ctx.run.flags[FLAG_SECT];
+            try {
+              const self = tt.core['admin/self_sect'];
+              if (self && typeof self.normalizeSeats === 'function' && key) self.normalizeSeats(ctx, key);
+            } catch (e) { /* đã dọn tay ở trên */ }
+            mod.log('Đã dọn ghế sơn trang: bảng nhân sự khớp ghế thật.');
+          }
+        } catch (e) { mod.log('Dọn ghế lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
       mod.patch('core/kernel/run', 'createRun', (goc) => (env, meta, opts) => {
         let o = opts || {};
         if (guaranteeOn() && !o.fromCode) {
@@ -1326,7 +1422,7 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
-      setTimeout(() => trySyncKyLan(tt), 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
@@ -1348,7 +1444,7 @@
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      tt.on('runStart', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
+      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'don_ghe', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
