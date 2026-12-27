@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 09:21",
+  "updated": "2026-12-27 09:26",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -325,8 +325,8 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "2.17.5",
-      "desc": "Xuất thân tông chủ Vạn Thú Sơn Trang + cốt truyện Di tông phục hưng gọn 4 mốc: cutscene mở đầu gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù. Kèm Vạn Thú Ngự Ấn và Trứng Linh Miêu cá nhân, công tắc đảm bảo xuất thân.",
+      "version": "1.0.0",
+      "desc": "【TÔNG CHỦ DI TÔNG — BẢN 1.0.0 CHÍNH THỨC】\n\nĐêm mưa diệt môn, lão tông chủ liều mạng giữ cổng, trao lại trấn tông chi bảo cho đứa trẻ cuối cùng của Vạn Thú Sơn Trang. Sáu năm sau, đứa trẻ ấy tự tay dựng lại sơn môn. Đây là câu chuyện của ngươi.\n\n◆ XUẤT THÂN TÔNG CHỦ DI TÔNG\nXuất thân mới không người nhà, gia phả ghi \"không rõ\", xuất hiện trong danh sách xuất thân và vòng bốc ngẫu nhiên gốc. Bảng mod có công tắc \"Đảm bảo nhận xuất thân này\" cho kiếp mới. Bắt đầu kiếp là tông chủ Vạn Thú Sơn Trang ngay, không cần Nguyên Anh, không cần linh thạch lập tông, mở giao diện quản lý tông môn gốc.\n\n◆ VẠN THÚ SƠN TRANG — NGỰ THÚ TÔNG\nTông môn mới hoàn toàn lập bằng cơ chế lập tông gốc giữa rừng, mang phái Ngự thú và nét Ngự thú: Tàng Kinh Các, bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh, bảo khố nhận yêu tài. Bảng nhân sự đếm ghế người thật. Chết là sơn trang tan theo chủ, đệ tử thành tán tu, kiếp sau lập lại mới tinh — không kế thừa, không trùng tên. Vào kiếp bằng xuất thân này sẽ rời khỏi mọi thế lực cũ, ghế tông chủ là duy nhất.\n\n◆ BẢO VẬT CÁ NHÂN CỦA TÔNG CHỦ\nVạn Thú Ngự Ấn phẩm 8 Nghịch Thiên đã gộp sẵn trong mod: hồi máu, hộ giáp, tăng uy cả đội, bị động khí huyết, hộ thể, pháp lực, kháng tâm ma, thần thức, căn cốt. Ấn là bảo vật cá nhân của tông chủ, không phải tài sản chung sơn trang, không cấp cho đệ tử, không truyền cho người kế nhiệm. Kèm Dưỡng Thú Quyết — tâm pháp ngự thú gốc học được từ Phàm Nhân — và Thông Thần Đan tăng thần thức, thêm ngự lực đủ đeo kỳ lân ngay từ đầu kiếp. Panel mod có nút nhận lại từng bảo vật nếu lỡ mất, và nút xem lại cutscene.\nLưu ý: tắt mod Vạn Thú Ngự Ấn riêng khi dùng mod này để hết cảnh báo đè vật phẩm.\n\n◆ ẤN TÂM KỲ LÂN — THÁNH HUYẾT BẢN MỆNH\nTrứng ngọc bích vân vảy vàng ấp nở Ấn Tâm Kỳ Lân, ngự linh độc nhất thuộc Ấn Tâm Kỳ Lân tộc riêng, dòng Nhân Đức Thánh Huyết hộ chủ. Nở ra là Thánh huyết đúng bậc huyết mạch cao nhất. Sáu cấp đồng bộ cảnh giới của chủ từ Phàm Nhân tới Hóa Thần: Thánh Huyết Ấu Lân, Thanh Ngọc Linh Lân, Sơn Hà Trấn Sơn Lân, Ấn Tâm Hộ Sơn Kỳ Lân, Cửu Thiên Hộ Quốc Kỳ Lân, Thánh Huyết Ấn Tâm Kỳ Lân Vương — mỗi cấp tranh và chân dung ngự linh riêng, tự tiến hóa khi chủ đột phá, không cần điều kiện. Máu và công thường gấp 2,5 lần chủ nhân. Hai chiêu độc nhất Thánh Huyết Ấn Tâm Quyết và Tường Thụy Nhân Đức. Gục xuống còn cơ hội dựng dậy sống lại một lần.\n\n◆ CỐT TRUYỆN DI TÔNG PHỤC HƯNG\nMở đầu là cutscene video tự chiếu như phim truyện tranh: sơn môn bị đánh trong đêm mưa, lão tông chủ giữ cổng, trao Ấn và trứng kỳ lân, ôm bảo vật trốn vào rừng — lửa cháy nhấp nhô, mưa rơi, khói cuộn ngay trong tranh, chữ in thẳng lên tranh hiện dần theo lời thuyết minh giọng trầm buồn, thoại lão tông chủ giọng già khàn, sound nền trận đánh hai tông môn: kiếm sắt chém nhau leng keng, hò hét xung trận, kiến trúc sụp đổ, mưa tí tách, lửa bập bùng. Có lựa chọn ẩn nhẫn hay thề phục thù, sáu năm sau dựng lại sơn môn cổng gỗ hay cổng đá, thưởng uy danh và linh thạch.\nĐạt Luyện Khí, đệ tử đầu tiên xuất hiện ở mục Trước mắt của sơn môn: cô bé mười hai tuổi, thiên linh căn, tên ngẫu nhiên, vào tông thật, có nhân mạch và thiện cảm như NPC thật.\nLên Nguyên Anh, nghe đồn kẻ diệt tông năm xưa là đại tu sĩ Hóa Thần sơ kỳ — một NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch, nhưng không bao giờ chủ động gây chiến hay truy sát ngươi. Chỉ ngươi mới được ra tay: tự bấm quyết chiến sinh tử trong panel mod. Thắng, hồi tưởng lão tông chủ và sơn trang thịnh thời, đạo tâm +30 cùng phần thưởng lớn. Thua, sơn trang bị diệt, ngươi chết thật và vào luân hồi.\n\n◆ LƯU Ý\nMod đổi luật chơi, khóa Tỉ thí. Sao lưu save trước khi cài hoặc cập nhật. Hợp game 0.3.5k.",
       "rules": true,
       "files": [
         {
@@ -512,305 +512,18 @@
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "d9c2285b8fa80cb6f8eba0a5c6a73336cc64d1dcda2185c51ef925f1461557dd"
+          "sha256": "3e40f9bcaebb26f2e38fd911888154e99d7b50caacdd74fee7c50fe869755971"
         }
       ],
       "changes": [
         {
-          "v": "2.17.5",
-          "notes": [
-            "Thoại lão tông chủ Tạ Vân Sơn cảnh 2-3 đổi sang giọng già khàn tự nhiên đã duyệt, tách rõ khỏi giọng thuyết minh trầm buồn thống nhất.",
-            "Tiếng hò hét war thật giảm còn một nửa âm lượng so với 2.17.4; kiếm sắt thật, mưa, lửa, sụp đổ giữ nguyên, nền vẫn tự né thuyết minh.",
-            "Cutscene vẫn một video duy nhất nhúng sẵn, điểm dừng lựa chọn ẩn nhẫn/thề phục thù cập nhật theo thời lượng mới."
-          ]
-        },
-        {
-          "v": "2.17.4",
-          "notes": [
-            "Cutscene mở đầu thay tiếng hò hét tổng hợp bằng tiếng hò hét war thật của đám đông xung trận CC0 (ShangusBurger/Shane Vincent, Freesound), nhỏ dưới thuyết minh, kiếm sắt thật giữ nguyên.",
-            "Giọng thuyết minh thống nhất một giọng trầm buồn cả 6 cảnh như cảnh 1 đã duyệt, không còn lệch giọng giữa các cảnh; thoại lão tông chủ vẫn giọng già nua khàn khàn riêng.",
-            "Sound nền vẫn tự né tiếng thuyết minh cho rõ lời; cảnh sáu năm sau dịu thành mưa, gió và chuông xa."
-          ]
-        },
-        {
-          "v": "2.17.3",
-          "notes": [
-            "Cutscene mở đầu thay tiếng kiếm tổng hợp bằng tiếng kiếm sắt chém nhau thật CC0 (StarNinjas, OpenGameArt), dày trong cảnh trận đánh, hò hét nhỏ, mưa lửa giữ nguyên.",
-            "Thoại lão tông chủ Tạ Vân Sơn chuyển sang giọng già nua khàn khàn riêng, phân biệt rõ với giọng thuyết minh trầm buồn.",
-            "Sound nền vẫn dưới thuyết minh và tự né tiếng đọc cho rõ lời; cảnh sáu năm sau dịu thành mưa, gió và chuông xa."
-          ]
-        },
-        {
-          "v": "2.17.2",
-          "notes": [
-            "Cutscene mở đầu tăng rõ tiếng kiếm chém leng keng và vút kiếm trong sound nền trận đánh, hò hét giảm nhỏ, mưa và lửa giữ nguyên.",
-            "Sound nền vẫn dưới thuyết minh và tự né tiếng đọc cho rõ lời; cảnh sáu năm sau dịu thành mưa, gió và chuông xa."
-          ]
-        },
-        {
-          "v": "2.17.1",
-          "notes": [
-            "Cutscene mở đầu thêm sound nền trận đánh hai tông môn dưới thuyết minh: tiếng hò hét xa, kiếm chém leng keng, kiến trúc sụp đổ, mưa tí tách, lửa bập bùng.",
-            "Sound nền nhỏ, tự né tiếng thuyết minh cho rõ lời; cảnh sáu năm sau dịu thành mưa, gió và chuông xa."
-          ]
-        },
-        {
-          "v": "2.17.0",
-          "notes": [
-            "Cutscene mở đầu ghép thành một video duy nhất lồng tiếng thuyết minh giọng trầm buồn, chữ in sẵn lên tranh hiện dần theo lời đọc.",
-            "Video nhúng thẳng trong main.js: hết lỗi tranh/video/thuyết minh rời không tải được, chỉ load một file."
-          ]
-        },
-        {
-          "v": "2.16.0",
-          "notes": [
-            "Cutscene mở đầu có tiếng thuyết minh giọng nam trầm từng cảnh, chữ hiện dần theo lời đọc, nút bật/tắt thuyết minh."
-          ]
-        },
-        {
-          "v": "2.15.0",
-          "notes": [
-            "Cutscene mở đầu là video động thật 4 giây mỗi tranh: lửa nhấp nhô, mưa rơi, khói cuộn trong tranh, bỏ lớp filter phủ."
-          ]
-        },
-        {
-          "v": "2.14.1",
-          "notes": [
-            "Sửa cutscene động không hiện tranh: hiện tranh ngay, lớp mưa/khói/lửa nằm trên tranh, lỗi tải tranh thì dự phòng tranh trao Ấn và ghi log."
-          ]
-        },
-        {
-          "v": "2.14.0",
-          "notes": [
-            "Cutscene động mở đầu 4 tranh tự chiếu như video, mưa khói lửa, chữ in lên tranh hiện dần."
-          ]
-        },
-        {
-          "v": "2.13.0",
-          "notes": [
-            "Gắn nhãn ngự thú tông cho Vạn Thú Sơn Trang (phái ngu_thu + nét thu): Tàng Kinh Các/bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh; save cũ tự gắn khi tải."
-          ]
-        },
-        {
-          "v": "2.12.2",
-          "notes": [
-            "Cấp Thông Thần Đan gốc (thần thức +12, ngự lực +3) đầu kiếp, save cũ cấp bổ sung 1 lần; bỏ giảm giá ngự lực 30% của Ấn, kỳ lân hiện đúng 29/29."
-          ]
-        },
-        {
-          "v": "2.12.1",
-          "notes": [
-            "Ấn trấn ngự bản mệnh: Ấn Tâm Kỳ Lân tốn ít ngự lực hơn 30% (29 -> 20), Phàm Nhân đeo được ngay, hết lỗi ngự lực không đủ."
-          ]
-        },
-        {
-          "v": "2.12.0",
-          "notes": [
-            "Cấp Dưỡng Thú Quyết (tâm pháp ngự thú gốc, học được từ Phàm Nhân) đầu kiếp; save cũ cấp bổ sung 1 lần; panel có nút nhận lại."
-          ]
-        },
-        {
-          "v": "2.11.2",
-          "notes": [
-            "Bảng nhân sự khớp ghế thật: không trưởng lão hiện 0, đại đệ tử đếm đúng người thật; đệ tử đầu tiên ngồi ghế gốc, save cũ tự dọn ghế thừa khi tải lại."
-          ]
-        },
-        {
-          "v": "2.11.1",
-          "notes": [
-            "Vẽ lại icon Trứng Ấn Tâm Kỳ Lân ngọc bích vân vảy vàng sang trọng, nền trong suốt."
-          ]
-        },
-        {
-          "v": "2.11.0",
-          "notes": [
-            "Vẽ lại trứng + Ấn Tâm Kỳ Lân 6 cấp, nền trong suốt."
-          ]
-        },
-        {
-          "v": "2.10.2",
-          "notes": [
-            "Kỳ lân dựng dậy còn 1 lần."
-          ]
-        },
-        {
-          "v": "2.10.1",
-          "notes": [
-            "Sửa validator: dòng thánh huyết dùng dung_day thay hoi_sinh, chiêu Tường Thụy Nhân Đức còn 2 hiệu ứng."
-          ]
-        },
-        {
-          "v": "2.10.0",
-          "notes": [
-            "Kỳ lân nở ra Thánh huyết đúng bậc huyết mạch, máu/công vẫn 2,5 lần chủ.",
-            "Thêm dòng độc nhất Nhân Đức Thánh Huyết hộ chủ và chiêu Tường Thụy Nhân Đức.",
-            "Chân dung ngự linh ngọc bích sừng vàng riêng từng cấp."
-          ]
-        },
-        {
-          "v": "2.9.0",
-          "notes": [
-            "Ấn Tâm Kỳ Lân có tộc riêng: Ấn Tâm Kỳ Lân tộc (họ quái riêng của mod), dòng thánh huyết hộ chủ, thay họ Lân duệ gốc."
-          ]
-        },
-        {
-          "v": "2.8.2",
-          "notes": [
-            "Sửa lỗi validator: net của Ấn còn 3 dòng, kỳ lân thuộc họ Lân duệ dòng hoa, tiến hóa bản mệnh không cần yêu đan."
-          ]
-        },
-        {
-          "v": "2.8.1",
-          "notes": [
-            "Cutscene mở đầu khớp Ấn Tâm Kỳ Lân thánh huyết bản mệnh, tranh trứng ngọc bích vân vảy vàng."
-          ]
-        },
-        {
-          "v": "2.8.0",
-          "notes": [
-            "Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp ứng Phàm Nhân tới Hóa Thần, đồng bộ cảnh giới chủ, tự tiến hóa không điều kiện, máu/công thường 2,5x người chơi, dòng chiêu Thánh Huyết Ấn Tâm Quyết, tranh riêng từng cấp."
-          ]
-        },
-        {
-          "v": "2.8.0",
-          "notes": [
-            "Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp ứng Phàm Nhân tới Hóa Thần, đồng bộ cảnh giới chủ, tự tiến hóa không điều kiện, máu/công thường 2,5x người chơi, dòng chiêu Thánh Huyết Ấn Tâm Quyết, tranh riêng từng cấp."
-          ]
-        },
-        {
-          "v": "2.7.0",
-          "notes": [
-            "Vạn Thú Ngự Ấn mạnh hơn: thêm khí huyết/hộ thể/pháp lực/kháng tâm ma, hồi xuân kèm giải độc và tăng uy đội.",
-            "Trứng Ấn Tâm Kỳ Lân độc nhất thay Trứng Linh Miêu, tiến hóa 3 bậc tới Kỳ Lân Vương."
-          ]
-        },
-        {
-          "v": "2.6.0",
-          "notes": [
-            "Quyết chiến sinh tử 2 kết cục: thắng cutscene hồi tưởng tông chủ cũ 4 tranh, đạo tâm +30; thua cutscene sơn trang bị diệt, chết vào luân hồi. Kẻ diệt tông không tự gây chiến, chỉ người chơi chủ động quyết chiến."
-          ]
-        },
-        {
-          "v": "2.5.0",
-          "notes": [
-            "Bỏ chương 3-8 cũ (ký ức linh miêu, lân cận, lệnh bài, gian tế, Ấn thức tỉnh, chiến thư).",
-            "Mốc mới: lên Nguyên Anh hiện cutscene nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ, qua nhân mạch biết danh tính.",
-            "Kẻ diệt tông là NPC thật riêng của xuất thân: tên/mọi thứ ngẫu nhiên, chỉ cố định Hóa Thần sơ kỳ, gắn nhãn tử thù trong Nhân mạch.",
-            "Quyết chiến đánh chính kẻ diệt tông Hóa Thần sơ kỳ, thưởng thắng uy danh +40, nhân sự +20, linh thạch +2000."
-          ]
-        },
-        {
-          "v": "2.4.3",
-          "notes": [
-            "Đệ tử đầu tiên cố định nữ 12 tuổi, tranh chương đệ tử vẽ lại."
-          ]
-        },
-        {
-          "v": "2.4.2",
-          "notes": [
-            "Cutscene: hộp thoại thu thành khối chữ gọn ở góc trống của tranh, nền mờ gradient trong suốt, tranh hiện gần như toàn bộ; chạm bất cứ đâu để tiếp tục."
-          ]
-        },
-        {
-          "v": "2.4.1",
-          "notes": [
-            "Nâng phần thưởng cốt truyện: dựng sơn môn uy danh +10, linh thạch +300; nhận đệ tử uy danh +5, nhân sự +10; các chương sau và quyết chiến thưởng xứng đáng hơn."
-          ]
-        },
-        {
-          "v": "2.4.0",
-          "notes": [
-            "Gộp chương Dựng lại sơn môn vào cutscene mở đầu, chuyển cảnh Sáu năm sau.",
-            "Chương Đệ tử đầu tiên: đạt Luyện Khí mới hiện ở mục Trước mắt của sơn môn, chờ 5 năm, bấm vào mới hiện cutscene.",
-            "Đệ tử vào tông thật: NPC tên ngẫu nhiên, thiên linh căn, nhân mạch sư đồ và thiện cảm với tông chủ."
-          ]
-        },
-        {
-          "v": "2.3.1",
-          "notes": [
-            "Sửa lỗi validator loại 6 encounter cốt truyện vì biến {lc_*} chưa khai báo: câu nhắc hệ quả lựa chọn chuyển vào cutscene chương, nội dung giữ nguyên."
-          ]
-        },
-        {
-          "v": "2.3.0",
-          "notes": [
-            "Sửa spam mở cốt truyện: đang có sự kiện/trận thì xếp hàng chờ đóng mới mở, mỗi chương mở đúng 1 lần, không popup chồng; khởi tạo kiếp idempotent.",
-            "Viết sâu cốt truyện: nhân vật cụ thể A Thanh, Tống Viễn Sơn, bà Liễu, Hứa Tam, Thiết Vô Ngân (đại đệ tử bị trục xuất); lựa chọn chương trước ảnh hưởng chương sau.",
-            "Thêm cutscene tranh thủy mặc riêng cho từng chương 1-9 và kết cục, bỏ qua được."
-          ]
-        },
-        {
-          "v": "2.2.2",
-          "notes": [
-            "Sửa lỗi phông cutscene: bỏ Georgia (thiếu glyph dấu tiếng Việt chồng), dùng Noto Serif của game + phông hệ thống dự phòng; giảm giãn chữ tiêu đề, tăng tương phản thoại."
-          ]
-        },
-        {
-          "v": "2.2.1",
-          "notes": [
-            "Sửa đường dẫn tranh cutscene trao Ấn (tra_an -> trao_an) khiến ảnh đen; thêm nền dự phòng khi ảnh lỗi."
-          ]
-        },
-        {
-          "v": "2.2.0",
-          "notes": [
-            "Thêm cốt truyện Di tông phục hưng: cutscene mở đầu đêm diệt môn, lão tông chủ trao Vạn Thú Ngự Ấn (tranh thủy mặc), lựa chọn ẩn nhẫn/phục thù.",
-            "9 chương nối theo tiến triển thật (sơn môn, đệ tử đầu, linh miêu nở, tông lân cận, manh mối Hắc Thiết Môn, gian tế, Ấn thức tỉnh, chiến thư, quyết chiến) + 3 kết cục thắng/thua/hòa.",
-            "Panel thêm tiến trình cốt truyện + mục tiêu kế tiếp + nút tiếp tục/xem lại cutscene."
-          ]
-        },
-        {
-          "v": "2.1.3",
-          "notes": [
-            "Vào kiếp gỡ nhân vật khỏi tông cũ kiếp trước (ghế Trưởng lão Thái Long Phái...) trước khi lập sơn trang; tông cũ sống tiếp với NPC."
-          ]
-        },
-        {
-          "v": "2.1.2",
-          "notes": [
-            "Sửa nhận diện sơn trang cũ theo tên (kể cả bản Nhị/Tam lập nhầm): đầu thai kiếp mới xóa sạch sơn trang cũ rồi lập đúng tên Vạn Thú Sơn Trang.",
-            "Thêm log chẩn đoán khi quét sơn trang cũ."
-          ]
-        },
-        {
-          "v": "2.1.1",
-          "notes": [
-            "Chết là Vạn Thú Sơn Trang tan theo chủ: xóa khỏi thế giới khi hết kiếp, kiếp sau lập mới tinh (hết lỗi trùng tên tông cũ).",
-            "Thành viên cũ thành tán tu; tông NPC cùng tên không bị đụng."
-          ]
-        },
-        {
-          "v": "2.1.0",
-          "notes": [
-            "Thêm Trứng Linh Miêu vào túi tông chủ khi vào kiếp: ấp nở Mặc Ngọc Linh Miêu bằng cơ chế ngự linh gốc.",
-            "Panel có nút nhận lại trứng nếu lỡ mất."
-          ]
-        },
-        {
-          "v": "2.0.2",
-          "notes": [
-            "Xuất thân không có người nhà: bỏ thân thế cha mẹ/anh chị em."
-          ]
-        },
-        {
-          "v": "2.0.1",
-          "notes": [
-            "Bỏ setBalance ngoài pha boot: bọc foundBlock/canFoundSect bằng cờ nội bộ để lập Vạn Thú Sơn Trang không cần Nguyên Anh/chi phí.",
-            "Trao Vạn Thú Ngự Ấn độc lập, lập tông lỗi vẫn nhận Ấn.",
-            "Hãy tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm."
-          ]
-        },
-        {
-          "v": "2.0.0",
-          "notes": [
-            "Lập sẵn Vạn Thú Sơn Trang bằng cơ chế gốc, người chơi là tông chủ, không cần Nguyên Anh.",
-            "Gộp Vạn Thú Ngự Ấn vào gói, trao cho tông chủ khi vào kiếp."
-          ]
-        },
-        {
           "v": "1.0.0",
           "notes": [
-            "Bản đầu: xuất thân Tông chủ di tông + công tắc đảm bảo."
+            "Bản 1.0.0 chính thức đầu tiên: toàn bộ tính năng hiện có của Tông chủ di tông trong một bản hoàn chỉnh.",
+            "Xuất thân Tông chủ di tông không người nhà, công tắc đảm bảo nhận xuất thân; Vạn Thú Sơn Trang phái ngự thú lập mới mỗi kiếp, chết là tan theo chủ.",
+            "Bảo vật cá nhân: Vạn Thú Ngự Ấn, trứng Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy sống lại 1 lần; kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực từ Phàm Nhân.",
+            "Cốt truyện Di tông phục hưng: cutscene video lồng tiếng trầm buồn, thoại lão tông chủ già khàn, sound nền trận đánh; đệ tử nữ 12 tuổi thiên linh căn; kẻ diệt tông Hóa Thần sơ kỳ, quyết chiến sinh tử thắng đạo tâm +30, thua vào luân hồi.",
+            "Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật, khóa Tỉ thí, nên sao lưu save trước khi cài."
           ]
         }
       ]

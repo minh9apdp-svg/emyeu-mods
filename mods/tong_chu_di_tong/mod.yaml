@@ -1,21 +1,33 @@
 id: tong_chu_di_tong
 name: Tông chủ di tông
-version: 2.17.5
+version: 1.0.0
 api_version: 1
 game_version: "0.3.5k"
 author: emyeu
 overrides: [item.van_thu_ngu_an]
 description: |
-  Xuất thân "Tông chủ di tông": bắt đầu kiếp mới làm tông chủ Vạn Thú Sơn
-  Trang, tông môn mới hoàn toàn lập bằng cơ chế lập tông gốc giữa rừng,
-  không cần Nguyên Anh. Kèm bảo vật cá nhân Vạn Thú Ngự Ấn (gộp từ mod
-  Vạn Thú Ngự Ấn, giữ nguyên hiệu ứng; không cần bật mod riêng).
-  Chết là sơn trang tan theo chủ, kiếp sau lập mới tinh.
-  Kèm cốt truyện "Di tông phục hưng" gọn 4 mốc: cutscene đêm diệt môn
-  trao Ấn gộp dựng sơn môn sau sáu năm, đệ tử đầu tiên nữ 12 tuổi thiên
-  linh căn vào tông thật qua sự kiện Trước mắt khi đạt Luyện Khí, lên
-  Nguyên Anh nghe đồn kẻ diệt tông là đại tu sĩ Hóa Thần sơ kỳ (NPC thật
-  tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch), quyết chiến phục thù
-  và kết cục. Mở đầu là cutscene động 4 tranh tự chiếu như video: sơn môn bị đánh, lão tông chủ giữ cổng, trao Ấn và trứng kỳ lân, ôm bảo vật trốn vào rừng mưa; mưa rơi khói lửa bập bùng, chữ in thẳng lên tranh hiện dần không khung, ghép thành một video duy nhất lồng tiếng thuyết minh giọng trầm buồn, chữ in sẵn lên tranh hiện dần theo lời, có nút bật/tắt tiếng. Dưới thuyết minh có sound nền trận đánh hai tông môn nhỏ: tiếng kiếm sắt chém nhau thật (CC0 StarNinjas qua OpenGameArt), tiếng hò hét war thật của đám đông xung trận (CC0 ShangusBurger/Shane Vincent qua Freesound) giảm còn một nửa, nhỏ dưới thuyết minh, kiến trúc sụp đổ, mưa tí tách, lửa bập bùng; giọng thuyết minh thống nhất một giọng trầm buồn cả 6 cảnh, thoại lão tông chủ giọng già khàn tự nhiên riêng; cảnh sáu năm sau dịu thành mưa, gió và chuông xa. Các mốc sau cutscene tranh thủy mặc hộp thoại góc tranh.
-  Ấn Tâm Kỳ Lân bản mệnh thánh huyết 6 cấp đồng bộ cảnh giới chủ Phàm Nhân tới Hóa Thần, máu/công 2,5 lần chủ, nở ra Thánh huyết đúng bậc huyết mạch, dòng độc nhất Nhân Đức Thánh Huyết hộ chủ, chiêu Tường Thụy Nhân Đức, thuộc Ấn Tâm Kỳ Lân tộc riêng, chân dung ngự linh riêng từng cấp. Kèm tâm pháp ngự thú gốc Dưỡng Thú Quyết (phẩm 2, học được từ Phàm Nhân). Kèm Thông Thần Đan gốc (thần thức +12, ngự lực +3) đủ đeo kỳ lân 29 từ Phàm Nhân. Vạn Thú Sơn Trang mang phái ngự thú (ngu_thu) và nét Ngự thú: Tàng Kinh Các/bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh, bảo khố nhận yêu tài. Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới.
+  【TÔNG CHỦ DI TÔNG — BẢN 1.0.0 CHÍNH THỨC】
+
+  Đêm mưa diệt môn, lão tông chủ liều mạng giữ cổng, trao lại trấn tông chi bảo cho đứa trẻ cuối cùng của Vạn Thú Sơn Trang. Sáu năm sau, đứa trẻ ấy tự tay dựng lại sơn môn. Đây là câu chuyện của ngươi.
+
+  ◆ XUẤT THÂN TÔNG CHỦ DI TÔNG
+  Xuất thân mới không người nhà, gia phả ghi "không rõ", xuất hiện trong danh sách xuất thân và vòng bốc ngẫu nhiên gốc. Bảng mod có công tắc "Đảm bảo nhận xuất thân này" cho kiếp mới. Bắt đầu kiếp là tông chủ Vạn Thú Sơn Trang ngay, không cần Nguyên Anh, không cần linh thạch lập tông, mở giao diện quản lý tông môn gốc.
+
+  ◆ VẠN THÚ SƠN TRANG — NGỰ THÚ TÔNG
+  Tông môn mới hoàn toàn lập bằng cơ chế lập tông gốc giữa rừng, mang phái Ngự thú và nét Ngự thú: Tàng Kinh Các, bảo khố hiện công pháp ngự thú, trứng thú, liệu ngự linh, bảo khố nhận yêu tài. Bảng nhân sự đếm ghế người thật. Chết là sơn trang tan theo chủ, đệ tử thành tán tu, kiếp sau lập lại mới tinh — không kế thừa, không trùng tên. Vào kiếp bằng xuất thân này sẽ rời khỏi mọi thế lực cũ, ghế tông chủ là duy nhất.
+
+  ◆ BẢO VẬT CÁ NHÂN CỦA TÔNG CHỦ
+  Vạn Thú Ngự Ấn phẩm 8 Nghịch Thiên đã gộp sẵn trong mod: hồi máu, hộ giáp, tăng uy cả đội, bị động khí huyết, hộ thể, pháp lực, kháng tâm ma, thần thức, căn cốt. Ấn là bảo vật cá nhân của tông chủ, không phải tài sản chung sơn trang, không cấp cho đệ tử, không truyền cho người kế nhiệm. Kèm Dưỡng Thú Quyết — tâm pháp ngự thú gốc học được từ Phàm Nhân — và Thông Thần Đan tăng thần thức, thêm ngự lực đủ đeo kỳ lân ngay từ đầu kiếp. Panel mod có nút nhận lại từng bảo vật nếu lỡ mất, và nút xem lại cutscene.
+  Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng khi dùng mod này để hết cảnh báo đè vật phẩm.
+
+  ◆ ẤN TÂM KỲ LÂN — THÁNH HUYẾT BẢN MỆNH
+  Trứng ngọc bích vân vảy vàng ấp nở Ấn Tâm Kỳ Lân, ngự linh độc nhất thuộc Ấn Tâm Kỳ Lân tộc riêng, dòng Nhân Đức Thánh Huyết hộ chủ. Nở ra là Thánh huyết đúng bậc huyết mạch cao nhất. Sáu cấp đồng bộ cảnh giới của chủ từ Phàm Nhân tới Hóa Thần: Thánh Huyết Ấu Lân, Thanh Ngọc Linh Lân, Sơn Hà Trấn Sơn Lân, Ấn Tâm Hộ Sơn Kỳ Lân, Cửu Thiên Hộ Quốc Kỳ Lân, Thánh Huyết Ấn Tâm Kỳ Lân Vương — mỗi cấp tranh và chân dung ngự linh riêng, tự tiến hóa khi chủ đột phá, không cần điều kiện. Máu và công thường gấp 2,5 lần chủ nhân. Hai chiêu độc nhất Thánh Huyết Ấn Tâm Quyết và Tường Thụy Nhân Đức. Gục xuống còn cơ hội dựng dậy sống lại một lần.
+
+  ◆ CỐT TRUYỆN DI TÔNG PHỤC HƯNG
+  Mở đầu là cutscene video tự chiếu như phim truyện tranh: sơn môn bị đánh trong đêm mưa, lão tông chủ giữ cổng, trao Ấn và trứng kỳ lân, ôm bảo vật trốn vào rừng — lửa cháy nhấp nhô, mưa rơi, khói cuộn ngay trong tranh, chữ in thẳng lên tranh hiện dần theo lời thuyết minh giọng trầm buồn, thoại lão tông chủ giọng già khàn, sound nền trận đánh hai tông môn: kiếm sắt chém nhau leng keng, hò hét xung trận, kiến trúc sụp đổ, mưa tí tách, lửa bập bùng. Có lựa chọn ẩn nhẫn hay thề phục thù, sáu năm sau dựng lại sơn môn cổng gỗ hay cổng đá, thưởng uy danh và linh thạch.
+  Đạt Luyện Khí, đệ tử đầu tiên xuất hiện ở mục Trước mắt của sơn môn: cô bé mười hai tuổi, thiên linh căn, tên ngẫu nhiên, vào tông thật, có nhân mạch và thiện cảm như NPC thật.
+  Lên Nguyên Anh, nghe đồn kẻ diệt tông năm xưa là đại tu sĩ Hóa Thần sơ kỳ — một NPC thật tên ngẫu nhiên, gắn nhãn tử thù trong Nhân mạch, nhưng không bao giờ chủ động gây chiến hay truy sát ngươi. Chỉ ngươi mới được ra tay: tự bấm quyết chiến sinh tử trong panel mod. Thắng, hồi tưởng lão tông chủ và sơn trang thịnh thời, đạo tâm +30 cùng phần thưởng lớn. Thua, sơn trang bị diệt, ngươi chết thật và vào luân hồi.
+
+  ◆ LƯU Ý
+  Mod đổi luật chơi, khóa Tỉ thí. Sao lưu save trước khi cài hoặc cập nhật. Hợp game 0.3.5k.
 script: main.js
