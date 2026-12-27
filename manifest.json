@@ -38,22 +38,46 @@
     {
       "id": "thien_menh_nghich_thien",
       "name": "Thiên Mệnh Nghịch Thiên",
-      "version": "2.8.0",
+      "version": "2.8.1",
       "files": [
         {
           "path": "mods/thien_menh_nghich_thien/main.js",
           "pack": "main.js",
-          "sha256": "aaef6a72defec7c2a0eafbdbeb0f046ac817589831ab9c72eae07e82e46efed5"
+          "sha256": "fd532b6a9b442caa0084519b748d0ca82319d8c9a3a4ddf5ad6e5289a564f820"
         },
         {
           "path": "mods/thien_menh_nghich_thien/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "d0a9daa56913863bdaa0733acc04dfedc71f53a14d6b8a22c9c054163e235675"
+          "sha256": "3541e83a5abab6206d094442279afe7ff55089d841d7a018b48f14db746f122f"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
+          "pack": "img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
+          "sha256": "6c606ceb78966daf302abe1d6f93d43d62def3167b40a931672754869fe7e61d"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
+          "pack": "img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
+          "sha256": "4f93b090fb0d9cfc31ea088ed4417bc3bdda8af34945172162c5e61ca582ac7c"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_vtht_thien_menh_chi_chu.webp",
+          "pack": "img/man/tmnt_vtht_thien_menh_chi_chu.webp",
+          "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
         }
       ],
-      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.0 mở rộng content Đại Thừa + nhánh Thư/Giáp.",
+      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.1 khớp game 0.3.5k, log Mods sạch.",
       "rules": true,
       "changes": [
+        {
+          "v": "2.8.1",
+          "notes": [
+            "Khớp game 0.3.5k: sửa phí chiêu Hàn Hư Tỏa Không Quyết (40→50), khôi phục vào đấu giá/kho tông môn.",
+            "Cập nhật 3 patch giao diện bị bỏ do dấu mã nguồn đổi (needInfo, NeedList, ThongTinVat).",
+            "Chỉnh giá vật phẩm và tỉ lệ nguyên liệu bí phương vào khung validator; chí bảo đặt giá tối thiểu trong khung, bị động thật giữ nguyên.",
+            "Bổ sung 3 tranh minh họa vào img/man; gán toc/chung cho 2 địch Độ Kiếp; đan sư cầu tự từ Trúc Cơ."
+          ]
+        },
         {
           "v": "2.8.0",
           "notes": [
