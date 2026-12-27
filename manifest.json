@@ -1,24 +1,33 @@
 {
-  "updated": "2026-12-27 02:16",
+  "updated": "2026-12-27 02:20",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "files": [
       {
         "path": "mods/emyeu_hub/main.js",
         "pack": "main.js",
-        "sha256": "146a1aac5d62168918c0471ef48c7a5cef06357f46f81d84b2ed1caeb0908135"
+        "sha256": "fc7c1afd58d62f416582114f346feb3a3440aff4255bd173649010c7e1432dde"
       },
       {
         "path": "mods/emyeu_hub/mod.yaml",
         "pack": "mod.yaml",
-        "sha256": "1527582ef7ce31ee0d5d739f4ddca90c7a31bb547173b14eb4c1e2454397be9d"
+        "sha256": "7d275535c15aa725595a0a119280b11db687c3bdf3c5e1430139adcf5a2590f1"
+      },
+      {
+        "path": "mods/emyeu_hub/img/emyeu.webp",
+        "pack": "img/emyeu.webp",
+        "sha256": "0724b8ec1d0d11733d3cf07ca4ae0d25262bcee30a542fec11c23c9357c8808e"
       }
     ],
     "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
     "rules": false,
     "changes": [
+      {
+        "v": "1.0.3",
+        "notes": "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
+      },
       {
         "v": "1.0.2",
         "notes": "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."

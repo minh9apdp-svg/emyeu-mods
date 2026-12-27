@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.2';
+  const HUB_VERSION = '1.0.3';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -396,12 +396,44 @@
         if (!document.getElementById('emyeu-hub-float')) {
           const btn = document.createElement('button');
           btn.id = 'emyeu-hub-float';
-          btn.title = 'Emyeu Hub';
-          btn.textContent = ' Hub';
-          btn.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99998;width:44px;height:44px;'
-            + 'border-radius:50%;border:1px solid #8a6d3b;background:#f7ecd2;color:#5b4320;'
-            + 'font:600 11px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0';
-          btn.onclick = () => { try { mod.ui.openPanel(HUB_ID); } catch (e) { /* bỏ qua */ } };
+          btn.title = 'Emyeu Hub (kéo để di chuyển)';
+          let iconUrl = '';
+          try { iconUrl = mod.assetUrl('img/emyeu.webp'); } catch (e) { /* dùng chữ */ }
+          btn.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99998;width:48px;height:48px;'
+            + 'border-radius:50%;border:2px solid #f2a7c3;background:#fff0f5 center/cover no-repeat;'
+            + 'color:#a34a6d;font:600 11px system-ui,sans-serif;cursor:grab;'
+            + 'box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0;touch-action:none;user-select:none';
+          if (iconUrl) btn.style.backgroundImage = 'url("' + iconUrl + '")';
+          else btn.textContent = 'Hub';
+          try {
+            const pos = JSON.parse(localStorage.getItem('emyeu_hub:float-pos') || 'null');
+            if (pos && isFinite(pos.x) && isFinite(pos.y)) {
+              btn.style.left = Math.max(0, Math.min(innerWidth - 48, pos.x)) + 'px';
+              btn.style.top = Math.max(0, Math.min(innerHeight - 48, pos.y)) + 'px';
+              btn.style.bottom = 'auto';
+            }
+          } catch (e) { /* vị trí mặc định */ }
+          let drag = null;
+          btn.addEventListener('pointerdown', (ev) => {
+            const r = btn.getBoundingClientRect();
+            drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, moved: false };
+            btn.setPointerCapture(ev.pointerId);
+          });
+          btn.addEventListener('pointermove', (ev) => {
+            if (!drag) return;
+            const x = Math.max(0, Math.min(innerWidth - 48, ev.clientX - drag.dx));
+            const y = Math.max(0, Math.min(innerHeight - 48, ev.clientY - drag.dy));
+            if (Math.abs(ev.movementX) + Math.abs(ev.movementY) > 0) drag.moved = drag.moved
+              || Math.hypot(x - btn.getBoundingClientRect().left, y - btn.getBoundingClientRect().top) > 4;
+            btn.style.left = x + 'px'; btn.style.top = y + 'px'; btn.style.bottom = 'auto';
+          });
+          btn.addEventListener('pointerup', () => {
+            if (!drag) return;
+            const r = btn.getBoundingClientRect();
+            try { localStorage.setItem('emyeu_hub:float-pos', JSON.stringify({ x: r.left, y: r.top })); } catch (e) { /* bỏ qua */ }
+            const wasDrag = drag.moved; drag = null;
+            if (!wasDrag) { try { mod.ui.openPanel(HUB_ID); } catch (e) { /* bỏ qua */ } }
+          });
           document.body.appendChild(btn);
         }
       } catch (e) { /* không gắn được nút nổi thì thôi */ }
