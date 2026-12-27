@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 16:45",
+  "updated": "2026-12-27 11:08",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -513,15 +513,22 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "84c2c9bbc044da8e5f5f89f8666cc150ef43cf1ef503b276fa0560608b0bc31e"
+          "sha256": "f0b1fc6772bdef40c2a80e7d45d4599255e68b974f17228bf3a97dc8552d9959"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "0042352f1c84627502de8d848db1251072d44dc6c31ff884ceca984c9b879b1b"
+          "sha256": "b85f952db6ff2c636b405191fdf8e673346efe57c743b77b5110c1b7a3a0a795"
         }
       ],
       "changes": [
+        {
+          "v": "1.1.0",
+          "notes": [
+            "Cutscene tiến hóa Ấn Tâm Kỳ Lân làm lại kiểu Pokemon cho đủ 5 lần tiến hóa cấp 1→2 tới 5→6: phát sáng trắng, nhấp nháy hình cũ/mới nhanh dần, pháp trận Ấn Tâm, hào quang thánh huyết bùng nổ, không thuyết minh.",
+            "Video tiến hóa nhúng thẳng trong main.js như cutscene mở đầu để load chắc chắn; bỏ qua được, không chiếu trùng, video lỗi thì dự phòng tranh cấp mới."
+          ]
+        },
         {
           "v": "1.0.1",
           "notes": [
