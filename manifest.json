@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:41:29+07:00",
+  "updated": "2026-12-28T16:51:45+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,8 +331,8 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.7",
-      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, đeo lên ngự lực +200, kèm Dưỡng Thú Quyết. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
+      "version": "1.4.8",
+      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
         {
@@ -343,7 +343,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "490e93beacc10ebd9c06cab2f8d470b7e7719c062858f4068cce788bf306ac41"
+          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
@@ -368,7 +368,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "dd98da8a62c6a5509bffd1138a7716fd282f9adfd60308481c6393acaa8355d8"
+          "sha256": "bdf577c404727270b1f87fef61fa9a104144ed6156e95266c59bbda648217fe6"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -528,16 +528,16 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "525be928cfed8281330c425af8f65c0ddb9fedf9fddb7cbf883d7554bf41d076"
+          "sha256": "9bb8352e75e78aa214a23e5f69b2fa9151e9571c7ec7d37efa56dc192f709089"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "14cfb85186fbfd7a764fa0a09f1966c1b95e23fd6ebd4fbd1055c768b900acf9"
+          "sha256": "b1674d0df5b447a9f3b56741846b29c4e8ee4e3ddbf6cda70d30e713efbce2e8"
         }
       ],
       "changes": [
-        "1.4.7: khôi phục kỳ lân biến mất (dia_hinh hợp lệ), chặn kỳ lân spawn địch qua huntTargets, cấp lại trứng cho save mất kỳ lân."
+        "Khôi phục nguyên gốc bản 1.2.7 (đặt số 1.4.8 để hub tự cập nhật)."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
