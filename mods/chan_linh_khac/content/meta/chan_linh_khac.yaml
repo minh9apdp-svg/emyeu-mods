@@ -58,7 +58,7 @@
     - { gia: 240, mo_ta: "Sát thương +10%" }
   loi: "Lão Đò nhìn vết sẹo mờ trên chân linh ngươi: \"Đánh nhau nhiều quá rồi. Kiếp sau tay sẽ tự biết đường.\""
   goi_y: Phải từng trúc cơ.
-  can: thanh_tuu.canh_gioi.truc_co
+  can: [thanh_tuu.canh_gioi.truc_co]
 
 - id: mo_khoa.chan_linh_khac_thu_nghe
   ten: Thủ nghệ

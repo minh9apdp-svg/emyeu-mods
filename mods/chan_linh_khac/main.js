@@ -19,7 +19,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: 'chan_linh_khac',
     name: 'Chân Linh Khắc',
-    version: '1.0.3',
+    version: '1.0.4',
     boot(tt, mod) {
       // Chỉ số nền: Khí vận / Ngộ tính / Thần thức +nấc
       mod.modify('statFactor', ({ stat, value }) => {
