@@ -5,7 +5,7 @@
   loai: yeu_thu
   canh_gioi: 0
   he: [moc, tho]
-  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
+  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_van_thu_trieu_bai, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 16
   dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
@@ -24,7 +24,7 @@
   loai: yeu_thu
   canh_gioi: 1
   he: [moc, tho]
-  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
+  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_van_thu_trieu_bai, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 17
   dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
@@ -44,7 +44,7 @@
   loai: yeu_thu
   canh_gioi: 2
   he: [moc, tho]
-  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_van_thu_trieu_bai, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
+  chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_son_ha_tran_ap, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 18
   dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
