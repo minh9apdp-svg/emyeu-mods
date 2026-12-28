@@ -331,8 +331,8 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.5",
-      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
+      "version": "1.4.6",
+      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, đeo lên ngự lực +200, kèm Dưỡng Thú Quyết. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
         {
@@ -374,8 +374,8 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "bdf577c404727270b1f87fef61fa9a104144ed6156e95266c59bbda648217fe6",
-          "size": 1744
+          "sha256": "dd98da8a62c6a5509bffd1138a7716fd282f9adfd60308481c6393acaa8355d8",
+          "size": 1764
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -566,18 +566,18 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "5d000c8822f82410ad3c7df66adcf4c39a2d59082cd8568209b314e2c3f98af3",
-          "size": 16897602
+          "sha256": "7abf92709864cf169df02615a1fe28c055c8793044d1110c61781bfb2691f760",
+          "size": 16894749
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "91a6f1be3bd4c04477190ea071090f986994d2f3addf62409a66fffa94073a91",
-          "size": 658
+          "sha256": "a3bd93402c24ffc7d371f1fa07d0314a80e0d9e4ba29b42adba8353c4be832ec",
+          "size": 645
         }
       ],
       "changes": [
-        "1.4.5: kỳ lân bản mệnh không còn spawn làm địch hoang dã/săn yêu (bỏ dia_hinh 6 khuôn + tộc), icon trứng đăng ký lại ở ready, ngự lực kỳ lân trần 29 mọi cấp để cấp 4-5 vào trận."
+        "1.4.6: bỏ cấp Thông Thần Đan, chỉ trao 1 Vạn Thú Ngự Ấn, đeo Ấn ngự lực +200 (thần thức +800). Giữ Dưỡng Thú Quyết và trứng kỳ lân."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
