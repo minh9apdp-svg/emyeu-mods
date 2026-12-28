@@ -26,11 +26,11 @@
     ho_the: 0.16
     phap_luc: 0.1
     khang_tam_ma: 0.15
-    chi_so: { than_thuc: 6, can_cot: 6 }
+    chi_so: { than_thuc: 806, can_cot: 6 }
   net:
     - { "on": cast, own: true, do: shield, to: mates, base: skill, ratio: 0.8 }
     - { "on": turnStart, every: 2, do: heal, to: allies, ratio: 0.1 }
     - { "on": battleStart, do: effect, to: allies, effect: { kind: empower, turns: 3, chance: 1, ratio: 0.15 } }
   gia: 30000
   goi_y: Ấn đồng còn sót lại hơi ấm của bầy thú, người nào nghe được tiếng gọi sẽ không đơn độc nơi chiến trận.
-  mo_ta: Ấn ngọc khắc hình bách thú, núm ấn là kỳ lân hộ sơn. Đeo lên ngực thì linh khí bầy thú quanh thân, khí huyết và hộ thể tăng rõ. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực, giải độc, khoác thêm lớp hộ giáp và thêm uy thế bách thú.
+  mo_ta: Ấn ngọc khắc hình bách thú, núm ấn là kỳ lân hộ sơn. Đeo lên ngực thì linh khí bầy thú quanh thân, khí huyết và hộ thể tăng rõ, ngự lực +200. Mỗi lần ra lệnh hồi xuân, cả đội được hồi sinh lực, giải độc, khoác thêm lớp hộ giáp và thêm uy thế bách thú.
