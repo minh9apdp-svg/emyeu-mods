@@ -13,7 +13,7 @@
     name: Vạn Thú Hồi Xuân Lệnh
     fee: 2
     cooldown: 1
-    skill_power: 3
+    skill_power: 4.5
     skill_type: healing
     scope: allies
   # Bị động: tốc độ tu luyện +80%

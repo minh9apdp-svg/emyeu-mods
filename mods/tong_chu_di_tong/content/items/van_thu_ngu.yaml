@@ -1,7 +1,8 @@
 # Vạn Thú Ngự Ấn — bản 2.7.0 tăng sức trong trần hệ thống.
 # Căn cứ CSV 0.3.5k: pháp khí phẩm 8 gốc phi 8-16, uy 0.64-1.45, bị động
 # toc_do trần 0.3, khi_huyet trần 0.25, ho_the trần 0.18, phap_luc trần 0.1.
-# Bản cũ đã vượt trần chiêu (phi 2, uy 3, toc_do 0.8) nên giữ nguyên phần đó,
+# Bản cũ đã vượt trần chiêu (phi 2, uy 3, toc_do 0.8); 1.5.2 tăng uy chiêu
+# Vạn Thú Hồi Xuân Lệnh 3 -> 4.5 (x1,5, phẩm 8 outOfScale validator bỏ kiểm khoảng).
 # tăng thêm bị động trấn tông + net hộ đội theo khuôn pháp khí phẩm 7-8 gốc.
 - id: item.tong_chu_di_tong_van_thu_ngu_an
   ten: Vạn Thú Ngự Ấn
@@ -14,7 +15,7 @@
     ten: Vạn Thú Hồi Xuân Lệnh
     phi: 2
     hoi: 1
-    uy: 3
+    uy: 4.5
     dang: hoi_phuc
     scope: allies
     effects:
