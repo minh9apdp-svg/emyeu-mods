@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:26+07:00",
+  "updated": "2026-12-28T15:45+07",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -530,14 +530,14 @@
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_hoa_hinh.webp",
           "pack": "img/ky_lan/chan_dung_hoa_hinh.webp",
-          "sha256": "9702696117f7028e9cf0b5e98913ee21f8c6e8bde7fe378fb51152e56213aef8",
-          "size": 377146
+          "sha256": "fb19e60a911d17b5b25e09107bc5c64a8f83a2fdcfd878be5e17bec0a72744c8",
+          "size": 155256
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/hoa_hinh.webp",
           "pack": "img/ky_lan/hoa_hinh.webp",
-          "sha256": "fbd168f26536de41949880b57126d14d9eab30f1cb1d1738ff8f053389b5db61",
-          "size": 86016
+          "sha256": "fac567c1ee7a75a9eb63cb0c4a22f10b81f166f0260e82301f574a640af6af69",
+          "size": 78924
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
@@ -566,18 +566,19 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "a35bb43f6381873a1a818acf7a89ce72876f8b1a216163432e5a8819dfd275eb",
-          "size": 13437114
+          "sha256": "1c8c509d1021bb9880d6f9a7bb8cdab49bc278a5eff91b28cf3feda1aa7b069f",
+          "size": 16896406
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "ce1edb17bc4b86c336a63a34fca2789a74c718b6923e47809f742310672f7d92",
+          "sha256": "0da18c684588d0fb1c576380626239370a7c8d8006d894ca7230c0f8406696dc",
           "size": 658
         }
       ],
       "changes": [
-        "Tách nền trong suốt alpha thật cả 6 cấp kỳ lân và hóa hình nữ, chân dung vuông 1024 rõ nét căn giữa, sửa mờ loang trong Ngự linh."
+        "Cutscene tiến hóa 5 cấp ánh vàng nhấp nháy, không flash; cấp 6 hóa hình nữ trắng vàng.",
+        "Art hóa hình nữ trắng vàng ở panel, Ngự linh và trận chiến."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
