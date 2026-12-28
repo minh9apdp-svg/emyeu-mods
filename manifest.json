@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:45+07:00",
+  "updated": "2026-12-28T14:51+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -438,62 +438,62 @@
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap1.webp",
           "pack": "img/ky_lan/cap1.webp",
-          "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
+          "sha256": "b4994de79fdaab8236259dfc1833da701fa92d228739030b00509c5b215b69f8"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap2.webp",
           "pack": "img/ky_lan/cap2.webp",
-          "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
+          "sha256": "c019278369bdddcca23c20c2dfb2c0767d67370d53738bb1a8e650b52d80740d"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap3.webp",
           "pack": "img/ky_lan/cap3.webp",
-          "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
+          "sha256": "b6938cb18467811bbe54f4e000e7d7b6cdb55eeab7462c7c4a06973db16485ec"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap4.webp",
           "pack": "img/ky_lan/cap4.webp",
-          "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
+          "sha256": "05d2ade9453f15b7b55544fd787c181bc17907403f425aec7b0228b0c35d7b3f"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap5.webp",
           "pack": "img/ky_lan/cap5.webp",
-          "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
+          "sha256": "55b845095b11b5d011112a7a45dcfed38dfa99ae561274f238464745ed3bb999"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/cap6.webp",
           "pack": "img/ky_lan/cap6.webp",
-          "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
+          "sha256": "5210fb24a8fa109ac496168c61ca61d4b7feef5513a84829d6026f680eeba007"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
           "pack": "img/ky_lan/chan_dung_cap1.webp",
-          "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
+          "sha256": "5847705c41a144585c9537dd25bcfb4999df882c3f3bbcaef1489790b0df57ef"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap2.webp",
           "pack": "img/ky_lan/chan_dung_cap2.webp",
-          "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
+          "sha256": "9a413ea6570d0faa0f0de57085f56e54bb625650b624b7e623de4426534d15f1"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap3.webp",
           "pack": "img/ky_lan/chan_dung_cap3.webp",
-          "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
+          "sha256": "3c191ba340c0231fb0acf47193882d2271f7cf6214668ce363af77ed5de2fd23"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap4.webp",
           "pack": "img/ky_lan/chan_dung_cap4.webp",
-          "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
+          "sha256": "0a030f16e07e79000de9e83ce527a8fc8779ffdea103f44120b00affab355ba5"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap5.webp",
           "pack": "img/ky_lan/chan_dung_cap5.webp",
-          "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
+          "sha256": "b22010bcb9b081099e32f8cb5c7619ccfee3ea5d0becf58e56acf9bef1da72ff"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap6.webp",
           "pack": "img/ky_lan/chan_dung_cap6.webp",
-          "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
+          "sha256": "ece440a912c5e57a9f3d9574a232706dd5125bad86a82b387e08d2fc5f6c0ce3"
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
@@ -513,15 +513,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "744f1ec630b28417bd5a64a7c5b1284717998bb0afe3bd0a8a268f6bebab345f"
+          "sha256": "91b3d2d909327f3f27de0cb8bfb28208717612045978e029ca87cfb2b20f5fc9"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "ee124da227a2755da84c398481f34c8f5c999d90ff374bb28434a10cd4b5174d"
+          "sha256": "8b576473ef06e237b4b79329acda00e63d9a5e3b850e3efc175c28c688d641ea"
         }
       ],
       "changes": [
+        {
+          "v": "1.2.2",
+          "notes": [
+            "Khôi phục về ruột bản 1.1.0 theo yêu cầu: bỏ kỳ lân động 1.2.x, giữ cutscene mở đầu lồng tiếng và cutscene tiến hóa kiểu Pokemon.",
+            "Sửa lỗi YAML dòng author của 1.1.0, đăng ký rõ icon Vạn Thú Ngự Ấn và trứng để túi đồ tải được hình.",
+            "Đối chiếu tương thích game 0.3.5n (bảng CSV mới nhất): mọi id tham chiếu khớp, game_version cập nhật 0.3.5n."
+          ]
+        },
         {
           "v": "1.2.1",
           "notes": [
@@ -568,7 +576,7 @@
           ]
         }
       ],
-      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX trận pháp CC0: Clipart.Free"
+      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     }
   ]
 }
