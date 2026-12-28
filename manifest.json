@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:23+07:00",
+  "updated": "2026-12-28T15:26+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -542,6 +542,28 @@
         "Chỉ đổi hình dạng, chỉ số và chiêu giữ nguyên."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
+    },
+    {
+      "id": "chinh_canh_gioi",
+      "name": "Chỉnh Cảnh Giới",
+      "version": "1.0.0",
+      "desc": "Công cụ test: panel chọn cảnh giới Phàm Nhân đến Hóa Thần và tiểu cảnh giới, áp dụng ngay cho nhân vật hiện tại. Tu vi về 0, thọ nguyên bù nếu cần. Đổi luật, khóa Tỉ thí. Sao lưu save trước khi dùng.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/chinh_canh_gioi/main.js",
+          "pack": "main.js",
+          "sha256": "cf12d4d3057e06469fd70bd1ec59ff1a18344a1363c52912daac947dba43455b"
+        },
+        {
+          "path": "mods/chinh_canh_gioi/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "e93a9b67da998c0561c3ae53f237cc4200df53b3c2d90ae9a7eb247dec998c2b"
+        }
+      ],
+      "changes": [
+        "Bản đầu: panel chỉnh cảnh giới/tiểu cảnh giới để test."
+      ]
     }
   ]
 }
