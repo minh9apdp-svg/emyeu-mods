@@ -1446,7 +1446,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.5',
+    version: '1.2.6',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
