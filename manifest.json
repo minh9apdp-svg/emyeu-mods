@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T03:32:42+07:00",
+  "updated": "2026-12-29T04:52:00+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -150,12 +150,12 @@
     {
       "id": "van_thu_ngu",
       "name": "Vạn Thú Ngự Ấn",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "files": [
         {
           "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "85b94d7acfe56647e016f28620b8870b9292c15a7f7524243c64bc8d3d5aee9a"
+          "sha256": "e5279cddfaa089764009ca8875f0b2e48b912cf20c792664d6470b57562974af"
         },
         {
           "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp",
@@ -170,12 +170,18 @@
         {
           "path": "mods/van_thu_ngu/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "7da875e451dc3eba7a0a23f44e1231901aeafd37d9b8c6b74827d1f5f2d384f8"
+          "sha256": "20fd9a408265cf2a40756ecd1d14788e5085e526c01a7b4ab027fc5ee846a900"
         }
       ],
       "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
       "rules": true,
       "changes": [
+        {
+          "v": "1.0.4",
+          "notes": [
+            "Vạn Thú Ngự Ấn: uy chiêu Vạn Thú Hồi Xuân Lệnh 3 → 4,5 (x1,5)."
+          ]
+        },
         {
           "v": "1.0.3",
           "notes": [
@@ -351,7 +357,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -388,7 +394,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "80b2d3ed6fbfded3a2e3f13190f76011ed757a963d79613124cc58a4fc0f0f2e"
+          "sha256": "626048d512da26fc49ea193a422038076ffbc7cef57307785b3968d418c627a3"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -548,15 +554,16 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "a6b8476337e2cc6f3b3a46939fed40db0de59a7f59a1a3752d3a084e77d5c615"
+          "sha256": "3f5b67b39b63a33e94f6841ee0465bedbb38fcc95fd1565c116e05ebf77b20cd"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "558a3f2dfbd08afc4aad0a97e8053b31ea2d064a17c71f1cc4fbf4d12ba03a2f"
+          "sha256": "75fcc63ef2cf23fe53c5c9299d68a0de18398d708d3924f6eb2c3e2bb13f0290"
         }
       ],
       "changes": [
+        "Vạn Thú Ngự Ấn: uy chiêu Vạn Thú Hồi Xuân Lệnh 3 → 4,5 (x1,5).",
         "Ấn Tâm Kỳ Lân đủ 4 chiêu độc nhất ở mọi cấp (Phàm Nhân/Luyện Khí có thêm Ngọc Lân Hộ Thể + Vạn Thú Triều Bái; Trúc Cơ thay Triều Bái bằng Sơn Hà Trấn Áp), uy toàn bộ chiêu độc nhất x1,5: Giác 1.35, Hộ Thể 1.05, Triều Bái 0.75, Sơn Hà 0.98, Vương Ấn 1.65 (bonus kết liễu +0.53), Tường Thụy 1.28.",
         "Sửa cutscene mở đầu mất: khôi phục trigger runStart/ready và panel xem lại bị xóa nhầm khi bỏ Thông Thần Đan.",
         "Ấn +200 ngự lực (thần thức +806), bỏ Thông Thần Đan, mỗi kiếp chỉ 1 Ấn. Giữ nguyên ruột 1.2.7.",
