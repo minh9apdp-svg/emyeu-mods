@@ -1530,18 +1530,24 @@
     }
     // Chỉ "mở khóa" VFX sau khi bấm chiêu Ấn hoặc Kết lượt trong trận,
     // tránh observer bắt tên chiêu trên nút/tooltip/log cũ ngoài trận.
-    document.addEventListener('click', (ev) => {
-      const t = (ev.target && ev.target.textContent) || '';
+    const onSkillClick = (ev) => {
+      const el = ev.target && ev.target.nodeType === 1 ? ev.target : null;
+      const btn = el && el.closest ? el.closest('button,[role="button"],a') : null;
+      const t = ((btn && btn.textContent) || (el && el.textContent) || '').replace(/\s+/g, ' ');
       if (t.includes('Kết lượt')) { vfxArmedUntil = Date.now() + 9000; return; }
-      for (const [skill, sheets] of SKILL_VFX) {
-        if (skill === 'Vạn Thú Hồi Xuân Lệnh' && t.includes(skill)) {
-          vfxArmedUntil = Date.now() + 9000;
-          const now = Date.now();
-          if (now - (vfxLast[skill] || 0) >= 1800) { vfxLast[skill] = now; setTimeout(() => playSkillVfx(mod, sheets, skill), 200); try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {} }
-          return;
+      if (t.includes('Vạn Thú Hồi Xuân Lệnh') || (t.includes('Hồi Xuân Lệnh') && t.includes('Ấn'))) {
+        const skill = 'Vạn Thú Hồi Xuân Lệnh';
+        vfxArmedUntil = Date.now() + 9000;
+        const now = Date.now();
+        if (now - (vfxLast[skill] || 0) >= 1800) {
+          vfxLast[skill] = now;
+          setTimeout(() => playSkillVfx(mod, ['beast_palm', 'moc_heal', 'body_guard'], skill), 150);
+          try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {}
         }
       }
-    }, true);
+    };
+    document.addEventListener('pointerdown', onSkillClick, true);
+    document.addEventListener('click', onSkillClick, true);
     const check = (node) => {
       if (!node || Date.now() > vfxArmedUntil) return;
       const el = node.nodeType === 1 ? node : node.parentElement;
@@ -1572,7 +1578,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.4.1',
+    version: '1.4.2',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
