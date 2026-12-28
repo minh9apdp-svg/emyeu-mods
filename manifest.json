@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:52:00+07:00",
+  "updated": "2026-12-29T04:55:05+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -591,6 +591,28 @@
       ],
       "changes": [
         "Bản đầu: panel chỉnh cảnh giới/tiểu cảnh giới để test."
+      ]
+    },
+    {
+      "id": "chien_luyen_tang_cong",
+      "name": "Chiến Luyện Tăng Công",
+      "version": "1.0.0",
+      "desc": "Mỗi trận đánh xong, thắng hoặc thua, pháp lực (spellPower) +3 vĩnh viễn trong kiếp, cộng dồn không giới hạn. Bỏ chạy không tính. Đổi luật, khóa Tỉ thí.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/chien_luyen_tang_cong/main.js",
+          "pack": "main.js",
+          "sha256": "f201fdfdb94eabbf805368dfec7b490fb341fa31c7637a08452d06675cdd16a7"
+        },
+        {
+          "path": "mods/chien_luyen_tang_cong/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "785ddc4305ab5c3ac9ea333a1905a4d6a3ae687c81af0766a833eab3592f74c3"
+        }
+      ],
+      "changes": [
+        "Bản đầu: đánh xong 1 trận thắng/thua pháp lực +3 vĩnh viễn trong kiếp, bỏ chạy không tính."
       ]
     }
   ]
