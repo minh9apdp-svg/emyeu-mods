@@ -1489,7 +1489,7 @@
     ['Tường Thụy Nhân Đức', ['moc_heal']],
   ];
   const vfxLast = {};
-  function playSkillVfx(mod, sheets) {
+  function playSkillVfx(mod, sheets, skill) {
     try {
       const run = storyTt && storyTt.state() && storyTt.state().run;
       const human = run && kyLanHoaHinh(run) && kyLanTierOf(run) >= 5;
@@ -1502,30 +1502,37 @@
       setTimeout(() => { img.style.opacity = '0'; }, 950);
       setTimeout(() => img.remove(), 1300);
     } catch (e) {}
+    const big = skill === 'Vạn Thú Hồi Xuân Lệnh' || skill === 'DỰNG DẬY';
+    const back = document.createElement('div');
+    back.style.cssText = 'position:fixed;left:50%;top:46%;width:min(92vmin,900px);height:min(92vmin,900px);transform:translate(-50%,-50%);z-index:99989;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,205,80,.42) 0%,rgba(90,160,90,.22) 42%,rgba(0,0,0,0) 70%)';
+    document.body.appendChild(back); setTimeout(() => back.remove(), 1750);
+    if (skill) { const t = document.createElement('div'); t.textContent = skill === 'DỰNG DẬY' ? 'DỰNG DẬY — THÁNH HUYẾT KỲ LÂN' : skill.toUpperCase(); t.style.cssText = 'position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:99992;pointer-events:none;font:700 clamp(20px,4vw,42px) serif;letter-spacing:.12em;color:#ffe9a8;text-shadow:0 2px 14px #7a4d00,0 0 28px rgba(255,190,60,.9);white-space:nowrap'; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); }
     sheets.forEach((name, idx) => {
       let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
       const d = document.createElement('div');
-      const size = Math.min(window.innerWidth, window.innerHeight) * 0.72;
-      d.style.cssText = 'position:fixed;left:50%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:99990;pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;opacity:1;filter:drop-shadow(0 0 18px rgba(255,190,60,.85))';
-      document.body.appendChild(d);
+      const size = Math.min(window.innerWidth, window.innerHeight) * (big ? 0.98 : 0.8);
+      const off = (idx - (sheets.length - 1) / 2) * 9;
+      d.style.cssText = 'position:fixed;left:' + (50 + off) + '%;top:' + (46 + (idx % 2 ? 4 : -3)) + '%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:' + (99990 + idx) + ';pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;opacity:1;filter:drop-shadow(0 0 22px rgba(255,190,60,.95)) saturate(1.25)';
+      setTimeout(() => document.body.appendChild(d), idx * 180);
       let frame = 0;
       const iv = setInterval(() => {
         d.style.backgroundPosition = ((frame % 4) * 100 / 3) + '% ' + (Math.floor(frame / 4) * 50) + '%';
         frame++;
         if (frame >= 12) { clearInterval(iv); d.remove(); }
-      }, 90 + idx * 15);
+      }, 115 + idx * 15);
     });
   }
   function watchSkillVfx(mod) {
     if (window.__tongChuSkillVfx) return; window.__tongChuSkillVfx = true;
     const check = (text) => {
       if (!text || text.length > 4000) return;
+      if (/dựng dậy|dung_day|sống lại|hồi sinh/i.test(text)) { const now = Date.now(); if (now - (vfxLast['DỰNG DẬY'] || 0) >= 2500) { vfxLast['DỰNG DẬY'] = now; playSkillVfx(mod, ['beast_break', 'moc_heal', 'body_guard'], 'DỰNG DẬY'); try { mod.log('VFX Họa Cảnh: DỰNG DẬY'); } catch (e) {} } return; }
       for (const [skill, sheets] of SKILL_VFX) {
         if (text.includes(skill)) {
           const now = Date.now();
           if (now - (vfxLast[skill] || 0) < 1800) return;
           vfxLast[skill] = now;
-          playSkillVfx(mod, sheets);
+          playSkillVfx(mod, sheets, skill);
           try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {}
           return;
         }
@@ -1539,7 +1546,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.3.0',
+    version: '1.4.0',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
