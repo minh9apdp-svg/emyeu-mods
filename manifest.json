@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:12:17.078198+07:00",
+  "updated": "2026-12-28T16:30:04.916310+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -494,43 +494,43 @@
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
           "pack": "img/ky_lan/chan_dung_cap1.webp",
-          "sha256": "431562c4f07c21a29b11ccfcdef4edb801405ae0d8898f2068596466f7804fae",
+          "sha256": "41db75795d60efdc3a28cf8a69d4d3d78ad0f677247c695ec2b4cfa70b1d877a",
           "size": 187822
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap2.webp",
           "pack": "img/ky_lan/chan_dung_cap2.webp",
-          "sha256": "72126e5198a873e1d380a1c6b594a354e322d70cb0ceaaf6ea0b0936b6de03b5",
+          "sha256": "a353edec39035d4911647d42da7fe347b0f6d7e0c11357f230af1662d9f11324",
           "size": 178038
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap3.webp",
           "pack": "img/ky_lan/chan_dung_cap3.webp",
-          "sha256": "b21d7198d40a82f4d8790b4b8eb34018b9b8f1be34030c513d461dc0e1b3fcb4",
+          "sha256": "6629635e9211c9100f78af0880a347a0d179d4471238a68a2ac7495320321e08",
           "size": 211332
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap4.webp",
           "pack": "img/ky_lan/chan_dung_cap4.webp",
-          "sha256": "6d586abaadfb09252bce5c58e56f42b003fcef4a8ae36b7288ec9c860ca735be",
+          "sha256": "5dc7b8343c1249204d6832847a1ed189d5f6483daa65920b984943d82237b6fa",
           "size": 209358
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap5.webp",
           "pack": "img/ky_lan/chan_dung_cap5.webp",
-          "sha256": "5192983d046ef616217eaf7b6486b9d37c5dd716439d90ffd13a10ca218f541d",
+          "sha256": "917b73421a8fb0ded18f594ccf1a0f97ed716e337eec2fd554f348b7b755a8e0",
           "size": 219048
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap6.webp",
           "pack": "img/ky_lan/chan_dung_cap6.webp",
-          "sha256": "1559c791189b964ae0582210f03c6f23420c618820aabb5c4a96fce60a63ae3a",
+          "sha256": "33469ef595a700a18ad119e853ca70ced5381dc04a47c87aaf8fdec5dd68b1e8",
           "size": 224948
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_hoa_hinh.webp",
           "pack": "img/ky_lan/chan_dung_hoa_hinh.webp",
-          "sha256": "3f5c037cbd0dff597479ae5f1d237d43ccdef7b69b679b1f30c6bc48f4e33c1d",
+          "sha256": "9bf988f55baa2e7afdf0a77623064073442ec66b39618cefd0f183c2080e8d6e",
           "size": 179970
         },
         {
@@ -608,18 +608,32 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "5853df63aa4379d19e1cca0b22a89b2c1134826a58c3de4072676bbce064d5e0",
+          "sha256": "00bbdf32c1225b13de5fab366e4233a3e823eb42edcb163fc88699b74cff0879",
           "size": 16901498
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "672518f06844fc059b828c4ef0f30693fe44542dd80790e8959b47fd16592ac1",
+          "sha256": "571e4d9e6b993de27080e0081849b085d8272978d04faa098508603e185525bd",
           "size": 693
         }
       ],
       "changes": [
-        "1.4.2: sửa VFX Ấn kích hoạt trực tiếp khi bấm Vạn Thú Hồi Xuân Lệnh."
+        {
+          "v": "1.4.3",
+          "notes": [
+            "Sửa SHA-256 manifest khớp từng file, cài/cập nhật được.",
+            "VFX Họa Cảnh bắt chiêu Ấn/kỳ lân bằng sự kiện afterSkill chính thức.",
+            "Avatar kỳ lân mọi cấp/hóa hình và icon trứng đăng ký lại định kỳ, chân dung chuẩn 384x480.",
+            "Ngự lực kỳ lân trần 29 từ cấp 2, đồng bộ tiến hóa mỗi 0,4 giây và ngay khi đột phá/vào trận."
+          ]
+        },
+        {
+          "v": "1.4.2",
+          "notes": [
+            "sửa VFX Ấn kích hoạt trực tiếp khi bấm Vạn Thú Hồi Xuân Lệnh."
+          ]
+        }
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX chiêu: Thiên Hạ Họa Cảnh (Community)"
     },
