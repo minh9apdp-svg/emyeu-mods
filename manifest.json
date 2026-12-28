@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:45+07",
+  "updated": "2026-12-28T15:47+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -602,6 +602,248 @@
       ],
       "changes": [
         "Bản đầu: panel chỉnh cảnh giới/tiểu cảnh giới để test."
+      ]
+    },
+    {
+      "id": "tien_dao_hoa_canh",
+      "name": "Thiên Hạ Họa Cảnh",
+      "version": "1.2.10",
+      "desc": "Giao diện thủy mặc và hiệu ứng chiến đấu.",
+      "rules": false,
+      "files": [
+        {
+          "path": "mods/tien_dao_hoa_canh/ADAPTIVE-1.2.5.txt",
+          "pack": "ADAPTIVE-1.2.5.txt",
+          "sha256": "9d9c28edff9a4bab575fa2204b1e188f11bd03c6ec5150cee0adbd91a2e7d943"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/BEAST-2.6.0.txt",
+          "pack": "BEAST-2.6.0.txt",
+          "sha256": "460fc134ce6ce427aac59843a3ea7f1fe97d0d865a62d0666848db420e4b722b"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/BODY-2.3.0.txt",
+          "pack": "BODY-2.3.0.txt",
+          "sha256": "5acf2239db9086162222951e88194379b7d3f14059281b9d88a04927f604ff0c"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/CORPSE-2.2.0.txt",
+          "pack": "CORPSE-2.2.0.txt",
+          "sha256": "6c9122a013aed8f56854094fd4b477b592d243a6e7226ac01522fd81d1a70171"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/DEMON-2.0.0.txt",
+          "pack": "DEMON-2.0.0.txt",
+          "sha256": "4c86c0cb4b18b9691812a421defe41a7eb84ef97089e9ba0343034f69f381fe9"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/EARTH-1.6.0.txt",
+          "pack": "EARTH-1.6.0.txt",
+          "sha256": "f6307340752b7b44e3de5a6ca2370e21f2aec152e5e052a4cfad17265bfd8d58"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/FIRE-1.5.1.txt",
+          "pack": "FIRE-1.5.1.txt",
+          "sha256": "bfab09128a456cf20cdd08f65863a9682caef5899760bee9a9bfd14e22940e32"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/GHOST-2.1.0.txt",
+          "pack": "GHOST-2.1.0.txt",
+          "sha256": "bd1174f03629e4448c14b40f6c2b591354ea8ef9204f5132e2e452caa7bd101b"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/GU-2.5.0.txt",
+          "pack": "GU-2.5.0.txt",
+          "sha256": "9dae231f2f107aa113fb250329a98f3206b98f0c3bbaf9371a339fba52c30db7"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/HOP-HOAN-2.8.0.txt",
+          "pack": "HOP-HOAN-2.8.0.txt",
+          "sha256": "d02fc3a664c91d2eb247f41011cb53c75e376690ad35682aacd9156a600e1093"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ICE-1.9.0.txt",
+          "pack": "ICE-1.9.0.txt",
+          "sha256": "678e8d788c1c14dbce7dc34d6b2d686ea4c4d0c2ce593f2843c2fc92c87f55e4"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/KIM-VFX.txt",
+          "pack": "KIM-VFX.txt",
+          "sha256": "815a71bd2d0cbc9fe12537d25e11808150b8c4f67f2badfea503f85f777827bd"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/MOC-1.3.0.txt",
+          "pack": "MOC-1.3.0.txt",
+          "sha256": "57b4e38a22735343564a0eac9830682026d05469e98a65e2cd874fb28ac93a4d"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/OPTIMIZATION-1.1.22.txt",
+          "pack": "OPTIMIZATION-1.1.22.txt",
+          "sha256": "e27dfb3cab52187e55f196fd2e297ed93938d212a8d385a4ebe907a6d2128113"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/README.txt",
+          "pack": "README.txt",
+          "sha256": "ab61c370e71f35a70f9af7f2f02f887eb6c3bbc37b6009660396080d54c134e2"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/REALM-2.8.1.txt",
+          "pack": "REALM-2.8.1.txt",
+          "sha256": "0dcb9b3984208649b4e38237f926c3d1221e7b850d7126d716cf47fcacc3c38f"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/SWORD-1.2.3.txt",
+          "pack": "SWORD-1.2.3.txt",
+          "sha256": "f9f737ed7bcdd0a51cea12275a413c8e3bb4768951e0cbd3f0743c69de8da942"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/SWORD-1.2.4.txt",
+          "pack": "SWORD-1.2.4.txt",
+          "sha256": "aef9bec5181ffc64a6f22d1025c0655b4ebb63978a846b024dde208b40d2a824"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/SWORD-VFX.txt",
+          "pack": "SWORD-VFX.txt",
+          "sha256": "79b5a015b39cdd88f9e3e25d4b2c104d015a410b6222ce6d88b995e0e636c5ce"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/TALISMAN-2.4.0.txt",
+          "pack": "TALISMAN-2.4.0.txt",
+          "sha256": "14377fd1d909990dd66ab5ca7614bacd3b690e3e42b3e09a0e0804b2156d4fc8"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/THUNDER-1.8.0.txt",
+          "pack": "THUNDER-1.8.0.txt",
+          "sha256": "78d7b1c0608eab4a045df62a124df5cc4721bc40a64983e3702bea6fba38972d"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/VFX-2.0.txt",
+          "pack": "VFX-2.0.txt",
+          "sha256": "e39673447e2b3281597342120ead61ece9ef8396da96a421ba8f8a442d1d986b"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/VFX-2.9.0.txt",
+          "pack": "VFX-2.9.0.txt",
+          "sha256": "0b25a5768c4c3ce6c924afd435551fd448c61b1eec3f9d354b514401b8204b28"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/VFX-FIX.txt",
+          "pack": "VFX-FIX.txt",
+          "sha256": "bc4756711145d1a12cd654a0fb718d32d304ceb8f4181d587c077dfca1030779"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/WIND-1.7.0.txt",
+          "pack": "WIND-1.7.0.txt",
+          "sha256": "82363d9abed0417faac3ebd7a0dafa2a4fff1ae6304a56b0a28aab61656f774e"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/main.js",
+          "pack": "main.js",
+          "sha256": "f4a113447dfd11415cfacafab3f361fa771dc93c2217db1106677413e273ed35",
+          "parts": [
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part00",
+              "sha256": "f3c32f7dc83aa81ea9010bd15d37de524660e53470ca427ece7b45fe9df9c2c4"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part01",
+              "sha256": "23ced680baf7eca86a8ed5416103b20d6a50eb2633e4b5bc409c8eac28788aab"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part02",
+              "sha256": "f45a506819d9d40e8981df026f067de2bd1f06457c34385b2ac01905ecd0d564"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part03",
+              "sha256": "a2894ea69f3af3ec7bd84437e2422fed2b9d5e9eee5226e2f2d6c5135c8dccd8"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part04",
+              "sha256": "8bb6ab1e57649ce9954a364efc39f398099b608df1cb409804e8dfd805e5243c"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part05",
+              "sha256": "72ed4fdc0862098943640599d798bcd32e9e0c51b7695bfcb12a6d88ab9b6a96"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/main.js.part06",
+              "sha256": "18b66db14914ea1ec74956fc2ff19b017a5653627346cd096d6973f99f7acfb4"
+            }
+          ]
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "cb30a8a56e43c747ac532e73cba9a28db5b4b2a018d477f95e1b5080681511a9"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/dragon-frame.webp",
+          "pack": "ui/dragon-frame.webp",
+          "sha256": "a9a4fb9c75ca90671295706c0a3b5f1b7b8c40f9ce46b3d8c72a24e676a396d1"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/fx-ma.svg",
+          "pack": "ui/fx-ma.svg",
+          "sha256": "48cc4e8026322f1c0201001c27895c47d6779968e837fe6319bda4fadfef64b7"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/fx-quy.svg",
+          "pack": "ui/fx-quy.svg",
+          "sha256": "ff762a4cc8c24447d7f0c44ff70772b175733fc75ad5b4e608532d806fa7fe7d"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/fx-thi.svg",
+          "pack": "ui/fx-thi.svg",
+          "sha256": "0c9b0a751c30b8bd01ad05a0bf92bf40ca81fabba66931e83695c14866289dc6"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/khung.png",
+          "pack": "ui/khung.png",
+          "sha256": "a5ba99f02adb63c96f58de29b528ae86ed3dc0b05edc7f5dd6c4327afd4a7a7b"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/legacy-preview-assets.json",
+          "pack": "ui/legacy-preview-assets.json",
+          "sha256": "68c759b0d8740df752ea78c6b2f0ec439cce7924222029cdd855853d6ca6a0c9",
+          "parts": [
+            {
+              "path": "mods/tien_dao_hoa_canh/ui/legacy-preview-assets.json.part00",
+              "sha256": "b486528bc4ce89eb0c6aa05453e0ab6f1bf0a990ee70c8a72648049c0db47cac"
+            },
+            {
+              "path": "mods/tien_dao_hoa_canh/ui/legacy-preview-assets.json.part01",
+              "sha256": "d5e5ee96af584d7ec8730375cb2c9362b0c7e44f65681f06b415a900eb6c0a8c"
+            }
+          ]
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/moc-mapping.json",
+          "pack": "ui/moc-mapping.json",
+          "sha256": "e555a7a3604e56f757508c88d401557411dc55f6e550aea37742a321f7be137a"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/portrait.webp",
+          "pack": "ui/portrait.webp",
+          "sha256": "26130586de6497d08a66ffb905bf60916588dc50bb00eef51e4a4d8d23c310a7"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/sword-mapping.json",
+          "pack": "ui/sword-mapping.json",
+          "sha256": "8da267057c8fe73ccc950f1fdf6bde89e73b685be01c952c11a20811e840e74d"
+        },
+        {
+          "path": "mods/tien_dao_hoa_canh/ui/skill-kim/mapping.json",
+          "pack": "ui/skill-kim/mapping.json",
+          "sha256": "1d358c8fd429c3645b62caf2d8794ea7941afdfad5084fc8621a08bb2879c389"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.2.10",
+          "notes": [
+            "Thêm vào Emyeu Hub từ bản Ninh gửi."
+          ]
+        }
       ]
     }
   ]
