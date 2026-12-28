@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:19+07:00",
+  "updated": "2026-12-28T15:23+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -498,12 +498,12 @@
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_hoa_hinh.webp",
           "pack": "img/ky_lan/chan_dung_hoa_hinh.webp",
-          "sha256": "a778490be5ffb6337cf0881dd53456b82c662d6a3c809dd554f2ff7940657c1f"
+          "sha256": "6db2e4b786eeab08f056196dc55545389a2c13935419c495e373c5f371680938"
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/hoa_hinh.webp",
           "pack": "img/ky_lan/hoa_hinh.webp",
-          "sha256": "0a46cc02fb487ac06da9dda5e510ccf11006a61f467e33028a5d5428045abef1"
+          "sha256": "fbd168f26536de41949880b57126d14d9eab30f1cb1d1738ff8f053389b5db61"
         },
         {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
@@ -528,17 +528,18 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "cf804143f36ff5ab8302cc33d940c98ab5556cc7ff0e051b2c59121073997860"
+          "sha256": "5aedfc9114243383cbd3bb8c952a4b8307a115025640c14bd1315712cff5109a"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "91204e3b344bdacd1c53039859ccb31c99c0638103a9066dd2b29beee59bb41d"
+          "sha256": "11872b0054ffb9a26d704ffac0ef0cf62a73fd05821d83167896e118b7479aad"
         }
       ],
       "changes": [
-        "Kỳ lân cấp 6 Hóa Thần thêm cơ chế hóa hình người, nút chuyển hóa hình / nguyên hình trong panel, lưu theo save, chỉ đổi hình dạng.",
-        "Cutscene tiến hóa cấp 5 lên 6 kết thúc bằng hình hóa hình."
+        "Kỳ lân hóa hình thành nữ, căn giữa khung.",
+        "Cutscene tiến hóa cấp 5 lên 6 Hóa Thần hiện chữ trên tranh báo kỳ lân có thể hóa hình, hướng dẫn nút Hóa hình người trong panel.",
+        "Chỉ đổi hình dạng, chỉ số và chiêu giữ nguyên."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     }
