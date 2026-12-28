@@ -3,7 +3,7 @@
 # toc_do trần 0.3, khi_huyet trần 0.25, ho_the trần 0.18, phap_luc trần 0.1.
 # Bản cũ đã vượt trần chiêu (phi 2, uy 3, toc_do 0.8) nên giữ nguyên phần đó,
 # tăng thêm bị động trấn tông + net hộ đội theo khuôn pháp khí phẩm 7-8 gốc.
-- id: item.van_thu_ngu_an
+- id: item.tong_chu_di_tong_van_thu_ngu_an
   ten: Vạn Thú Ngự Ấn
   loai: phap_khi
   pham_cap: 8

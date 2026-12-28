@@ -33,7 +33,7 @@
   const MOD_ID = 'tong_chu_di_tong';
   const ORIGIN_SHORT = 'tong_chu_di_tong_tong_chu';
   const SECT_NAME = 'Vạn Thú Sơn Trang';
-  const ITEM_ID = 'item.van_thu_ngu_an';
+  const ITEM_ID = 'item.tong_chu_di_tong_van_thu_ngu_an'; // id đúng tiền tố mod; id cũ item.van_thu_ngu_an thuộc mod van_thu_ngu, không có mod đó thì overrides không có đích, Ấn thành vật thô
   const EGG_ID = 'item.tong_chu_di_tong_trung_an_tam_ky_lan';
   const MANUAL_ID = 'item.duong_thu_quyet'; // Dưỡng Thú Quyết gốc, phẩm 2, cảnh giới 0
   const PILL_ID = 'item.thong_than_dan'; // Thông Thần Đan gốc: thần thức +12 = ngự lực +3
@@ -1427,8 +1427,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.2',
-    overrides: [ITEM_ID],
+    version: '1.2.3',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1436,7 +1435,7 @@
       // (au/truong/dai/hoa) + ảnh khuôn địch, tranh ngọc bích sừng vàng
       // thay tranh mực đen mặc định của game.
       try {
-        tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/van_thu_ngu_an.webp'));
+        tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/tong_chu_di_tong_van_thu_ngu_an.webp'));
         tt.assets.set('item', 'item.tong_chu_di_tong_trung_an_tam_ky_lan', mod.assetUrl('img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp'));
         tt.assets.set('item', 'item.tong_chu_di_tong_trung_linh_mieu', mod.assetUrl('img/vat/tong_chu_di_tong_trung_linh_mieu.webp'));
         KY_LAN_TIERS.forEach((def, i) => {
@@ -1656,6 +1655,23 @@
         return 'khong_tick';
       });
 
+      // Kiếp cũ nhận Ấn id cũ (item.van_thu_ngu_an) có thể thành vật thô
+      // nếu không bật mod Vạn Thú Ngự Ấn riêng: cấp Ấn id mới đúng 1 lần.
+      mod.addAction('cap_an_moi', (ctx) => {
+        try {
+          const run = ctx && ctx.run;
+          if (run && run.nhanVat && run.nhanVat.xuatThan === ORIGIN_SHORT) {
+            run.flags = run.flags || {};
+            if (run.flags[FLAG_SEAL] && !run.flags.tong_chu_di_tong_an_v123) {
+              tt.core['kernel/effects'].applyEffects([{ add_item: ITEM_ID }], ctx);
+              run.flags.tong_chu_di_tong_an_v123 = 'player';
+              mod.log('Đã cấp Vạn Thú Ngự Ấn id mới cho tông chủ (sửa Ấn thô id cũ).');
+            }
+          }
+        } catch (e) { mod.log('cap_an_moi lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
+
       mod.addAction('nhan_trung', (ctx) => {
         try {
           tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
@@ -1844,7 +1860,7 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
-      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
@@ -1866,7 +1882,7 @@
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
+      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
