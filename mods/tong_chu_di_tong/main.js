@@ -1494,7 +1494,7 @@
       let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
       const d = document.createElement('div');
       const size = Math.min(window.innerWidth, window.innerHeight) * 0.72;
-      d.style.cssText = 'position:fixed;left:50%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:99990;pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;mix-blend-mode:screen;opacity:0.95';
+      d.style.cssText = 'position:fixed;left:50%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:99990;pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;opacity:1;filter:drop-shadow(0 0 18px rgba(255,190,60,.85))';
       document.body.appendChild(d);
       let frame = 0;
       const iv = setInterval(() => {
@@ -1520,14 +1520,14 @@
       }
     };
     new MutationObserver((muts) => {
-      for (const m of muts) for (const n of m.addedNodes) check(n.textContent || '');
-    }).observe(document.body, { childList: true, subtree: true });
+      for (const m of muts) { if (m.type==='characterData') check(m.target.textContent||''); for (const n of m.addedNodes) check(n.textContent || ''); }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.8',
+    version: '1.2.9',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
