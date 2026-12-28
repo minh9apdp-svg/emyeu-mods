@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -537,9 +537,7 @@
         }
       ],
       "changes": [
-        "Kỳ lân hóa hình thành nữ, căn giữa khung.",
-        "Cutscene tiến hóa cấp 5 lên 6 Hóa Thần hiện chữ trên tranh báo kỳ lân có thể hóa hình, hướng dẫn nút Hóa hình người trong panel.",
-        "Chỉ đổi hình dạng, chỉ số và chiêu giữ nguyên."
+        "Tách nền trong suốt alpha thật cả 6 cấp kỳ lân và hóa hình nữ, chân dung vuông 1024 rõ nét căn giữa, sửa mờ loang trong Ngự linh."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
