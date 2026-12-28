@@ -1477,7 +1477,8 @@
     else setTimeout(() => tryAdvanceStory(tt, false), 800);
   }
 
-  // ── VFX chiêu Ấn/kỳ lân: atlas Thiên Hạ Họa Cảnh (Community) ──
+  // ── VFX chiêu Ấn/kỳ lân: sprite động 12 khung atlas Thiên Hạ Họa Cảnh (Community) ──
+  // Chỉ phát sprite giữa trận: không chữ, không icon/hình kỳ lân overlay.
   const SKILL_VFX = [
     ['Vạn Thú Hồi Xuân Lệnh', ['beast_palm', 'moc_heal', 'body_guard']],
     ['Ấn Tâm Giác', ['beast_break']],
@@ -1489,46 +1490,71 @@
     ['Tường Thụy Nhân Đức', ['moc_heal']],
   ];
   const vfxLast = {};
+  let vfxArmedUntil = 0;
+  function cleanupSkillVfx() {
+    document.querySelectorAll('.tcdt-vfx').forEach((d) => { if (d.__tcdtTimer) clearTimeout(d.__tcdtTimer); d.remove(); });
+  }
   function playSkillVfx(mod, sheets, skill) {
-    try {
-      const run = storyTt && storyTt.state() && storyTt.state().run;
-      const human = run && kyLanHoaHinh(run) && kyLanTierOf(run) >= 5;
-      const tier = run ? Math.min(6, kyLanTierOf(run) + 1) : 6;
-      const img = document.createElement('img');
-      img.src = mod.assetUrl(human ? 'img/ky_lan/chan_dung_hoa_hinh.webp' : 'img/ky_lan/chan_dung_cap' + tier + '.webp');
-      img.style.cssText = 'position:fixed;left:16%;top:46%;height:min(52vh,520px);width:auto;transform:translate(-50%,-50%) scale(.82);z-index:99991;pointer-events:none;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(120,80,0,.45));transition:transform .55s ease-out,opacity .3s';
-      document.body.appendChild(img);
-      requestAnimationFrame(() => { img.style.transform = 'translate(38%,-50%) scale(1)'; });
-      setTimeout(() => { img.style.opacity = '0'; }, 950);
-      setTimeout(() => img.remove(), 1300);
-    } catch (e) {}
+    cleanupSkillVfx();
     const big = skill === 'Vạn Thú Hồi Xuân Lệnh' || skill === 'DỰNG DẬY';
-    const back = document.createElement('div');
-    back.style.cssText = 'position:fixed;left:50%;top:46%;width:min(92vmin,900px);height:min(92vmin,900px);transform:translate(-50%,-50%);z-index:99989;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,205,80,.42) 0%,rgba(90,160,90,.22) 42%,rgba(0,0,0,0) 70%)';
-    document.body.appendChild(back); setTimeout(() => back.remove(), 1750);
-    if (skill) { const t = document.createElement('div'); t.textContent = skill === 'DỰNG DẬY' ? 'DỰNG DẬY — THÁNH HUYẾT KỲ LÂN' : skill.toUpperCase(); t.style.cssText = 'position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:99992;pointer-events:none;font:700 clamp(20px,4vw,42px) serif;letter-spacing:.12em;color:#ffe9a8;text-shadow:0 2px 14px #7a4d00,0 0 28px rgba(255,190,60,.9);white-space:nowrap'; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); }
     sheets.forEach((name, idx) => {
       let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
-      const d = document.createElement('div');
-      const size = Math.min(window.innerWidth, window.innerHeight) * (big ? 0.98 : 0.8);
-      const off = (idx - (sheets.length - 1) / 2) * 9;
-      d.style.cssText = 'position:fixed;left:' + (50 + off) + '%;top:' + (46 + (idx % 2 ? 4 : -3)) + '%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:' + (99990 + idx) + ';pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;opacity:1;filter:drop-shadow(0 0 22px rgba(255,190,60,.95)) saturate(1.25)';
-      setTimeout(() => document.body.appendChild(d), idx * 180);
-      let frame = 0;
-      const iv = setInterval(() => {
-        d.style.backgroundPosition = ((frame % 4) * 100 / 3) + '% ' + (Math.floor(frame / 4) * 50) + '%';
-        frame++;
-        if (frame >= 12) { clearInterval(iv); d.remove(); }
-      }, 115 + idx * 15);
+      const pre = new Image();
+      pre.onload = () => {
+        if (Date.now() > vfxArmedUntil + 4000) return;
+        const d = document.createElement('div'); d.className = 'tcdt-vfx';
+        const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * (big ? 0.92 : 0.78));
+        const off = (idx - (sheets.length - 1) / 2) * 8;
+        d.style.cssText = 'position:fixed;left:' + (50 + off) + '%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:' + (99990 + idx) + ';pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;background-position:0% 0%;opacity:1';
+        document.body.appendChild(d);
+        const t0 = performance.now() + idx * 160;
+        const step = (now) => {
+          if (!d.isConnected) return;
+          const frame = Math.floor((now - t0) / 90);
+          if (frame >= 12) { d.remove(); return; }
+          if (frame >= 0) d.style.backgroundPosition = ((frame % 4) * 100 / 3) + '% ' + (Math.floor(frame / 4) * 50) + '%';
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        d.__tcdtTimer = setTimeout(() => d.remove(), 2200 + idx * 160);
+      };
+      pre.src = url;
     });
   }
   function watchSkillVfx(mod) {
     if (window.__tongChuSkillVfx) return; window.__tongChuSkillVfx = true;
-    const check = (text) => {
-      if (!text || text.length > 4000) return;
-      if (/dựng dậy|dung_day|sống lại|hồi sinh/i.test(text)) { const now = Date.now(); if (now - (vfxLast['DỰNG DẬY'] || 0) >= 2500) { vfxLast['DỰNG DẬY'] = now; playSkillVfx(mod, ['beast_break', 'moc_heal', 'body_guard'], 'DỰNG DẬY'); try { mod.log('VFX Họa Cảnh: DỰNG DẬY'); } catch (e) {} } return; }
+    cleanupSkillVfx();
+    // Nạp trước atlas để khung đầu không trễ/mất.
+    for (const n of ['beast_break','beast_guard','beast_palm','beast_qi','body_guard','earth_guard','moc_heal']) {
+      try { const i = new Image(); i.src = mod.assetUrl('img/vfx/' + n + '.webp'); } catch (e) {}
+    }
+    // Chỉ "mở khóa" VFX sau khi bấm chiêu Ấn hoặc Kết lượt trong trận,
+    // tránh observer bắt tên chiêu trên nút/tooltip/log cũ ngoài trận.
+    document.addEventListener('click', (ev) => {
+      const t = (ev.target && ev.target.textContent) || '';
+      if (t.includes('Kết lượt')) { vfxArmedUntil = Date.now() + 9000; return; }
       for (const [skill, sheets] of SKILL_VFX) {
-        if (text.includes(skill)) {
+        if (skill === 'Vạn Thú Hồi Xuân Lệnh' && t.includes(skill)) {
+          vfxArmedUntil = Date.now() + 9000;
+          const now = Date.now();
+          if (now - (vfxLast[skill] || 0) >= 1800) { vfxLast[skill] = now; setTimeout(() => playSkillVfx(mod, sheets, skill), 200); try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {} }
+          return;
+        }
+      }
+    }, true);
+    const check = (node) => {
+      if (!node || Date.now() > vfxArmedUntil) return;
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      if (!el || el.closest('.tcdt-vfx') || el.closest('button,[role="button"]')) return;
+      const text = node.textContent || '';
+      if (!text || text.length > 300) return;
+      if (/dựng dậy|sống lại|hồi sinh/i.test(text)) {
+        const now = Date.now();
+        if (now - (vfxLast['DỰNG DẬY'] || 0) >= 2500) { vfxLast['DỰNG DẬY'] = now; playSkillVfx(mod, ['beast_break', 'moc_heal', 'body_guard'], 'DỰNG DẬY'); try { mod.log('VFX Họa Cảnh: DỰNG DẬY'); } catch (e) {} }
+        return;
+      }
+      for (const [skill, sheets] of SKILL_VFX) {
+        if (skill !== 'Vạn Thú Hồi Xuân Lệnh' && text.includes(skill)) {
           const now = Date.now();
           if (now - (vfxLast[skill] || 0) < 1800) return;
           vfxLast[skill] = now;
@@ -1539,14 +1565,14 @@
       }
     };
     new MutationObserver((muts) => {
-      for (const m of muts) { if (m.type==='characterData') check(m.target.textContent||''); for (const n of m.addedNodes) check(n.textContent || ''); }
+      for (const m of muts) { if (m.type === 'characterData') check(m.target); for (const n of m.addedNodes) check(n); }
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.4.0',
+    version: '1.4.1',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -2020,7 +2046,7 @@
         }
       });
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
-      tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
+      tt.on('combatEnd', () => { cleanupSkillVfx(); vfxArmedUntil = 0; trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
       tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 600));
