@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -619,9 +619,7 @@
         }
       ],
       "changes": [
-        "Fix VFX sprite dong 12 khung giua tran, bo overlay chu/icon dong",
-        "Don VFX sau tran, chong bat log cu ngoai tran",
-        "Chan dung ky lan ro net nen trong suot"
+        "1.4.2: sửa VFX Ấn kích hoạt trực tiếp khi bấm Vạn Thú Hồi Xuân Lệnh."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX chiêu: Thiên Hạ Họa Cảnh (Community)"
     },
