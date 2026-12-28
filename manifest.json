@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.8",
+      "version": "1.2.9",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -608,17 +608,23 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "f98e50febacd65a2cb4834e3e620621166efe948be87869ea27b8b97eb967d96",
-          "size": 16898666
+          "sha256": "570ec138b660f51a08761f5ab1fbf3f3622bcd762365442d2c398242c01280c7",
+          "size": 16898779
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "e05b8c40415363fd04f1f32e791c26129fab793f7baaa3cac66d609ea42d4bd1",
+          "sha256": "d3362f5ee7066fd6432d79f01ac740f7058a8b711b2f3c4ebd3cb8b5cbe6ee60",
           "size": 693
         }
       ],
       "changes": [
+        {
+          "version": "1.2.9",
+          "notes": [
+            "Sửa VFX chiêu Ấn/kỳ lân không hiện khi không bật Thiên Hạ Họa Cảnh: bỏ blend screen bị rửa trắng trên nền sáng, observer bắt cả text nhật ký trận thay đổi."
+          ]
+        },
         "1.2.8: VFX Thiên Hạ Họa Cảnh (Community) cho chiêu Ấn Vạn Thú Hồi Xuân Lệnh và chiêu kỳ lân Ấn Tâm/Tường Thụy/hộ thể/triều bái/trấn áp, chỉ hình ảnh không đổi chỉ số."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX chiêu: Thiên Hạ Họa Cảnh (Community)"
