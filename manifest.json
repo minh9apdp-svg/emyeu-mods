@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:51:45+07:00",
+  "updated": "2026-12-28T17:10:58+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,8 +331,8 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.8",
-      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
+      "version": "1.4.9",
+      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
         {
@@ -368,7 +368,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "bdf577c404727270b1f87fef61fa9a104144ed6156e95266c59bbda648217fe6"
+          "sha256": "80b2d3ed6fbfded3a2e3f13190f76011ed757a963d79613124cc58a4fc0f0f2e"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -528,15 +528,16 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "9bb8352e75e78aa214a23e5f69b2fa9151e9571c7ec7d37efa56dc192f709089"
+          "sha256": "8264e19265fc05ee7f051a7f4260ff552355bdb623573fd699bb9c8254f42b20"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "b1674d0df5b447a9f3b56741846b29c4e8ee4e3ddbf6cda70d30e713efbce2e8"
+          "sha256": "6f6f95da594f8f15b87b8319cc6f5166744f04d5c563803010c9665c8970a036"
         }
       ],
       "changes": [
+        "Ấn +200 ngự lực (thần thức +806), bỏ Thông Thần Đan, mỗi kiếp chỉ 1 Ấn. Giữ nguyên ruột 1.2.7.",
         "Khôi phục nguyên gốc bản 1.2.7 (đặt số 1.4.8 để hub tự cập nhật)."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
