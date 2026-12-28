@@ -1,0 +1,1 @@
+5 GIF user supplied, 12 frames each, 256px WebP atlas embedded only. 68 IDs matched by sword naming. No elemental tint yet. Android not tested.

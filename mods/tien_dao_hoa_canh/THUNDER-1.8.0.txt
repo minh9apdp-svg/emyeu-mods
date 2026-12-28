@@ -1,0 +1,2 @@
+5 original generated GIFs, 12 frames each. Visual only.
+{"thunder_storm": 11, "thunder_bind": 11, "thunder_blade": 18, "thunder_guard": 2}

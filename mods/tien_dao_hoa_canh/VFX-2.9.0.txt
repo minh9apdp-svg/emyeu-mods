@@ -1,0 +1,1 @@
+Rà soát 1047 định nghĩa; 6 sửa vai trò theo dữ liệu kind và tên atlas. Hỗ trợ neo mục tiêu thực tế. Tụ lực và dư âm theo tải. Không đổi gameplay/save. Chưa test trong game.

@@ -1,0 +1,1 @@
+5 atlas WebP, 12 frame/atlas, 320px/cell. afterSkill; không chạy tốc chiến. 186 ID gồm 2 hồi phục chưa gán. Chưa kiểm thử game Android.

@@ -1,0 +1,1 @@
+VFX Adaptive: đo khoảng cách afterSkill và thời gian requestAnimationFrame trong lúc vẽ. Không đọc được hệ số auto trực tiếp từ API mẫu. 4 mức tải: thời lượng 100/78/58/40%, giới hạn job 18/12/8/5; giảm tàn ảnh, tụ lực, dư âm và số lần vẽ liên kích. Có thể bỏ hiệu ứng cũ khi quá tải; không bỏ chiêu thật. Không thay đổi sprite, save, gameplay. Chưa thử Android.

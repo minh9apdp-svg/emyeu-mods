@@ -1,0 +1,2 @@
+5 original generated GIFs, 12 frames each. Visual only.
+{"ice_blade": 19, "ice_guard": 4, "ice_bind": 9, "ice_heal": 1, "ice_storm": 9}

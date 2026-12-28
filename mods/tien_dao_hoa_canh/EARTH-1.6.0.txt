@@ -1,0 +1,2 @@
+5 original generated GIFs, 12 frames each. Visual only.
+{"earth_guard": 24, "earth_bind": 21, "earth_mountain": 16, "earth_dragon": 38, "earth_heal": 8}

@@ -1,0 +1,1 @@
+VFX 2.0: 5 atlas gốc; tụ lực, đường thẳng/đường cong/tam liên kích, thiên giáng, va chạm và dư âm. Phân loại theo tên/ID chỉ là quy tắc mỹ thuật, không phản ánh số hit thực. Phòng thử và trận thật dùng chung kimJob/kimPaint. afterSkill phát sau xử lý chiêu. Không thay đổi gameplay/save. Chưa thử Android.

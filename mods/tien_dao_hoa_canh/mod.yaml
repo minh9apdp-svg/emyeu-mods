@@ -1,0 +1,8 @@
+id: tien_dao_hoa_canh
+name: Thiên Hạ Họa Cảnh
+version: 1.2.10
+api_version: 1
+author: Community
+description: Giao diện thủy mặc và hiệu ứng chiến đấu.
+script: main.js
+

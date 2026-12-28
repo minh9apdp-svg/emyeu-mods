@@ -1,0 +1,6 @@
+Luân Kiếm Sát Trận: 5 ID tấn công, xoay tại mục tiêu. Giữ nguyên sprite và gameplay.
+item.tru_tien_tran_do
+item.tran_ai_kiem_tran
+item.tam_hoi_chung_kiem
+item.vinh_trieu_kiem
+chieu.kiem_khi_tung_hoanh

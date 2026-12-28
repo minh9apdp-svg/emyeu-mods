@@ -1,0 +1,1 @@
+Phân tầng VFX theo cảnh giới người thi triển. Thiếu dữ liệu: Kim Đan (100%). Adaptive giới hạn kích thước ở tải cao. Phòng thử có chọn cảnh giới. Không đổi gameplay/save.

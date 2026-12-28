@@ -1,0 +1,2 @@
+5 original generated GIFs, 12 frames each. Visual only.
+{"wind_blade": 21, "wind_storm": 15, "wind_guard": 5, "wind_heal": 2, "wind_bind": 10}
