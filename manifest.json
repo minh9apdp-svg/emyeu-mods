@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:51+07:00",
+  "updated": "2026-12-28T15:20+07",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -368,7 +368,7 @@
         {
           "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
           "pack": "content/items/van_thu_ngu.yaml",
-          "sha256": "5b59b392455201cd1a9bdcbcb5ef8e8fc26614d6a979202eb7ca15dad130def6"
+          "sha256": "bdf577c404727270b1f87fef61fa9a104144ed6156e95266c59bbda648217fe6"
         },
         {
           "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
@@ -506,6 +506,11 @@
           "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
         },
         {
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_van_thu_ngu_an.webp",
+          "pack": "img/vat/tong_chu_di_tong_van_thu_ngu_an.webp",
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
+        },
+        {
           "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
           "pack": "img/vat/van_thu_ngu_an.webp",
           "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
@@ -513,66 +518,25 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "91b3d2d909327f3f27de0cb8bfb28208717612045978e029ca87cfb2b20f5fc9"
+          "sha256": "3c3f724b987d2493a1a0849eb779fad9c033d95f88dd9dd2c48dd853edd344fb"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "8b576473ef06e237b4b79329acda00e63d9a5e3b850e3efc175c28c688d641ea"
+          "sha256": "6b1554b92fea730f2d55c42e50e3a722e16d8015edcc6bcd06cc5052af12b0a0"
         }
       ],
       "changes": [
         {
+          "v": "1.2.3",
+          "notes": [
+            "Sửa Ấn thành vật thô khi không bật mod Vạn Thú Ngự Ấn riêng: Ấn đổi id đúng tiền tố mod, kiếp cũ được cấp Ấn mới 1 lần. Tắt mod Vạn Thú Ngự Ấn riêng để tránh trùng Ấn."
+          ]
+        },
+        {
           "v": "1.2.2",
           "notes": [
-            "Khôi phục về ruột bản 1.1.0 theo yêu cầu: bỏ kỳ lân động 1.2.x, giữ cutscene mở đầu lồng tiếng và cutscene tiến hóa kiểu Pokemon.",
-            "Sửa lỗi YAML dòng author của 1.1.0, đăng ký rõ icon Vạn Thú Ngự Ấn và trứng để túi đồ tải được hình.",
-            "Đối chiếu tương thích game 0.3.5n (bảng CSV mới nhất): mọi id tham chiếu khớp, game_version cập nhật 0.3.5n."
-          ]
-        },
-        {
-          "v": "1.2.1",
-          "notes": [
-            "Video kỳ lân động 6 cấp đổi sang WebM alpha nền trong suốt thật, hết khung đen trong panel, ngự linh và trận chiến.",
-            "Sửa khung video bị thu nhỏ/cắt mép trong trận và thẻ ngự linh: hiển thị trọn kỳ lân, căn giữa đội hình.",
-            "Đăng ký rõ icon Vạn Thú Ngự Ấn và trứng kỳ lân để túi đồ tải được hình. Đối chiếu bảng game 0.3.5n."
-          ]
-        },
-        {
-          "v": "1.2.0",
-          "notes": [
-            "Ấn Tâm Kỳ Lân động đủ 6 cấp kiểu A bỏ aura: trận pháp dưới chân thang ngọc tới vàng càng cấp cao càng hoành tráng, đuôi/chân/đầu chuyển động nhẹ không bóng mờ.",
-            "Chân dung ngự linh 6 cấp vẽ lại trắng ngọc sừng vàng khác biệt từng cấp; phần ngự linh, trận chiến và panel mod hiện kỳ lân động loop theo cấp hiện tại.",
-            "Video động nhúng thẳng trong main.js để load chắc chắn; cutscene mở đầu, tiến hóa và cốt truyện giữ nguyên."
-          ]
-        },
-        {
-          "v": "1.1.1",
-          "notes": [
-            "Sửa lỗi YAML dòng author."
-          ]
-        },
-        {
-          "v": "1.1.0",
-          "notes": [
-            "Cutscene tiến hóa Ấn Tâm Kỳ Lân làm lại kiểu Pokemon cho đủ 5 lần tiến hóa cấp 1→2 tới 5→6: phát sáng trắng, nhấp nháy hình cũ/mới nhanh dần, pháp trận Ấn Tâm, hào quang thánh huyết bùng nổ, không thuyết minh.",
-            "Video tiến hóa nhúng thẳng trong main.js như cutscene mở đầu để load chắc chắn; bỏ qua được, không chiếu trùng, video lỗi thì dự phòng tranh cấp mới."
-          ]
-        },
-        {
-          "v": "1.0.1",
-          "notes": [
-            "Tiếng hò hét war trong cutscene mở đầu giảm còn một nửa nữa so với 1.0.0 (một phần tư mức ban đầu); kiếm sắt, mưa, lửa giữ nguyên, thuyết minh và thoại lão tông chủ vẫn rõ."
-          ]
-        },
-        {
-          "v": "1.0.0",
-          "notes": [
-            "Bản 1.0.0 chính thức đầu tiên: toàn bộ tính năng hiện có của Tông chủ di tông trong một bản hoàn chỉnh.",
-            "Xuất thân Tông chủ di tông không người nhà, công tắc đảm bảo nhận xuất thân; Vạn Thú Sơn Trang phái ngự thú lập mới mỗi kiếp, chết là tan theo chủ.",
-            "Bảo vật cá nhân: Vạn Thú Ngự Ấn, trứng Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy sống lại 1 lần; kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực từ Phàm Nhân.",
-            "Cốt truyện Di tông phục hưng: cutscene video lồng tiếng trầm buồn, thoại lão tông chủ già khàn, sound nền trận đánh; đệ tử nữ 12 tuổi thiên linh căn; kẻ diệt tông Hóa Thần sơ kỳ, quyết chiến sinh tử thắng đạo tâm +30, thua vào luân hồi.",
-            "Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật, khóa Tỉ thí, nên sao lưu save trước khi cài."
+            "Khôi phục ruột 1.1.0, sửa YAML, hợp game 0.3.5n."
           ]
         }
       ],
