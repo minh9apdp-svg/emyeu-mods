@@ -14,7 +14,7 @@
   const GITHUB_BRANCH = 'main';
 
   const HUB_ID = 'emyeu_hub';
-  const HUB_VERSION = '1.0.7';
+  const HUB_VERSION = '1.0.8';
   const DB_NAME = 'tu-tien-mods';
   const STORE = 'mods';
   const LS_SRC = 'emyeu_hub:source';
@@ -259,25 +259,38 @@
 
   // ── giao diện ──────────────────────────────────────────────────────────────
   const CSS = `
-.eh{font:14px/1.45 system-ui,sans-serif;color:inherit}
-.eh h3{margin:.2em 0 .4em;font-size:16px}
+.eh{font:14px/1.45 system-ui,sans-serif;color:#fef3c7;position:relative;overflow:hidden;box-sizing:border-box;max-width:100%;padding:16px 12px 12px;border:2px solid #d4af37;border-radius:14px;background:radial-gradient(ellipse 90px 26px at 12% 6%,rgba(254,243,199,.10) 0 55%,transparent 70%),radial-gradient(ellipse 120px 30px at 86% 14%,rgba(254,243,199,.08) 0 55%,transparent 70%),radial-gradient(ellipse 100px 28px at 70% 92%,rgba(212,175,55,.10) 0 55%,transparent 70%),radial-gradient(ellipse 80px 24px at 8% 84%,rgba(254,243,199,.07) 0 55%,transparent 70%),linear-gradient(160deg,#0d3b2e,#14532d);box-shadow:inset 0 0 0 1px rgba(212,175,55,.35),inset 0 0 34px rgba(0,0,0,.45)}
+.eh::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#d4af37 0 9px,transparent 9px 13px,rgba(212,175,55,.55) 13px 22px,transparent 22px 26px),repeating-linear-gradient(90deg,transparent 0 4px,rgba(212,175,55,.8) 4px 6px,transparent 6px 17px,rgba(212,175,55,.8) 17px 19px,transparent 19px 26px);opacity:.9}
+.eh h3{margin:.25em 0 .45em;font-size:17px;text-align:center;color:#f5d76e;letter-spacing:.06em}
+.eh h3::before{content:"¾6 ¨0¨0 ";color:#d4af37;font-size:13px;vertical-align:2px}
+.eh h3::after{content:" ¨0¨0 ¾6";color:#d4af37;font-size:13px;vertical-align:2px}
 .eh .bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.eh button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.eh button.main{background:#7a4fa3;border-color:#7a4fa3;color:#fff}
-.eh button:disabled{opacity:.5;cursor:default}
-.eh .card{border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:8px 10px;margin:6px 0}
+.eh button{font:inherit;padding:5px 11px;border-radius:8px;border:1px solid rgba(212,175,55,.75);background:rgba(13,59,46,.55);color:#fef3c7;cursor:pointer}
+.eh button:hover:not(:disabled){border-color:#d4af37;background:rgba(212,175,55,.18)}
+.eh button.main{background:linear-gradient(180deg,#e8c766,#d4af37);border-color:#d4af37;color:#0d3b2e;font-weight:700}
+.eh button.main:hover:not(:disabled){background:linear-gradient(180deg,#f5d76e,#e0bc4a)}
+.eh button:disabled{opacity:.45;cursor:default}
+.eh .card{position:relative;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 11px;margin:7px 0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(254,243,199,.05)}
+.eh .card:hover{border-color:rgba(212,175,55,.9)}
+.eh .card::before{content:"¾6";position:absolute;top:2px;right:7px;color:#d4af37;opacity:.55;font-size:11px;pointer-events:none}
+.eh .card::after{content:"¾6";position:absolute;bottom:2px;left:7px;color:#d4af37;opacity:.4;font-size:11px;pointer-events:none}
 .eh .head{display:flex;gap:8px;align-items:flex-start}
-.eh .name{font-weight:700}
-.eh .tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;border:1px solid currentColor;margin-left:4px;opacity:.85}
-.eh .new{color:#2b6cb0}.eh .up{color:#c05621}.eh .ok{color:#2e7d4f}.eh .rules{color:#b7791f}
-.eh .desc{font-size:13px;opacity:.85;margin:3px 0;overflow-wrap:anywhere}
-.eh .credit{font-size:12px;line-height:1.4;opacity:.68;margin:2px 0;overflow-wrap:anywhere}
+.eh .name{font-weight:700;color:#fff7dd}
+.eh .ver{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:9px;background:#d4af37;color:#0d3b2e;margin-left:2px}
+.eh .tag{display:inline-block;font-size:12px;font-weight:600;padding:0 8px;border-radius:10px;border:1px solid currentColor;margin-left:4px}
+.eh .new{background:#b45309;border-color:#f59e0b;color:#fff7dd}
+.eh .up{background:#b91c1c;border-color:#f87171;color:#fff7dd}
+.eh .ok{background:#0f766e;border-color:#2dd4bf;color:#ecfdf5}
+.eh .rules{background:rgba(212,175,55,.22);border-color:#d4af37;color:#f5d76e}
+.eh .desc{font-size:13px;opacity:.92;margin:3px 0;overflow-wrap:anywhere}
+.eh .credit{font-size:12px;line-height:1.4;opacity:.75;margin:2px 0;overflow-wrap:anywhere}
 .eh .changes{font-size:13px;margin:4px 0 0 4px}
-.eh .changes b{display:block;margin-top:4px}
+.eh .changes b{display:block;margin-top:4px;color:#f5d76e}
 .eh .changes ul{margin:2px 0 4px 18px;padding:0}
-.eh .error{color:#c53030;margin:6px 0}
-.eh .note{margin:6px 0;padding:6px 8px;border-radius:6px;background:rgba(122,79,163,.12)}
-.eh input[type=text]{font:inherit;padding:4px 6px;box-sizing:border-box}
+.eh .error{color:#fca5a5;margin:6px 0}
+.eh .note{margin:6px 0;padding:7px 9px;border-radius:8px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.14)}
+.eh input[type=text]{font:inherit;padding:4px 6px;box-sizing:border-box;background:rgba(6,32,24,.75);color:#fef3c7;border:1px solid rgba(212,175,55,.6);border-radius:6px}
+.eh input[type=checkbox]{accent-color:#d4af37;width:16px;height:16px;flex:none;margin-top:2px}
 `;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -310,7 +323,7 @@
           : '<span style="width:13px;display:inline-block"></span>';
         const changes = entry.changes || [];
         html += '<div class="card"><div class="head">' + checkbox + '<div style="flex:1">'
-          + '<span class="name">' + esc(entry.name) + '</span> <span style="opacity:.7">' + esc(entry.version) + '</span>'
+          + '<span class="name">' + esc(entry.name) + '</span> <span class="ver">' + esc(entry.version) + '</span>'
           + '<span class="tag ' + status.kind + '">' + esc(status.text) + '</span>'
           + (entry.rules ? '<span class="tag rules">Đổi luật</span>' : '')
           + (isHub ? '<span class="tag">Hub</span>' : '')
@@ -411,9 +424,9 @@
           let iconUrl = '';
           try { iconUrl = mod.assetUrl('img/emyeu.webp'); } catch (e) { /* dùng chữ */ }
           btn.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99998;width:48px;height:48px;'
-            + 'border-radius:50%;border:2px solid #f2a7c3;background:#fff0f5 center/cover no-repeat;'
-            + 'color:#a34a6d;font:600 11px system-ui,sans-serif;cursor:grab;'
-            + 'box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0;touch-action:none;user-select:none';
+            + 'border-radius:50%;border:2px solid #d4af37;background:#0d3b2e center/cover no-repeat;'
+            + 'color:#fef3c7;font:600 11px system-ui,sans-serif;cursor:grab;'
+            + 'box-shadow:0 0 0 3px rgba(20,83,45,.55),0 0 14px rgba(212,175,55,.75),0 2px 8px rgba(0,0,0,.4);padding:0;touch-action:none;user-select:none';
           if (iconUrl) btn.style.backgroundImage = 'url("' + iconUrl + '")';
           else btn.textContent = 'Hub';
           try {
