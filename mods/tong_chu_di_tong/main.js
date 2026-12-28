@@ -1549,6 +1549,14 @@
         mod.patch('core/familiar/budget', 'ownerCost', (goc) => (owner, f) => capKyLan(f, goc(owner, f)));
         mod.patch('core/familiar/slots', 'familiarCostOf', (goc) => (nv, content, f) => capKyLan(f, goc(nv, content, f)));
       } catch (e) { mod.log('Patch ngự lực kỳ lân lỗi: ' + e.message); }
+      // Chặn kỳ lân bản mệnh spawn địch hoang dã: dia_hinh phải giữ cho
+      // validator, nên lọc khỏi pool săn yêu ở huntTargets.
+      try {
+        mod.patch('core/combat/hunt', 'huntTargets', (goc) => (ctx) => {
+          const list = goc(ctx) || [];
+          return list.filter((x) => x && !KY_LAN_TEMPLATES.has(x.id));
+        });
+      } catch (e) { mod.log('Patch chặn kỳ lân địch lỗi: ' + e.message); }
       mod.addEffect('tong_chu_di_tong_story', (value, ctx, effect, h) => applyStory(value || {}, ctx, h), {
         validate: (v) => (v && typeof v === 'object' ? undefined : 'cần object mốc cốt truyện'),
       });
@@ -1729,6 +1737,23 @@
         return 'khong_tick';
       });
 
+      // 1.4.7: save mất kỳ lân do content bị loại ở 1.4.5-1.4.6:
+      // cấp lại trứng đúng 1 lần nếu không còn kỳ lân trong kiếp.
+      mod.addAction('cap_lai_ky_lan', (ctx) => {
+        try {
+          const run = ctx && ctx.run;
+          if (run && run.nhanVat && run.nhanVat.xuatThan === ORIGIN_SHORT) {
+            run.flags = run.flags || {};
+            if (run.flags[FLAG_EGG] && !run.flags.tong_chu_di_tong_ky_lan_v147 && !findKyLan(run)) {
+              tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
+              run.flags.tong_chu_di_tong_ky_lan_v147 = 'player';
+              mod.log('Đã cấp lại Trứng Ấn Tâm Kỳ Lân (khôi phục kỳ lân mất do lỗi content).');
+            }
+          }
+        } catch (e) { mod.log('cap_lai_ky_lan lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
+
       mod.addAction('nhan_trung', (ctx) => {
         try {
           tt.core['kernel/effects'].applyEffects([{ add_item: EGG_ID }], ctx);
@@ -1896,7 +1921,7 @@
         tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/tong_chu_di_tong_van_thu_ngu_an.webp'));
         tt.assets.set('item', 'item.tong_chu_di_tong_trung_linh_mieu', mod.assetUrl('img/vat/tong_chu_di_tong_trung_linh_mieu.webp'));
       } catch (e) { mod.log('Đăng ký icon trứng lỗi: ' + e.message); }
-      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'cap_lai_ky_lan', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
@@ -1918,7 +1943,7 @@
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
+      tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'cap_lai_ky_lan', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
       tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');

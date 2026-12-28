@@ -1,5 +1,5 @@
 # Ấn Tâm Kỳ Lân bản mệnh — 6 cấp ứng cảnh giới chủ Phàm Nhân..Hóa Thần.
-# KHÔNG khai dia_hinh: kỳ lân bản mệnh không vào pool địch hoang dã/săn yêu.
+# dia_hinh bắt buộc cho validator; chặn spawn địch bằng patch huntTargets trong main.js.
 # Thánh huyết: máu/công thường 2,5x người chơi do main.js chuẩn hóa lúc dựng trận.
 - id: enemy.tong_chu_di_tong_an_tam_au_lan
   ten: Thánh Huyết Ấu Lân
@@ -8,6 +8,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 16
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   ho_the: 0.1
   he_so_suc: { khi_huyet: 1.5, sat_thuong: 1.5 }
@@ -26,6 +27,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 17
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   dac_tinh: [giap_da]
   ho_the: 0.14
@@ -45,6 +47,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_van_thu_trieu_bai, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 18
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   dac_tinh: [giap_da, phan_chan]
   ho_the: 0.18
@@ -64,6 +67,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_son_ha_tran_ap, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 18
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   dac_tinh: [giap_da, phan_chan]
   ho_the: 0.22
@@ -83,6 +87,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_an_tam_giac, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_son_ha_tran_ap, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 19
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   dac_tinh: [giap_da, phan_chan, hu_anh]
   ho_the: 0.26
@@ -102,6 +107,7 @@
   he: [moc, tho]
   chieu: [chieu.tong_chu_di_tong_ky_lan_vuong_an, chieu.tong_chu_di_tong_ngoc_lan_ho_the, chieu.tong_chu_di_tong_son_ha_tran_ap, chieu.tong_chu_di_tong_tuong_thuy_nhan_duc]
   than_phap: 20
+  dia_hinh: [rung_ram, son_mach]
   tag: [than_thu]
   dac_tinh: [giap_da, phan_chan, hu_anh]
   ho_the: 0.3
