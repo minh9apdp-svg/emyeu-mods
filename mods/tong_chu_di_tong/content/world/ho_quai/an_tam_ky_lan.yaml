@@ -4,7 +4,6 @@
 - id: ho_quai.tong_chu_di_tong_an_tam_ky_lan
   ten: Ấn Tâm Kỳ Lân tộc
   nhom_quai: than_thu
-  dia_hinh: [son_mach, rung_ram]
   he: [moc, tho]
   roi:
     - { id: item.hoa_lan_giac, ti_le: 0.08, canh_gioi: [4, 5] }

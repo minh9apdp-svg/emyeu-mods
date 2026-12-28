@@ -1480,7 +1480,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.4.4',
+    version: '1.4.5',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1550,9 +1550,16 @@
           return u;
         });
       } catch (e) { mod.log('Patch kỳ lân thánh huyết lỗi: ' + e.message); }
-      // Ngự lực: kỳ lân Thánh huyết giá gốc 29, ngân sách cơ bản ~26.
-      // Không giảm giá nữa: tông chủ được cấp Thông Thần Đan gốc
-      // (thần thức +12 = ngự lực +3) nên hiển thị đúng 29/29 từ Phàm Nhân.
+      // Ngự lực: kỳ lân bản mệnh trần 29 mọi cấp (cấp 4-5 giá gốc vượt
+      // ngân sách nên không vào trận). Vá cả familiarCost lẫn
+      // familiarCostOf/ownerCost; nhận diện theo template, dự phòng
+      // aptitude>=6 (Thánh huyết) khi call site chỉ truyền kind/aptitude/realm.
+      try {
+        const capKyLan = (f, cost) => (f && (KY_LAN_TEMPLATES.has(f.template) || (f.aptitude || 0) >= 6)) ? Math.min(cost, 29) : cost;
+        mod.patch('core/familiar/budget', 'familiarCost', (goc) => (f, masterRealm, discount) => capKyLan(f, goc(f, masterRealm, discount)));
+        mod.patch('core/familiar/budget', 'ownerCost', (goc) => (owner, f) => capKyLan(f, goc(owner, f)));
+        mod.patch('core/familiar/slots', 'familiarCostOf', (goc) => (nv, content, f) => capKyLan(f, goc(nv, content, f)));
+      } catch (e) { mod.log('Patch ngự lực kỳ lân lỗi: ' + e.message); }
       mod.addEffect('tong_chu_di_tong_story', (value, ctx, effect, h) => applyStory(value || {}, ctx, h), {
         validate: (v) => (v && typeof v === 'object' ? undefined : 'cần object mốc cốt truyện'),
       });
@@ -1932,6 +1939,12 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
+      // Icon trứng/Ấn đăng ký lại ở ready (boot có thể quá sớm, icon trống).
+      try {
+        tt.assets.set('item', EGG_ID, mod.assetUrl('img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp'));
+        tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/tong_chu_di_tong_van_thu_ngu_an.webp'));
+        tt.assets.set('item', 'item.tong_chu_di_tong_trung_linh_mieu', mod.assetUrl('img/vat/tong_chu_di_tong_trung_linh_mieu.webp'));
+      } catch (e) { mod.log('Đăng ký icon trứng lỗi: ' + e.message); }
       setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
       const auto = () => {
         try {
