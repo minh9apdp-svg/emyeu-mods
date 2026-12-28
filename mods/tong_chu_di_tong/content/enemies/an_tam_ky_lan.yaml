@@ -1,5 +1,4 @@
 # Ấn Tâm Kỳ Lân bản mệnh — 6 cấp ứng cảnh giới chủ Phàm Nhân..Hóa Thần.
-# dia_hinh bắt buộc cho validator; chặn spawn địch bằng patch huntTargets trong main.js.
 # Thánh huyết: máu/công thường 2,5x người chơi do main.js chuẩn hóa lúc dựng trận.
 - id: enemy.tong_chu_di_tong_an_tam_au_lan
   ten: Thánh Huyết Ấu Lân
