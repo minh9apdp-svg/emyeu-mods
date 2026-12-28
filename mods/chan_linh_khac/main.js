@@ -1,4 +1,4 @@
-// Chân Linh Khắc — hiệu lực của 8 dòng khắc mới ở Bến Vong Xuyên.
+// Chân Linh Khắc — hiệu lực của 7 dòng khắc mới ở Bến Vong Xuyên.
 // Content (content/meta/chan_linh_khac.yaml) khai báo dòng khắc để game hiện
 // ở bến và trừ điểm luân hồi; hiệu lực áp bằng modifier chính thức, đọc nấc
 // đã khắc từ meta.moKhoa (MetaState.moKhoa: id -> nấc).
@@ -19,7 +19,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: 'chan_linh_khac',
     name: 'Chân Linh Khắc',
-    version: '1.0.0',
+    version: '1.0.3',
     boot(tt, mod) {
       // Chỉ số nền: Khí vận / Ngộ tính / Thần thức +nấc
       mod.modify('statFactor', ({ stat, value }) => {
@@ -60,7 +60,6 @@
         }
         return out;
       });
-      // Tầm nhìn: sương tan rộng hơn quanh nơi đứng
     },
     ready(tt) {
       refresh(tt);
