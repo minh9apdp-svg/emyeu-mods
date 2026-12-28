@@ -199,8 +199,11 @@
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
     const humanImg = document.createElement('img');
     humanImg.alt = ''; humanImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;z-index:1';
-    if (tier >= 5) { try { humanImg.src = storyMod.assetUrl('img/ky_lan/hoa_hinh.webp'); } catch (e) {} setTimeout(() => { humanImg.style.opacity = '1'; title.textContent = 'Ấn Tâm Kỳ Lân hóa hình · Thánh Huyết Ấn Tâm Kỳ Lân Vương'; }, 7600); }
-    overlay.append(vid, humanImg, veil, top);
+    const hoaCaption = document.createElement('div');
+    hoaCaption.style.cssText = 'position:absolute;left:50%;bottom:5%;transform:translateX(-50%) translateY(12px);z-index:4;width:min(920px,88vw);box-sizing:border-box;padding:16px 22px;border:1px solid rgba(212,175,55,.85);border-radius:14px;background:linear-gradient(180deg,rgba(8,28,24,.72),rgba(8,28,24,.9));color:#fff4cd;text-align:center;font-family:"Noto Serif","Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.65);opacity:0;transition:opacity 1s,transform 1s;pointer-events:none';
+    hoaCaption.innerHTML = '<div style="font-size:clamp(20px,3.2vw,34px);font-weight:800;letter-spacing:.04em">HÓA THẦN — ẤN TÂM KỲ LÂN ĐÃ CÓ THỂ HÓA HÌNH</div><div style="margin-top:7px;font-size:clamp(14px,2vw,21px)">Mở panel Tông chủ di tông, bấm “Hóa hình người” để đổi hình dạng.</div><div style="margin-top:4px;font-size:clamp(13px,1.8vw,19px);opacity:.92">Chỉ đổi hình dạng — chỉ số và chiêu giữ nguyên.</div>';
+    if (tier >= 5) { try { humanImg.src = storyMod.assetUrl('img/ky_lan/hoa_hinh.webp'); } catch (e) {} setTimeout(() => { humanImg.style.opacity = '1'; hoaCaption.style.opacity = '1'; hoaCaption.style.transform = 'translateX(-50%) translateY(0)'; title.textContent = 'Ấn Tâm Kỳ Lân hóa hình · Thánh Huyết Ấn Tâm Kỳ Lân Vương'; }, 7600); }
+    overlay.append(vid, humanImg, veil, hoaCaption, top);
     document.body.append(overlay);
     let done = false, blobUrl = null, safety = null;
     let soundOn = true;
@@ -267,7 +270,7 @@
     const img = document.createElement('img');
     img.className = 'tcdt-img'; img.alt = '';
     img.onerror = () => { img.style.display = 'none'; };
-    try { img.src = storyMod.assetUrl(def.img); } catch (e) { img.style.display = 'none'; }
+    try { img.src = storyMod.assetUrl(tier >= 5 ? 'img/ky_lan/hoa_hinh.webp' : def.img); } catch (e) { img.style.display = 'none'; }
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
     const top = document.createElement('div'); top.className = 'tcdt-top';
     const title = document.createElement('div'); title.className = 'tcdt-title';
@@ -280,7 +283,7 @@
     const nameEl = document.createElement('div'); nameEl.className = 'tcdt-name';
     nameEl.textContent = def.ten;
     const textEl = document.createElement('div'); textEl.className = 'tcdt-text';
-    textEl.textContent = def.line;
+    textEl.textContent = tier >= 5 ? def.line + ' Ấn Tâm Kỳ Lân đã có thể hóa hình: mở panel Tông chủ di tông, bấm “Hóa hình người” để đổi hình dạng. Chỉ đổi hình dạng, chỉ số và chiêu giữ nguyên.' : def.line;
     const choicesEl = document.createElement('div'); choicesEl.className = 'tcdt-choices';
     const b = document.createElement('button');
     b.className = 'tcdt-choice';
@@ -1443,7 +1446,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.4',
+    version: '1.2.5',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
