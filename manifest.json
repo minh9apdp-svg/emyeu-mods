@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T03:11:13+07:00",
+  "updated": "2026-12-29T03:19:49+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -343,12 +343,12 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9"
+          "sha256": "ab04ea471a7b42107134a55f78a78242666c5430bc0ea5533490e31551854bde"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
           "pack": "content/enemies/an_tam_ky_lan_chieu.yaml",
-          "sha256": "05557d7537e562bc774bbd0c269c5073c7c97a43275af2a79ceda0e10edd4152"
+          "sha256": "5c2a4ec4e3cad81f7e42d203bde6d99f335fe52048cbb89ed5001685e47a7434"
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
@@ -528,15 +528,16 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "559bf810aa0dad8151593ed786d745a1879fb5b37cd8ce192ea00906c2c2c08e"
+          "sha256": "a6b8476337e2cc6f3b3a46939fed40db0de59a7f59a1a3752d3a084e77d5c615"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "6e819e5772b3f7213715e2140c35a8471fb31efabfa1f39ce23d4011b4efcdbc"
+          "sha256": "558a3f2dfbd08afc4aad0a97e8053b31ea2d064a17c71f1cc4fbf4d12ba03a2f"
         }
       ],
       "changes": [
+        "Ấn Tâm Kỳ Lân đủ 4 chiêu độc nhất ở mọi cấp (Phàm Nhân/Luyện Khí có thêm Ngọc Lân Hộ Thể + Vạn Thú Triều Bái; Trúc Cơ thay Triều Bái bằng Sơn Hà Trấn Áp), uy toàn bộ chiêu độc nhất x1,5: Giác 1.35, Hộ Thể 1.05, Triều Bái 0.75, Sơn Hà 0.98, Vương Ấn 1.65 (bonus kết liễu +0.53), Tường Thụy 1.28.",
         "Sửa cutscene mở đầu mất: khôi phục trigger runStart/ready và panel xem lại bị xóa nhầm khi bỏ Thông Thần Đan.",
         "Ấn +200 ngự lực (thần thức +806), bỏ Thông Thần Đan, mỗi kiếp chỉ 1 Ấn. Giữ nguyên ruột 1.2.7.",
         "Khôi phục nguyên gốc bản 1.2.7 (đặt số 1.4.8 để hub tự cập nhật)."
