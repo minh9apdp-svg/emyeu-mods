@@ -1490,6 +1490,18 @@
   ];
   const vfxLast = {};
   function playSkillVfx(mod, sheets) {
+    try {
+      const run = storyTt && storyTt.state() && storyTt.state().run;
+      const human = run && kyLanHoaHinh(run) && kyLanTierOf(run) >= 5;
+      const tier = run ? Math.min(6, kyLanTierOf(run) + 1) : 6;
+      const img = document.createElement('img');
+      img.src = mod.assetUrl(human ? 'img/ky_lan/chan_dung_hoa_hinh.webp' : 'img/ky_lan/chan_dung_cap' + tier + '.webp');
+      img.style.cssText = 'position:fixed;left:16%;top:46%;height:min(52vh,520px);width:auto;transform:translate(-50%,-50%) scale(.82);z-index:99991;pointer-events:none;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(120,80,0,.45));transition:transform .55s ease-out,opacity .3s';
+      document.body.appendChild(img);
+      requestAnimationFrame(() => { img.style.transform = 'translate(38%,-50%) scale(1)'; });
+      setTimeout(() => { img.style.opacity = '0'; }, 950);
+      setTimeout(() => img.remove(), 1300);
+    } catch (e) {}
     sheets.forEach((name, idx) => {
       let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
       const d = document.createElement('div');
@@ -1527,7 +1539,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.9',
+    version: '1.3.0',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
