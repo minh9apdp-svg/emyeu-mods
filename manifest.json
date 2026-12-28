@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T03:29:16+07:00",
+  "updated": "2026-12-29T03:32:42+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -295,27 +295,33 @@
     {
       "id": "chan_linh_khac",
       "name": "Chân Linh Khắc",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "desc": "Thêm 7 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ.",
       "rules": true,
       "files": [
         {
           "path": "mods/chan_linh_khac/content/meta/chan_linh_khac.yaml",
           "pack": "content/meta/chan_linh_khac.yaml",
-          "sha256": "005be92ffb749313af5806f436e3b29119652c9329101be2959ea13b0e55c8d1"
+          "sha256": "d1f6ce2ce190a51c9a74af12aba4c4660adfe282bd0439ceaf04acaf44d7c708"
         },
         {
           "path": "mods/chan_linh_khac/main.js",
           "pack": "main.js",
-          "sha256": "ec58de1365dfb2d9f0d91fbbdda7a9f0abe7a5fe240570e8df24c6fd3bbb8295"
+          "sha256": "7cb04930506c003d87c5e0dbbc22f06de4e6854ad61d7211efb7683d48e075c5"
         },
         {
           "path": "mods/chan_linh_khac/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "bac6020d13acb0e0554e94d02510bf5a2d908830a56be2c424ba412c7bd655af"
+          "sha256": "99b39563a7aa1a5957307c76208500b9fad50eb675f61613e825060bccaecb16"
         }
       ],
       "changes": [
+        {
+          "v": "1.0.4",
+          "notes": [
+            "Sửa dòng khắc Chiến ý bị game bỏ vì trường can phải là danh sách điều kiện mở khóa."
+          ]
+        },
         {
           "v": "1.0.3",
           "notes": [
