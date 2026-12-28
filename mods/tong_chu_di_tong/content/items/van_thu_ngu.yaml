@@ -26,7 +26,7 @@
     ho_the: 0.16
     phap_luc: 0.1
     khang_tam_ma: 0.15
-    chi_so: { than_thuc: 6, can_cot: 6 }
+    chi_so: { than_thuc: 806, can_cot: 6 }
   net:
     - { "on": cast, own: true, do: shield, to: mates, base: skill, ratio: 0.8 }
     - { "on": turnStart, every: 2, do: heal, to: allies, ratio: 0.1 }
