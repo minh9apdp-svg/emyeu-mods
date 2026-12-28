@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:47+07:00",
+  "updated": "2026-12-28T15:52+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.7",
+      "version": "1.2.8",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -564,23 +564,64 @@
           "size": 9470
         },
         {
+          "path": "mods/tong_chu_di_tong/img/vfx/beast_break.webp",
+          "pack": "img/vfx/beast_break.webp",
+          "sha256": "76d1e98373424da5acea9acd1d694676ff2128edaabaceb15c004aa6a9f4a462",
+          "size": 499836
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/beast_guard.webp",
+          "pack": "img/vfx/beast_guard.webp",
+          "sha256": "5a9aef14f33058e69a374138342710638951c4e618f5c83b88fb3d8f5cff4655",
+          "size": 527198
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/beast_palm.webp",
+          "pack": "img/vfx/beast_palm.webp",
+          "sha256": "a1835881cbdc69499ec9af1640253e8334b00632fb943e6cb2dcedcac6fc669f",
+          "size": 563588
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/beast_qi.webp",
+          "pack": "img/vfx/beast_qi.webp",
+          "sha256": "79d0e7805a308d821f48f4978c77d7164987b699558f738f83a5656933e6c416",
+          "size": 525310
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/body_guard.webp",
+          "pack": "img/vfx/body_guard.webp",
+          "sha256": "e46bfe8edf9b2aeb7880e197b27b1dd1c6c8a346da3b39050f3a6faa2303ae00",
+          "size": 362082
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/earth_guard.webp",
+          "pack": "img/vfx/earth_guard.webp",
+          "sha256": "365858cfa40be62485eec2ae9b0f6afc8221107d865ed06c2b5ba39281d687e1",
+          "size": 374788
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vfx/moc_heal.webp",
+          "pack": "img/vfx/moc_heal.webp",
+          "sha256": "c071265409d21980f49e341917d751a7ad01d68350c2b8aa46ddedf2246414fe",
+          "size": 328456
+        },
+        {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "1c8c509d1021bb9880d6f9a7bb8cdab49bc278a5eff91b28cf3feda1aa7b069f",
-          "size": 16896406
+          "sha256": "f98e50febacd65a2cb4834e3e620621166efe948be87869ea27b8b97eb967d96",
+          "size": 16898666
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "0da18c684588d0fb1c576380626239370a7c8d8006d894ca7230c0f8406696dc",
-          "size": 658
+          "sha256": "e05b8c40415363fd04f1f32e791c26129fab793f7baaa3cac66d609ea42d4bd1",
+          "size": 693
         }
       ],
       "changes": [
-        "Cutscene tiến hóa 5 cấp ánh vàng nhấp nháy, không flash; cấp 6 hóa hình nữ trắng vàng.",
-        "Art hóa hình nữ trắng vàng ở panel, Ngự linh và trận chiến."
+        "1.2.8: VFX Thiên Hạ Họa Cảnh (Community) cho chiêu Ấn Vạn Thú Hồi Xuân Lệnh và chiêu kỳ lân Ấn Tâm/Tường Thụy/hộ thể/triều bái/trấn áp, chỉ hình ảnh không đổi chỉ số."
       ],
-      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
+      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX chiêu: Thiên Hạ Họa Cảnh (Community)"
     },
     {
       "id": "chinh_canh_gioi",
