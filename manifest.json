@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:52+07:00",
+  "updated": "2026-12-28T16:10+07",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -344,8 +344,8 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9",
-          "size": 5126
+          "sha256": "3219d773c3e0e8e8289ceb8eaa8896c0e5fd0b5a7875a5d483b8b6b691b8d404",
+          "size": 5133
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
@@ -608,17 +608,25 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "dffc44523bb5d7d0c04ebb247576658ec5ebc53e97fa5e2e2d7f3e963474efcd",
-          "size": 16899706
+          "sha256": "8e504d1a761f78d1613eccf2aa61d08f74d19931e81e18983feafca27334908d",
+          "size": 16901235
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "4cb15a51b9065e3c2599210e0b4d074dc672051a4dd374829f383716715007d0",
+          "sha256": "3141cef89954d7295bcc039f2e355badca33af7a831729031ecc1b8d8f53e866",
           "size": 693
         }
       ],
       "changes": [
+        {
+          "version": "1.4.0",
+          "notes": [
+            "VFX Ấn Vạn Thú Hồi Xuân Lệnh nổi rõ giữa trận kèm chữ chiêu",
+            "Kỳ lân skill độc nhất mở dần theo cấp, mỗi skill VFX riêng",
+            "VFX dựng dậy thánh huyết khi kỳ lân ngã"
+          ]
+        },
         {
           "version": "1.3.0",
           "notes": [
