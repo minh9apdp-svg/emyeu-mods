@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:20+07",
+  "updated": "2026-12-28T15:19+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -496,6 +496,16 @@
           "sha256": "ece440a912c5e57a9f3d9574a232706dd5125bad86a82b387e08d2fc5f6c0ce3"
         },
         {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_hoa_hinh.webp",
+          "pack": "img/ky_lan/chan_dung_hoa_hinh.webp",
+          "sha256": "a778490be5ffb6337cf0881dd53456b82c662d6a3c809dd554f2ff7940657c1f"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/hoa_hinh.webp",
+          "pack": "img/ky_lan/hoa_hinh.webp",
+          "sha256": "0a46cc02fb487ac06da9dda5e510ccf11006a61f467e33028a5d5428045abef1"
+        },
+        {
           "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
           "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
           "sha256": "20abc3b8d5351852d9501829166809d31edd5388aa488dc247e2a7a4ba3dc305"
@@ -518,27 +528,17 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "3c3f724b987d2493a1a0849eb779fad9c033d95f88dd9dd2c48dd853edd344fb"
+          "sha256": "cf804143f36ff5ab8302cc33d940c98ab5556cc7ff0e051b2c59121073997860"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "6b1554b92fea730f2d55c42e50e3a722e16d8015edcc6bcd06cc5052af12b0a0"
+          "sha256": "91204e3b344bdacd1c53039859ccb31c99c0638103a9066dd2b29beee59bb41d"
         }
       ],
       "changes": [
-        {
-          "v": "1.2.3",
-          "notes": [
-            "Sửa Ấn thành vật thô khi không bật mod Vạn Thú Ngự Ấn riêng: Ấn đổi id đúng tiền tố mod, kiếp cũ được cấp Ấn mới 1 lần. Tắt mod Vạn Thú Ngự Ấn riêng để tránh trùng Ấn."
-          ]
-        },
-        {
-          "v": "1.2.2",
-          "notes": [
-            "Khôi phục ruột 1.1.0, sửa YAML, hợp game 0.3.5n."
-          ]
-        }
+        "Kỳ lân cấp 6 Hóa Thần thêm cơ chế hóa hình người, nút chuyển hóa hình / nguyên hình trong panel, lưu theo save, chỉ đổi hình dạng.",
+        "Cutscene tiến hóa cấp 5 lên 6 kết thúc bằng hình hóa hình."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     }
