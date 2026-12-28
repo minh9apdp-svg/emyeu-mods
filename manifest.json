@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T03:19:49+07:00",
+  "updated": "2026-12-29T03:29:16+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -79,17 +79,17 @@
     {
       "id": "thien_menh_nghich_thien",
       "name": "Thiên Mệnh Nghịch Thiên",
-      "version": "2.8.1",
+      "version": "2.8.2",
       "files": [
         {
           "path": "mods/thien_menh_nghich_thien/main.js",
           "pack": "main.js",
-          "sha256": "fd532b6a9b442caa0084519b748d0ca82319d8c9a3a4ddf5ad6e5289a564f820"
+          "sha256": "bbfc18bb31c43ae29ec5d4cdcc84e2c5ade2b39c068d28ba8d5ec591f8956c02"
         },
         {
           "path": "mods/thien_menh_nghich_thien/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "3541e83a5abab6206d094442279afe7ff55089d841d7a018b48f14db746f122f"
+          "sha256": "873d84b350c0beedaf7bb6583eb3e7439ca8d1bcfe7017dc8dce63fa5d4b729c"
         },
         {
           "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
@@ -107,9 +107,17 @@
           "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
         }
       ],
-      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.1 khớp game 0.3.5k, log Mods sạch.",
+      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.2 khớp game 0.3.5o: cập nhật dấu patch cho 8 hàm game đổi mã, giữ nguyên tính năng.",
       "rules": true,
       "changes": [
+        {
+          "v": "2.8.2",
+          "notes": [
+            "Khớp game 0.3.5o: cập nhật dấu patch (expect hash) cho 8 hàm game đổi mã ở 12 chỗ patch: beastCore, thanhCong, runeUpgradeBlock, taoBenDich, ThongTinVat, tableDropChances, devourItemError, feedFamiliar.",
+            "runeUpgradeBlock chuyển tiếp tham số finished mới của game 0.3.5o; các wrapper còn lại giữ nguyên vì chữ ký không đổi.",
+            "Không đổi nội dung, cân bằng hay tính năng so với 2.8.1. Sao lưu tiến trình trước khi cập nhật."
+          ]
+        },
         {
           "v": "2.8.1",
           "notes": [
@@ -287,8 +295,8 @@
     {
       "id": "chan_linh_khac",
       "name": "Chân Linh Khắc",
-      "version": "1.0.2",
-      "desc": "Thêm 8 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ, Tầm nhìn.",
+      "version": "1.0.3",
+      "desc": "Thêm 7 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ.",
       "rules": true,
       "files": [
         {
@@ -299,15 +307,21 @@
         {
           "path": "mods/chan_linh_khac/main.js",
           "pack": "main.js",
-          "sha256": "75850e4787a2388f3eecaab4205bb84932902a1e2b988fc97f372a691ce14364"
+          "sha256": "ec58de1365dfb2d9f0d91fbbdda7a9f0abe7a5fe240570e8df24c6fd3bbb8295"
         },
         {
           "path": "mods/chan_linh_khac/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "b8a5687451cd7ad0e2446e52002bd11c15ed843bf68c2778f7c13d9a86a62879"
+          "sha256": "bac6020d13acb0e0554e94d02510bf5a2d908830a56be2c424ba412c7bd655af"
         }
       ],
       "changes": [
+        {
+          "v": "1.0.3",
+          "notes": [
+            "Sửa mô tả đúng 7 dòng khắc (bỏ Tầm nhìn từ 1.0.2), khớp game 0.3.5o."
+          ]
+        },
         {
           "v": "1.0.2",
           "notes": [
