@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.9",
+      "version": "1.5.0",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -528,15 +528,16 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "8264e19265fc05ee7f051a7f4260ff552355bdb623573fd699bb9c8254f42b20"
+          "sha256": "559bf810aa0dad8151593ed786d745a1879fb5b37cd8ce192ea00906c2c2c08e"
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "6f6f95da594f8f15b87b8319cc6f5166744f04d5c563803010c9665c8970a036"
+          "sha256": "6e819e5772b3f7213715e2140c35a8471fb31efabfa1f39ce23d4011b4efcdbc"
         }
       ],
       "changes": [
+        "Sửa cutscene mở đầu mất: khôi phục trigger runStart/ready và panel xem lại bị xóa nhầm khi bỏ Thông Thần Đan.",
         "Ấn +200 ngự lực (thần thức +806), bỏ Thông Thần Đan, mỗi kiếp chỉ 1 Ấn. Giữ nguyên ruột 1.2.7.",
         "Khôi phục nguyên gốc bản 1.2.7 (đặt số 1.4.8 để hub tự cập nhật)."
       ],
