@@ -1469,7 +1469,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.5.2',
+    version: '1.5.3',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1539,6 +1539,35 @@
           return u;
         });
       } catch (e) { mod.log('Patch kỳ lân thánh huyết lỗi: ' + e.message); }
+      // Tội Huyết (1.5.3): tầng sunder ratio 0.1 trên địch (+10% sát
+      // thương nhận/tầng do engine tính). Đủ 5 tầng nổ tự động sát
+      // thương = công kỳ lân x2, xóa hết tầng. Kiểm sau mỗi sự kiện
+      // struck/ownerStruck/hit của kỳ lân (nét gốc đã gán tầng xong).
+      try {
+        mod.patch('core/combat/perks', 'firePerks', (goc) => (s, u, ev, ctx) => {
+          const r = goc(s, u, ev, ctx);
+          try {
+            if ((ev === 'struck' || ev === 'ownerStruck' || ev === 'hit')
+              && u && KY_LAN_TEMPLATES.has(u.id) && ctx && ctx.target
+              && s && Array.isArray(s.dich) && s.dich.includes(ctx.target)
+              && Array.isArray(s.dongMinh) && s.dongMinh.includes(u)
+              && Number.isFinite(u.spellPower) && u.spellPower > 0) {
+              const t = ctx.target;
+              const layers = (t.statuses || []).filter((x) => x && x.kind === 'sunder');
+              const stacks = layers.reduce((n, x) => n + (x.stacks || 1), 0);
+              if (stacks >= 5 && t.khiHuyet > 0) {
+                const dmg = Math.round(2 * u.spellPower);
+                t.statuses = (t.statuses || []).filter((x) => !x || x.kind !== 'sunder');
+                t.khiHuyet = Math.max(0, t.khiHuyet - dmg);
+                if (Number.isFinite(t.khiHuyetThapNhat)) t.khiHuyetThapNhat = Math.min(t.khiHuyetThapNhat, t.khiHuyet);
+                if (t.khiHuyet <= 0 && !t.fellBy) t.fellBy = 'hit';
+                if (Array.isArray(s.nhatKy)) s.nhatKy.push('Tội Huyết đủ 5 tầng nổ tung trên ' + (t.ten || 'địch') + ': ' + dmg + ' sát thương thánh huyết.');
+              }
+            }
+          } catch (e) { /* nổ tội huyết lỗi thì giữ nguyên trận */ }
+          return r;
+        });
+      } catch (e) { mod.log('Patch Tội Huyết kỳ lân lỗi: ' + e.message); }
       // Ngự lực: kỳ lân Thánh huyết giá gốc 29, ngân sách cơ bản ~26.
       // An +200 ngu luc (than thuc +806) thay Thong Than Dan.
       mod.addEffect('tong_chu_di_tong_story', (value, ctx, effect, h) => applyStory(value || {}, ctx, h), {

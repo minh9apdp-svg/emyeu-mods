@@ -13,7 +13,12 @@
     thanh_huyet:
       ten: Nhân Đức Thánh Huyết
       dung_day: { lan: 1, ti_le: 0.6, giam: 0.5 }
+      # 1.5.3 Tội Huyết: địch đánh kỳ lân (struck) hoặc chủ nhân
+      # (ownerStruck) nhận 1 tầng sunder ratio 0.1 lên kẻ đánh
+      # (+10% sát thương nhận/tầng, đủ 5 tầng nổ x2 công kỳ lân ở main.js).
+      # Trần 3 dòng net: bỏ khiên đầu trận + khiên khi chủ bị đánh,
+      # giữ hồi chủ mỗi lượt và dung_day 1 lần.
       net:
-        - { on: battleStart, do: shield, ratio: 0.08 }
+        - { on: struck, do: effect, effect: { kind: sunder, turns: 3, ratio: 0.1, chance: 1 } }
+        - { on: ownerStruck, do: effect, effect: { kind: sunder, turns: 3, ratio: 0.1, chance: 1 } }
         - { on: turnStart, do: heal, to: owner, ratio: 0.02 }
-        - { on: ownerStruck, chance: 0.5, do: shield, to: owner, ratio: 0.05 }
