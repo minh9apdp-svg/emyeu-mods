@@ -1,4 +1,4 @@
-// Tông chủ di tông 1.2.8 (khôi phục ruột 1.1.0, hợp game 0.3.5n) — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 1.2.2 (khôi phục ruột 1.1.0, hợp game 0.3.5n) — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -57,13 +57,13 @@
       skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Ngươi bước vào Luyện Khí, kỳ lân rùng mình lớn lên thành Thanh Ngọc Linh Lân, bờm vàng như tơ lửa, khói linh quấn quanh móng.' },
     { template: 'enemy.tong_chu_di_tong_van_thu_ky_lan', ten: 'Sơn Hà Trấn Sơn Lân', canh: 'Trúc Cơ', img: 'img/ky_lan/cap3.webp', skillSlots: 4, traitSlots: 2,
-      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_van_thu_trieu_bai', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Trúc Cơ thành, một tiếng gầm vang khắp sơn môn. Sơn Hà Trấn Sơn Lân đứng trên cổng, đàn thú trong mười dặm cúi đầu triều bái.' },
     { template: 'enemy.tong_chu_di_tong_an_tam_ky_lan', ten: 'Ấn Tâm Hộ Sơn Kỳ Lân', canh: 'Kết Đan', img: 'img/ky_lan/cap4.webp', skillSlots: 4, traitSlots: 2,
-      skills: ['chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_van_thu_trieu_bai', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Kim đan kết thành, sừng kỳ lân sáng như ấn tín. Ấn Tâm Hộ Sơn Kỳ Lân trấn giữ sơn môn, tà khí không dám bén mảng.' },
     { template: 'enemy.tong_chu_di_tong_ho_son_ky_lan', ten: 'Cửu Thiên Hộ Quốc Kỳ Lân', canh: 'Nguyên Anh', img: 'img/ky_lan/cap5.webp', skillSlots: 4, traitSlots: 3,
-      skills: ['chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_an_tam_hoi_xuan', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
+      skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
       line: 'Nguyên Anh xuất thế, kỳ lân đạp mây cửu thiên, thánh huyết sôi như sông ngọc. Cửu Thiên Hộ Quốc Kỳ Lân đã thành.' },
     { template: 'enemy.tong_chu_di_tong_ky_lan_vuong', ten: 'Thánh Huyết Ấn Tâm Kỳ Lân Vương', canh: 'Hóa Thần', img: 'img/ky_lan/cap6.webp', skillSlots: 4, traitSlots: 3,
       skills: ['chieu.tong_chu_di_tong_ky_lan_vuong_an', 'chieu.tong_chu_di_tong_ngoc_lan_ho_the', 'chieu.tong_chu_di_tong_son_ha_tran_ap', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
@@ -90,19 +90,6 @@
       for (const form of ['au', 'truong', 'dai', 'hoa']) tt.assets.set('portrait', 'familiar.' + def.template + '.' + form, url);
       tt.assets.set('enemy', def.template, url);
     } catch (e) {}
-  }
-  function registerKyLanAssets(tt, mod) {
-    try {
-      tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/tong_chu_di_tong_van_thu_ngu_an.webp'));
-      tt.assets.set('item', EGG_ID, mod.assetUrl('img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp'));
-      tt.assets.set('item', 'item.tong_chu_di_tong_trung_linh_mieu', mod.assetUrl('img/vat/tong_chu_di_tong_trung_linh_mieu.webp'));
-      KY_LAN_TIERS.forEach((def, i) => {
-        const url = mod.assetUrl('img/ky_lan/chan_dung_cap' + (i + 1) + '.webp');
-        for (const form of ['au', 'truong', 'dai', 'hoa']) tt.assets.set('portrait', 'familiar.' + def.template + '.' + form, url);
-        tt.assets.set('enemy', def.template, url);
-      });
-      applyKyLanForm(tt, mod);
-    } catch (e) { try { mod.log('Đăng ký ảnh kỳ lân/trứng lỗi: ' + e.message); } catch (_) {} }
   }
   // Đồng bộ trong transaction (action): đổi khuôn/cảnh giới theo chủ.
   function syncKyLanRun(run, mod) {
@@ -1490,117 +1477,28 @@
     else setTimeout(() => tryAdvanceStory(tt, false), 800);
   }
 
-  // ── VFX chiêu Ấn/kỳ lân: sprite động 12 khung atlas Thiên Hạ Họa Cảnh (Community) ──
-  // Chỉ phát sprite giữa trận: không chữ, không icon/hình kỳ lân overlay.
-  const SKILL_VFX = [
-    ['Vạn Thú Hồi Xuân Lệnh', ['beast_palm', 'moc_heal', 'body_guard']],
-    ['Ấn Tâm Giác', ['beast_break']],
-    ['Kỳ Lân Vương Ấn', ['beast_break']],
-    ['Ngọc Lân Hộ Thể', ['beast_guard', 'body_guard']],
-    ['Vạn Thú Triều Bái', ['beast_qi', 'beast_palm']],
-    ['Sơn Hà Trấn Áp', ['earth_guard']],
-    ['Ấn Tâm Hồi Xuân', ['moc_heal']],
-    ['Tường Thụy Nhân Đức', ['moc_heal']],
-  ];
-  const vfxLast = {};
-  let vfxArmedUntil = 0;
-  function cleanupSkillVfx() {
-    document.querySelectorAll('.tcdt-vfx').forEach((d) => { if (d.__tcdtTimer) clearTimeout(d.__tcdtTimer); d.remove(); });
-  }
-  function playSkillVfx(mod, sheets, skill) {
-    cleanupSkillVfx();
-    const big = skill === 'Vạn Thú Hồi Xuân Lệnh' || skill === 'DỰNG DẬY';
-    sheets.forEach((name, idx) => {
-      let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
-      const pre = new Image();
-      pre.onload = () => {
-        if (Date.now() > vfxArmedUntil + 4000) return;
-        const d = document.createElement('div'); d.className = 'tcdt-vfx';
-        const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * (big ? 0.92 : 0.78));
-        const off = (idx - (sheets.length - 1) / 2) * 8;
-        d.style.cssText = 'position:fixed;left:' + (50 + off) + '%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:2147483000;pointer-events:none;overflow:hidden;opacity:1';
-        const im = document.createElement('img'); im.src = url; im.alt = '';
-        im.style.cssText = 'position:absolute;left:0;top:0;width:400%;height:300%;max-width:none;pointer-events:none';
-        d.appendChild(im); document.body.appendChild(d);
-        const t0 = performance.now() + idx * 160;
-        const step = (now) => {
-          if (!d.isConnected) return;
-          const frame = Math.floor((now - t0) / 90);
-          if (frame >= 12) { d.remove(); return; }
-          if (frame >= 0) { im.style.left = (-(frame % 4) * size) + 'px'; im.style.top = (-Math.floor(frame / 4) * size) + 'px'; }
-          requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        d.__tcdtTimer = setTimeout(() => d.remove(), 2200 + idx * 160);
-      };
-      pre.src = url;
-    });
-  }
-  function watchSkillVfx(mod) {
-    if (window.__tongChuSkillVfx) return; window.__tongChuSkillVfx = true;
-    cleanupSkillVfx();
-    // Nạp trước atlas để khung đầu không trễ/mất.
-    for (const n of ['beast_break','beast_guard','beast_palm','beast_qi','body_guard','earth_guard','moc_heal']) {
-      try { const i = new Image(); i.src = mod.assetUrl('img/vfx/' + n + '.webp'); } catch (e) {}
-    }
-    // Chỉ "mở khóa" VFX sau khi bấm chiêu Ấn hoặc Kết lượt trong trận,
-    // tránh observer bắt tên chiêu trên nút/tooltip/log cũ ngoài trận.
-    const onSkillClick = (ev) => {
-      const el = ev.target && ev.target.nodeType === 1 ? ev.target : null;
-      const btn = el && el.closest ? el.closest('button,[role="button"],a') : null;
-      const t = ((btn && btn.textContent) || (el && el.textContent) || '').replace(/\s+/g, ' ');
-      if (t.includes('Kết lượt')) { vfxArmedUntil = Date.now() + 9000; return; }
-      if (t.includes('Vạn Thú Hồi Xuân Lệnh') || (t.includes('Hồi Xuân Lệnh') && t.includes('Ấn'))) {
-        const skill = 'Vạn Thú Hồi Xuân Lệnh';
-        vfxArmedUntil = Date.now() + 9000;
-        const now = Date.now();
-        if (now - (vfxLast[skill] || 0) >= 1800) {
-          vfxLast[skill] = now;
-          setTimeout(() => playSkillVfx(mod, ['beast_palm', 'moc_heal', 'body_guard'], skill), 150);
-          try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {}
-        }
-      }
-    };
-    document.addEventListener('pointerdown', onSkillClick, true);
-    document.addEventListener('click', onSkillClick, true);
-    const check = (node) => {
-      if (!node || Date.now() > vfxArmedUntil) return;
-      const el = node.nodeType === 1 ? node : node.parentElement;
-      if (!el || el.closest('.tcdt-vfx') || el.closest('button,[role="button"]')) return;
-      const text = node.textContent || '';
-      if (!text || text.length > 300) return;
-      if (/dựng dậy|sống lại|hồi sinh/i.test(text)) {
-        const now = Date.now();
-        if (now - (vfxLast['DỰNG DẬY'] || 0) >= 2500) { vfxLast['DỰNG DẬY'] = now; playSkillVfx(mod, ['beast_break', 'moc_heal', 'body_guard'], 'DỰNG DẬY'); try { mod.log('VFX Họa Cảnh: DỰNG DẬY'); } catch (e) {} }
-        return;
-      }
-      for (const [skill, sheets] of SKILL_VFX) {
-        if (skill !== 'Vạn Thú Hồi Xuân Lệnh' && text.includes(skill)) {
-          const now = Date.now();
-          if (now - (vfxLast[skill] || 0) < 1800) return;
-          vfxLast[skill] = now;
-          playSkillVfx(mod, sheets, skill);
-          try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {}
-          return;
-        }
-      }
-    };
-    new MutationObserver((muts) => {
-      for (const m of muts) { if (m.type === 'characterData') check(m.target); for (const n of m.addedNodes) check(n); }
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.4.3',
+    version: '1.4.4',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
       // Chân dung ngự linh từng cấp: khóa portrait familiar.<khuôn>.<dạng>
       // (au/truong/dai/hoa) + ảnh khuôn địch, tranh ngọc bích sừng vàng
       // thay tranh mực đen mặc định của game.
-      registerKyLanAssets(tt, mod);
+      try {
+        tt.assets.set('item', ITEM_ID, mod.assetUrl('img/vat/tong_chu_di_tong_van_thu_ngu_an.webp'));
+        tt.assets.set('item', 'item.tong_chu_di_tong_trung_an_tam_ky_lan', mod.assetUrl('img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp'));
+        tt.assets.set('item', 'item.tong_chu_di_tong_trung_linh_mieu', mod.assetUrl('img/vat/tong_chu_di_tong_trung_linh_mieu.webp'));
+        KY_LAN_TIERS.forEach((def, i) => {
+          const url = mod.assetUrl('img/ky_lan/chan_dung_cap' + (i + 1) + '.webp');
+          for (const form of ['au', 'truong', 'dai', 'hoa']) {
+            tt.assets.set('portrait', 'familiar.' + def.template + '.' + form, url);
+          }
+          tt.assets.set('enemy', def.template, url);
+        });
+      } catch (e) { mod.log('Đăng ký chân dung kỳ lân lỗi: ' + e.message); }
       // Chương đệ tử đầu tiên hiện ở mục Trước mắt của sơn môn như sự
       // kiện/cơ duyên thường (modifier placeActivities chính thức):
       // đạt Luyện Khí mới hiện, hết hạn 5 năm thì biến mất.
@@ -1630,18 +1528,6 @@
         mod.log(run.flags[FLAG_HOA_HINH] ? 'Ấn Tâm Kỳ Lân hóa hình người (chỉ đổi hình dạng).' : 'Ấn Tâm Kỳ Lân về nguyên hình (chỉ đổi hình dạng).');
         return 'khong_tick';
       });
-      // Ngự lực kỳ lân cấp 2+: trần 29 (mức Thông Thần Đan đã đủ), không
-      // để cảnh giới/huyết mạch đội giá khiến bản mệnh không đeo được.
-      try {
-        mod.patch('core/familiar/budget', 'familiarCost', (goc) => (f, masterRealm, discount) => {
-          const cost = goc(f, masterRealm, discount);
-          try {
-            const run = tt.state() && tt.state().run; const ky = run && findKyLan(run);
-            if (ky && f && f.kind === 'linh_thu' && f.aptitude === 6 && f.realm === ky.realm && masterRealm === (run.nhanVat.canhGioi || 0)) return Math.min(cost, 29);
-          } catch (e) {}
-          return cost;
-        });
-      } catch (e) { mod.log('Patch ngự lực kỳ lân lỗi: ' + e.message); }
       // Thánh huyết: máu + công thường kỳ lân = 2,5x người chơi thật.
       try {
         mod.patch('core/combat/familiar', 'buildFamiliarUnit', (goc) => (content, nv, f) => {
@@ -2043,19 +1929,7 @@
         },
       });
     },
-
     ready(tt, mod) {
-      try { watchSkillVfx(mod); } catch (e) {}
-      registerKyLanAssets(tt, mod);
-      tt.on('afterSkill', (e) => {
-        try {
-          const ten = e && e.skill && e.skill.ten; const id = e && e.skill && e.skill.id;
-          const byId = { 'chieu.tong_chu_di_tong_an_tam_giac':'Ấn Tâm Giác','chieu.tong_chu_di_tong_ky_lan_vuong_an':'Kỳ Lân Vương Ấn','chieu.tong_chu_di_tong_ngoc_lan_ho_the':'Ngọc Lân Hộ Thể','chieu.tong_chu_di_tong_van_thu_trieu_bai':'Vạn Thú Triều Bái','chieu.tong_chu_di_tong_son_ha_tran_ap':'Sơn Hà Trấn Áp','chieu.tong_chu_di_tong_an_tam_hoi_xuan':'Ấn Tâm Hồi Xuân','chieu.tong_chu_di_tong_tuong_thuy_nhan_duc':'Tường Thụy Nhân Đức' };
-          const skill = byId[id] || ten;
-          const hit = SKILL_VFX.find(([n]) => n === skill);
-          if (hit) { vfxArmedUntil = Date.now() + 9000; playSkillVfx(mod, hit[1], hit[0]); mod.log('VFX Họa Cảnh: ' + hit[0]); }
-        } catch (_) {}
-      });
       storyMod = mod || storyMod;
       storyTt = tt;
       setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
@@ -2078,13 +1952,10 @@
         }
       });
       tt.on('encounterEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
-      tt.on('combatEnd', () => { cleanupSkillVfx(); vfxArmedUntil = 0; trySyncKyLan(tt); storyRetry(tt); });
+      tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
-      setInterval(() => { trySyncKyLan(tt); }, 400);
-      setInterval(() => { registerKyLanAssets(tt, mod); }, 5000);
-      tt.on('combatStart', () => { trySyncKyLan(tt, false); registerKyLanAssets(tt, mod); });
       tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
-      tt.on('breakthrough', () => { trySyncKyLan(tt); setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 150); });
+      tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
         if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Ấn Tâm Kỳ Lân vào túi đồ.');
