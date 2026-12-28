@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:30:04.916310+07:00",
+  "updated": "2026-12-28T16:41:29+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -344,8 +344,8 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "3219d773c3e0e8e8289ceb8eaa8896c0e5fd0b5a7875a5d483b8b6b691b8d404",
-          "size": 5133
+          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9",
+          "size": 5126
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
@@ -494,44 +494,44 @@
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
           "pack": "img/ky_lan/chan_dung_cap1.webp",
-          "sha256": "41db75795d60efdc3a28cf8a69d4d3d78ad0f677247c695ec2b4cfa70b1d877a",
-          "size": 187822
+          "sha256": "eb92a8af7cbb5fb82826fee7b714443d0bffd15ded0e24ecfd5388cfb36fe661",
+          "size": 251960
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap2.webp",
           "pack": "img/ky_lan/chan_dung_cap2.webp",
-          "sha256": "a353edec39035d4911647d42da7fe347b0f6d7e0c11357f230af1662d9f11324",
-          "size": 178038
+          "sha256": "14a8d49a18b8a144d01e9b1426eea3349fc5790f0eea30a75dc33826aa4b67da",
+          "size": 219712
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap3.webp",
           "pack": "img/ky_lan/chan_dung_cap3.webp",
-          "sha256": "6629635e9211c9100f78af0880a347a0d179d4471238a68a2ac7495320321e08",
-          "size": 211332
+          "sha256": "ede97ca9bb3142653c83890acb35cbab89687563823d02d1db8ff8e30d2889d0",
+          "size": 268914
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap4.webp",
           "pack": "img/ky_lan/chan_dung_cap4.webp",
-          "sha256": "5dc7b8343c1249204d6832847a1ed189d5f6483daa65920b984943d82237b6fa",
-          "size": 209358
+          "sha256": "3f0de0849890baaf008f011cbdaa3ec75c0ae6788bd9e1b06fdc6f43de6580ee",
+          "size": 268674
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap5.webp",
           "pack": "img/ky_lan/chan_dung_cap5.webp",
-          "sha256": "917b73421a8fb0ded18f594ccf1a0f97ed716e337eec2fd554f348b7b755a8e0",
-          "size": 219048
+          "sha256": "04bb5bbf20bca23a14c8da0b64a96c028668d08fd4f9500bb214082138fda164",
+          "size": 297572
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap6.webp",
           "pack": "img/ky_lan/chan_dung_cap6.webp",
-          "sha256": "33469ef595a700a18ad119e853ca70ced5381dc04a47c87aaf8fdec5dd68b1e8",
-          "size": 224948
+          "sha256": "58f43775c2c712c1ccc3117c9961b246dbb4e1ec3483824e5bf02544a4d01f9f",
+          "size": 282152
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_hoa_hinh.webp",
           "pack": "img/ky_lan/chan_dung_hoa_hinh.webp",
-          "sha256": "9bf988f55baa2e7afdf0a77623064073442ec66b39618cefd0f183c2080e8d6e",
-          "size": 179970
+          "sha256": "fb19e60a911d17b5b25e09107bc5c64a8f83a2fdcfd878be5e17bec0a72744c8",
+          "size": 155256
         },
         {
           "path": "mods/tong_chu_di_tong/img/ky_lan/hoa_hinh.webp",
@@ -564,61 +564,25 @@
           "size": 9470
         },
         {
-          "path": "mods/tong_chu_di_tong/img/vfx/beast_break.webp",
-          "pack": "img/vfx/beast_break.webp",
-          "sha256": "76d1e98373424da5acea9acd1d694676ff2128edaabaceb15c004aa6a9f4a462",
-          "size": 499836
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/beast_guard.webp",
-          "pack": "img/vfx/beast_guard.webp",
-          "sha256": "5a9aef14f33058e69a374138342710638951c4e618f5c83b88fb3d8f5cff4655",
-          "size": 527198
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/beast_palm.webp",
-          "pack": "img/vfx/beast_palm.webp",
-          "sha256": "a1835881cbdc69499ec9af1640253e8334b00632fb943e6cb2dcedcac6fc669f",
-          "size": 563588
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/beast_qi.webp",
-          "pack": "img/vfx/beast_qi.webp",
-          "sha256": "79d0e7805a308d821f48f4978c77d7164987b699558f738f83a5656933e6c416",
-          "size": 525310
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/body_guard.webp",
-          "pack": "img/vfx/body_guard.webp",
-          "sha256": "e46bfe8edf9b2aeb7880e197b27b1dd1c6c8a346da3b39050f3a6faa2303ae00",
-          "size": 362082
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/earth_guard.webp",
-          "pack": "img/vfx/earth_guard.webp",
-          "sha256": "365858cfa40be62485eec2ae9b0f6afc8221107d865ed06c2b5ba39281d687e1",
-          "size": 374788
-        },
-        {
-          "path": "mods/tong_chu_di_tong/img/vfx/moc_heal.webp",
-          "pack": "img/vfx/moc_heal.webp",
-          "sha256": "c071265409d21980f49e341917d751a7ad01d68350c2b8aa46ddedf2246414fe",
-          "size": 328456
-        },
-        {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "00bbdf32c1225b13de5fab366e4233a3e823eb42edcb163fc88699b74cff0879",
-          "size": 16901498
+          "sha256": "900c7ec866b8106a8718e48a4b1037bf3bc4b69196aee0098d30ea9512894b43",
+          "size": 16896406
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "571e4d9e6b993de27080e0081849b085d8272978d04faa098508603e185525bd",
-          "size": 693
+          "sha256": "78bbc4eb2a6bb464a6a1118beaef369445ce4ad5016e6c739b581e4f89286333",
+          "size": 658
         }
       ],
       "changes": [
+        {
+          "v": "1.4.4",
+          "notes": [
+            "Khôi phục ruột bản 1.2.7, bỏ hết VFX Họa Cảnh/skill VFX."
+          ]
+        },
         {
           "v": "1.4.3",
           "notes": [
@@ -635,7 +599,7 @@
           ]
         }
       ],
-      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX chiêu: Thiên Hạ Họa Cảnh (Community)"
+      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
     {
       "id": "chinh_canh_gioi",
