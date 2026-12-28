@@ -1,4 +1,4 @@
-// Tông chủ di tông 1.2.2 (khôi phục ruột 1.1.0, hợp game 0.3.5n) — Tông chủ Vạn Thú Sơn Trang.
+// Tông chủ di tông 1.2.8 (khôi phục ruột 1.1.0, hợp game 0.3.5n) — Tông chủ Vạn Thú Sơn Trang.
 //
 // - Xuất thân origin.tong_chu_di_tong_tong_chu (content/player), pool bốc gốc,
 //   điểm xuất phát lọc loại "rung" nên game bốc một khu rừng ngẫu nhiên.
@@ -1477,10 +1477,57 @@
     else setTimeout(() => tryAdvanceStory(tt, false), 800);
   }
 
+  // ── VFX chiêu Ấn/kỳ lân: atlas Thiên Hạ Họa Cảnh (Community) ──
+  const SKILL_VFX = [
+    ['Vạn Thú Hồi Xuân Lệnh', ['beast_palm', 'moc_heal', 'body_guard']],
+    ['Ấn Tâm Giác', ['beast_break']],
+    ['Kỳ Lân Vương Ấn', ['beast_break']],
+    ['Ngọc Lân Hộ Thể', ['beast_guard', 'body_guard']],
+    ['Vạn Thú Triều Bái', ['beast_qi', 'beast_palm']],
+    ['Sơn Hà Trấn Áp', ['earth_guard']],
+    ['Ấn Tâm Hồi Xuân', ['moc_heal']],
+    ['Tường Thụy Nhân Đức', ['moc_heal']],
+  ];
+  const vfxLast = {};
+  function playSkillVfx(mod, sheets) {
+    sheets.forEach((name, idx) => {
+      let url; try { url = mod.assetUrl('img/vfx/' + name + '.webp'); } catch (e) { return; }
+      const d = document.createElement('div');
+      const size = Math.min(window.innerWidth, window.innerHeight) * 0.72;
+      d.style.cssText = 'position:fixed;left:50%;top:46%;width:' + size + 'px;height:' + size + 'px;transform:translate(-50%,-50%);z-index:99990;pointer-events:none;background-image:url("' + url + '");background-size:400% 300%;background-repeat:no-repeat;mix-blend-mode:screen;opacity:0.95';
+      document.body.appendChild(d);
+      let frame = 0;
+      const iv = setInterval(() => {
+        d.style.backgroundPosition = ((frame % 4) * 100 / 3) + '% ' + (Math.floor(frame / 4) * 50) + '%';
+        frame++;
+        if (frame >= 12) { clearInterval(iv); d.remove(); }
+      }, 90 + idx * 15);
+    });
+  }
+  function watchSkillVfx(mod) {
+    if (window.__tongChuSkillVfx) return; window.__tongChuSkillVfx = true;
+    const check = (text) => {
+      if (!text || text.length > 4000) return;
+      for (const [skill, sheets] of SKILL_VFX) {
+        if (text.includes(skill)) {
+          const now = Date.now();
+          if (now - (vfxLast[skill] || 0) < 1800) return;
+          vfxLast[skill] = now;
+          playSkillVfx(mod, sheets);
+          try { mod.log('VFX Họa Cảnh: ' + skill); } catch (e) {}
+          return;
+        }
+      }
+    };
+    new MutationObserver((muts) => {
+      for (const m of muts) for (const n of m.addedNodes) check(n.textContent || '');
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.7',
+    version: '1.2.8',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1929,7 +1976,9 @@
         },
       });
     },
+
     ready(tt, mod) {
+      try { watchSkillVfx(mod); } catch (e) {}
       storyMod = mod || storyMod;
       storyTt = tt;
       setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
