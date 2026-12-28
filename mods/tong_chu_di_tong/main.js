@@ -48,6 +48,7 @@
   // 6 cấp ứng cảnh giới chủ Phàm Nhân..Hóa Thần, tự tiến hóa không điều
   // kiện; máu + công thường chuẩn hóa = 2,5x người chơi lúc dựng trận.
   const FLAG_KY_LAN = 'tong_chu_di_tong_ky_lan_id';
+  const FLAG_HOA_HINH = 'tong_chu_di_tong_ky_lan_hoa_hinh';
   const KY_LAN_TIERS = [
     { template: 'enemy.tong_chu_di_tong_an_tam_au_lan', ten: 'Thánh Huyết Ấu Lân', canh: 'Phàm Nhân', img: 'img/ky_lan/cap1.webp', skillSlots: 2, traitSlots: 1,
       skills: ['chieu.tong_chu_di_tong_an_tam_giac', 'chieu.tong_chu_di_tong_tuong_thuy_nhan_duc'],
@@ -78,6 +79,17 @@
   function kyLanTierOf(run) {
     const realm = run && run.nhanVat ? (run.nhanVat.canhGioi || 0) : 0;
     return Math.max(0, Math.min(5, realm));
+  }
+  function kyLanHoaHinh(run) { return !!(run && run.flags && run.flags[FLAG_HOA_HINH]); }
+  function applyKyLanForm(tt, mod) {
+    try {
+      const run = tt.state() && tt.state().run;
+      const human = kyLanHoaHinh(run) && kyLanTierOf(run) >= 5;
+      const url = mod.assetUrl(human ? 'img/ky_lan/chan_dung_hoa_hinh.webp' : 'img/ky_lan/chan_dung_cap6.webp');
+      const def = KY_LAN_TIERS[5];
+      for (const form of ['au', 'truong', 'dai', 'hoa']) tt.assets.set('portrait', 'familiar.' + def.template + '.' + form, url);
+      tt.assets.set('enemy', def.template, url);
+    } catch (e) {}
   }
   // Đồng bộ trong transaction (action): đổi khuôn/cảnh giới theo chủ.
   function syncKyLanRun(run, mod) {
@@ -118,6 +130,7 @@
       nv.familiarSlots = nv.familiarSlots.map((id) => (id === f.id ? null : id));
     }
     nv.petSlot = f.id;
+    if (changed && tier >= 5) run.flags[FLAG_HOA_HINH] = 1;
     if (changed && mod) mod.log('Ấn Tâm Kỳ Lân tiến hóa thành ' + def.ten + ' (cấp ' + (tier + 1) + '/6, ' + def.canh + '), bản mệnh đồng bộ cảnh giới chủ.');
     return changed ? tier : -2;
   }
@@ -184,7 +197,10 @@
     vid.playsInline = true; vid.setAttribute('playsinline', '');
     vid.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050a0e';
     const veil = document.createElement('div'); veil.className = 'tcdt-veil';
-    overlay.append(vid, veil, top);
+    const humanImg = document.createElement('img');
+    humanImg.alt = ''; humanImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;z-index:1';
+    if (tier >= 5) { try { humanImg.src = storyMod.assetUrl('img/ky_lan/hoa_hinh.webp'); } catch (e) {} setTimeout(() => { humanImg.style.opacity = '1'; title.textContent = 'Ấn Tâm Kỳ Lân hóa hình · Thánh Huyết Ấn Tâm Kỳ Lân Vương'; }, 7600); }
+    overlay.append(vid, humanImg, veil, top);
     document.body.append(overlay);
     let done = false, blobUrl = null, safety = null;
     let soundOn = true;
@@ -1427,7 +1443,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.2.3',
+    version: '1.2.4',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1465,6 +1481,14 @@
       });
       mod.addAction('dong_bo_ky_lan', (ctx) => {
         try { syncKyLanRun(ctx.run, mod); } catch (e) { mod.log('Đồng bộ kỳ lân lỗi: ' + e.message); }
+        return 'khong_tick';
+      });
+      mod.addAction('doi_hinh_ky_lan', (ctx) => {
+        const run = ctx.run;
+        if (!run || kyLanTierOf(run) < 5 || !findKyLan(run)) throw new tt.core['kernel/context'].LoiNguoiChoi('Kỳ lân đạt cấp 6 Hóa Thần mới hóa hình được.');
+        run.flags = run.flags || {};
+        run.flags[FLAG_HOA_HINH] = run.flags[FLAG_HOA_HINH] ? 0 : 1;
+        mod.log(run.flags[FLAG_HOA_HINH] ? 'Ấn Tâm Kỳ Lân hóa hình người (chỉ đổi hình dạng).' : 'Ấn Tâm Kỳ Lân về nguyên hình (chỉ đổi hình dạng).');
         return 'khong_tick';
       });
       // Thánh huyết: máu + công thường kỳ lân = 2,5x người chơi thật.
@@ -1842,8 +1866,19 @@
                 kyImg.alt = defNow.ten;
                 kyImg.style.cssText = 'width:100%;max-width:520px;border-radius:8px;display:block';
                 kyImg.onerror = () => { kyImg.style.display = 'none'; };
-                try { kyImg.src = mod.assetUrl(defNow.img); } catch (e) { kyImg.style.display = 'none'; }
+                const humanNow = tNow >= 5 && kyLanHoaHinh(runNow);
+                try { kyImg.src = mod.assetUrl(humanNow ? 'img/ky_lan/hoa_hinh.webp' : defNow.img); } catch (e) { kyImg.style.display = 'none'; }
                 kyBox.append(kyTitle, kyText, kyImg);
+                if (tNow >= 5) {
+                  const btnForm = document.createElement('button');
+                  btnForm.textContent = humanNow ? 'Về nguyên hình kỳ lân' : 'Hóa hình người';
+                  btnForm.style.cssText = 'margin-top:8px;padding:6px 12px;cursor:pointer';
+                  btnForm.onclick = () => { try { tt.game.modAction(MOD_ID, 'doi_hinh_ky_lan', {}); applyKyLanForm(tt, mod); draw(); } catch (e) { kyText.textContent = 'Lỗi: ' + e.message; } };
+                  const formNote = document.createElement('div');
+                  formNote.style.cssText = 'margin-top:6px;opacity:.85';
+                  formNote.textContent = humanNow ? 'Đang hóa hình người — chỉ đổi hình dạng, chỉ số và chiêu giữ nguyên.' : 'Đang nguyên hình kỳ lân — bấm để hóa hình người, chỉ đổi hình dạng.';
+                  kyBox.append(btnForm, formNote);
+                }
               } else {
                 kyText.textContent = 'Ấp nở Trứng Ấn Tâm Kỳ Lân để nhận bản mệnh linh thú 6 cấp, đồng bộ cảnh giới Phàm Nhân tới Hóa Thần.';
                 kyBox.append(kyTitle, kyText);
@@ -1860,13 +1895,13 @@
     ready(tt, mod) {
       storyMod = mod || storyMod;
       storyTt = tt;
-      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); }, 900);
+      setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); applyKyLanForm(tt, mod); }, 900);
       const auto = () => {
         try {
           const run = tt.state().run;
           if (!run || (run.nam || 0) === storyLastTry) return;
           storyLastTry = run.nam || 0;
-          setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600);
+          setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 600);
         } catch (e) { /* chưa vào kiếp */ }
       };
       tt.on('timePass', auto);
@@ -1883,7 +1918,7 @@
       tt.on('combatEnd', () => { trySyncKyLan(tt); storyRetry(tt); });
       setInterval(() => { if (storyQueued) tryAdvanceStory(tt, false); }, 4000);
       tt.on('runStart', () => setTimeout(() => { try { tt.game.modAction(MOD_ID, 'cap_an_moi', {}); tt.game.modAction(MOD_ID, 'gan_nhan_ngu_thu', {}); tt.game.modAction(MOD_ID, 'don_ghe', {}); tt.game.modAction(MOD_ID, 'cap_tam_phap', {}); tt.game.modAction(MOD_ID, 'cap_ngu_luc', {}); } catch (e) {} trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 900));
-      tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); tryAdvanceStory(tt, false); }, 600));
+      tt.on('breakthrough', () => setTimeout(() => { trySyncKyLan(tt); applyKyLanForm(tt, mod); tryAdvanceStory(tt, false); }, 600));
       tt.on('itemGained', (e) => {
         if (e && e.id === ITEM_ID) tt.ui.toast('Đã nhận Vạn Thú Ngự Ấn vào túi đồ.');
         if (e && e.id === EGG_ID) tt.ui.toast('Đã nhận Trứng Ấn Tâm Kỳ Lân vào túi đồ.');
