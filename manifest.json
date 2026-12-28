@@ -331,7 +331,7 @@
     {
       "id": "tong_chu_di_tong",
       "name": "Tông chủ di tông",
-      "version": "1.4.4",
+      "version": "1.4.5",
       "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
       "rules": true,
       "files": [
@@ -344,8 +344,8 @@
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
           "pack": "content/enemies/an_tam_ky_lan.yaml",
-          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9",
-          "size": 5126
+          "sha256": "d03b13398179ff9158f60c5a0d08292c88a5b54f01f52303a35770ba7a05fcd6",
+          "size": 5021
         },
         {
           "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
@@ -386,8 +386,8 @@
         {
           "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
           "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
-          "sha256": "6e7190b7242b419ea9fec1eb445427b2e0864acd871e0dbcb90747e4f241c008",
-          "size": 1069
+          "sha256": "dfb48a6c68c5b50ab21636498bf5001416227d5c42bb2af78420058b10cd8002",
+          "size": 1036
         },
         {
           "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
@@ -566,38 +566,18 @@
         {
           "path": "mods/tong_chu_di_tong/main.js",
           "pack": "main.js",
-          "sha256": "900c7ec866b8106a8718e48a4b1037bf3bc4b69196aee0098d30ea9512894b43",
-          "size": 16896406
+          "sha256": "5d000c8822f82410ad3c7df66adcf4c39a2d59082cd8568209b314e2c3f98af3",
+          "size": 16897602
         },
         {
           "path": "mods/tong_chu_di_tong/mod.yaml",
           "pack": "mod.yaml",
-          "sha256": "78bbc4eb2a6bb464a6a1118beaef369445ce4ad5016e6c739b581e4f89286333",
+          "sha256": "91a6f1be3bd4c04477190ea071090f986994d2f3addf62409a66fffa94073a91",
           "size": 658
         }
       ],
       "changes": [
-        {
-          "v": "1.4.4",
-          "notes": [
-            "Khôi phục ruột bản 1.2.7, bỏ hết VFX Họa Cảnh/skill VFX."
-          ]
-        },
-        {
-          "v": "1.4.3",
-          "notes": [
-            "Sửa SHA-256 manifest khớp từng file, cài/cập nhật được.",
-            "VFX Họa Cảnh bắt chiêu Ấn/kỳ lân bằng sự kiện afterSkill chính thức.",
-            "Avatar kỳ lân mọi cấp/hóa hình và icon trứng đăng ký lại định kỳ, chân dung chuẩn 384x480.",
-            "Ngự lực kỳ lân trần 29 từ cấp 2, đồng bộ tiến hóa mỗi 0,4 giây và ngay khi đột phá/vào trận."
-          ]
-        },
-        {
-          "v": "1.4.2",
-          "notes": [
-            "sửa VFX Ấn kích hoạt trực tiếp khi bấm Vạn Thú Hồi Xuân Lệnh."
-          ]
-        }
+        "1.4.5: kỳ lân bản mệnh không còn spawn làm địch hoang dã/săn yêu (bỏ dia_hinh 6 khuôn + tộc), icon trứng đăng ký lại ở ready, ngự lực kỳ lân trần 29 mọi cấp để cấp 4-5 vào trận."
       ],
       "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận)"
     },
