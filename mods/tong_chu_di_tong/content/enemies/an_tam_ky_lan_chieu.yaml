@@ -1,34 +1,23 @@
-# Thánh Huyết Ấn Tâm Quyết — dòng chiêu độc nhất của Ấn Tâm Kỳ Lân.
-# 1.5.3 bộ Thánh Huyết Nghịch Lưu (Tội Huyết): địch đánh kỳ lân/chủ nhân
-# hoặc trúng chiêu kỳ lân nhận tầng Tội Huyết (engine: sunder ratio 0.1,
-# mỗi tầng +10% sát thương trực tiếp nhận vào + cắt hộ thể, làm mới 3 lượt).
-# Đủ 5 tầng nổ sát thương = công kỳ lân x2 (main.js patch firePerks),
-# xóa hết tầng rồi tích lại. Uy Giác/Vương Ấn nhân thêm 1,5 ở 1.5.3.
+# Thánh Huyết Ấn Tâm Quyết — dòng chiêu độc nhất của Ấn Tâm Kỳ Lân,
+# mạnh dần theo cấp tiến hóa. 1.5.1: uy x1,5 so với 1.5.0 (scale bá hơn chiêu thường).
 - id: chieu.tong_chu_di_tong_an_tam_giac
   ten: Ấn Tâm Giác
   dang: cong
-  uy: 2.03
+  uy: 1.35
   hoi: 1
   body: true
-  effects:
-    - { kind: sunder, turns: 3, ratio: 0.1, chance: 1 }
-  bonusIf: { when: { targetStatus: sunder }, add: 0.3 }
 - id: chieu.tong_chu_di_tong_ngoc_lan_ho_the
   ten: Ngọc Lân Hộ Thể
   dang: thu
   uy: 1.05
   hoi: 3
-  scope: self
-  effects:
-    - { kind: reflect, turns: 2, ratio: 0.2, chance: 1, whileShield: true }
+  scope: allies
 - id: chieu.tong_chu_di_tong_van_thu_trieu_bai
   ten: Vạn Thú Triều Bái
   dang: khong_che
   uy: 0.75
   hoi: 4
   scope: all
-  effects:
-    - { kind: sunder, turns: 3, ratio: 0.1, chance: 1 }
 - id: chieu.tong_chu_di_tong_son_ha_tran_ap
   ten: Sơn Hà Trấn Áp
   dang: cong
@@ -36,8 +25,6 @@
   hoi: 4
   he: tho
   scope: all
-  effects:
-    - { kind: sunder, turns: 3, ratio: 0.1, chance: 1 }
 - id: chieu.tong_chu_di_tong_an_tam_hoi_xuan
   ten: Ấn Tâm Hồi Xuân
   dang: hoi_phuc
@@ -51,14 +38,11 @@
 - id: chieu.tong_chu_di_tong_ky_lan_vuong_an
   ten: Kỳ Lân Vương Ấn
   dang: cong
-  uy: 2.48
+  uy: 1.65
   hoi: 3
   body: true
   pierce: 0.3
-  consume: { status: sunder, ratio: 0.16 }
   bonusIf: { when: { targetHpBelow: 0.4 }, add: 0.53 }
-  effects:
-    - { kind: sunder, turns: 3, ratio: 0.1, chance: 1 }
 - id: chieu.tong_chu_di_tong_tuong_thuy_nhan_duc
   ten: Tường Thụy Nhân Đức
   dang: hoi_phuc
