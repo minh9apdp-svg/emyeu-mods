@@ -1,0 +1,11 @@
+id: chinh_canh_gioi
+name: Chỉnh Cảnh Giới
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5n"
+author: emyeu
+description: |
+  Công cụ test: panel chọn cảnh giới Phàm Nhân đến Hóa Thần và tiểu cảnh giới,
+  áp dụng ngay cho nhân vật hiện tại. Tu vi về 0, thọ nguyên bù nếu cần.
+  Đổi luật, khóa Tỉ thí. Sao lưu save trước khi dùng.
+script: main.js
