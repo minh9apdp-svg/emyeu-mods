@@ -1,566 +1,574 @@
 {
- "updated": "2026-12-28T14:21:24+07:00",
- "hub": {
-  "id": "emyeu_hub",
-  "name": "Emyeu Hub",
-  "version": "1.0.7",
-  "files": [
-   {
-    "path": "mods/emyeu_hub/main.js",
-    "pack": "main.js",
-    "sha256": "63b8521c227a3996157bca56a58bc1cd5f98653ea578a893afe4f0ee2af93760"
-   },
-   {
-    "path": "mods/emyeu_hub/mod.yaml",
-    "pack": "mod.yaml",
-    "sha256": "51a217d1621dab55bba81a5417afc8051ced194a8075fe91873362bd074e78f5"
-   },
-   {
-    "path": "mods/emyeu_hub/img/emyeu.webp",
-    "pack": "img/emyeu.webp",
-    "sha256": "98b7a1fa7eabe851e5e1ecde16258b6cbdd200eb59ce07b9bf8672c141725c74"
-   }
-  ],
-  "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
-  "rules": false,
-  "changes": [
-   {
-    "v": "1.0.7",
-    "notes": [
-     "Hiển thị dòng credit của Tông chủ di tông trong danh sách mod."
+  "updated": "2026-12-28T14:45+07:00",
+  "hub": {
+    "id": "emyeu_hub",
+    "name": "Emyeu Hub",
+    "version": "1.0.7",
+    "files": [
+      {
+        "path": "mods/emyeu_hub/main.js",
+        "pack": "main.js",
+        "sha256": "63b8521c227a3996157bca56a58bc1cd5f98653ea578a893afe4f0ee2af93760"
+      },
+      {
+        "path": "mods/emyeu_hub/mod.yaml",
+        "pack": "mod.yaml",
+        "sha256": "51a217d1621dab55bba81a5417afc8051ced194a8075fe91873362bd074e78f5"
+      },
+      {
+        "path": "mods/emyeu_hub/img/emyeu.webp",
+        "pack": "img/emyeu.webp",
+        "sha256": "98b7a1fa7eabe851e5e1ecde16258b6cbdd200eb59ce07b9bf8672c141725c74"
+      }
+    ],
+    "desc": "Trình cài/cập nhật Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn từ GitHub. Không đổi luật.",
+    "rules": false,
+    "changes": [
+      {
+        "v": "1.0.7",
+        "notes": [
+          "Hiển thị dòng credit của Tông chủ di tông trong danh sách mod."
+        ]
+      },
+      {
+        "v": "1.0.6",
+        "notes": [
+          "Tải file từ 3 nguồn luân phiên, mã kiểm lệch thì tự tải lại nguồn khác."
+        ]
+      },
+      {
+        "v": "1.0.5",
+        "notes": [
+          "Sửa lỗi xem nội dung cập nhật khi notes là chuỗi."
+        ]
+      },
+      {
+        "v": "1.0.4",
+        "notes": [
+          "Icon nổi đổi thành hình avatar thật của emyeu."
+        ]
+      },
+      {
+        "v": "1.0.3",
+        "notes": [
+          "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
+        ]
+      },
+      {
+        "v": "1.0.2",
+        "notes": [
+          "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."
+        ]
+      },
+      {
+        "v": "1.0.1",
+        "notes": [
+          "Chỉ còn Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn.",
+          "Hỗ trợ tải file lớn chia khúc (parts) kèm kiểm SHA-256 từng khúc và toàn file."
+        ]
+      },
+      {
+        "v": "1.0.0",
+        "notes": [
+          "Bản đầu tiên: tick chọn mod, cài/cập nhật/gỡ, báo bản mới khi vào game."
+        ]
+      }
     ]
-   },
-   {
-    "v": "1.0.6",
-    "notes": [
-     "Tải file từ 3 nguồn luân phiên, mã kiểm lệch thì tự tải lại nguồn khác."
-    ]
-   },
-   {
-    "v": "1.0.5",
-    "notes": [
-     "Sửa lỗi xem nội dung cập nhật khi notes là chuỗi."
-    ]
-   },
-   {
-    "v": "1.0.4",
-    "notes": [
-     "Icon nổi đổi thành hình avatar thật của emyeu."
-    ]
-   },
-   {
-    "v": "1.0.3",
-    "notes": [
-     "Nút nổi hình emyeu, kéo di chuyển được và nhớ vị trí."
-    ]
-   },
-   {
-    "v": "1.0.2",
-    "notes": [
-     "Đọc manifest qua GitHub API chống cache cũ; thêm nút Hub nổi nhỏ góc trái dưới."
-    ]
-   },
-   {
-    "v": "1.0.1",
-    "notes": [
-     "Chỉ còn Thiên Mệnh Nghịch Thiên và Vạn Thú Ngự Ấn.",
-     "Hỗ trợ tải file lớn chia khúc (parts) kèm kiểm SHA-256 từng khúc và toàn file."
-    ]
-   },
-   {
-    "v": "1.0.0",
-    "notes": [
-     "Bản đầu tiên: tick chọn mod, cài/cập nhật/gỡ, báo bản mới khi vào game."
-    ]
-   }
+  },
+  "mods": [
+    {
+      "id": "thien_menh_nghich_thien",
+      "name": "Thiên Mệnh Nghịch Thiên",
+      "version": "2.8.1",
+      "files": [
+        {
+          "path": "mods/thien_menh_nghich_thien/main.js",
+          "pack": "main.js",
+          "sha256": "fd532b6a9b442caa0084519b748d0ca82319d8c9a3a4ddf5ad6e5289a564f820"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "3541e83a5abab6206d094442279afe7ff55089d841d7a018b48f14db746f122f"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
+          "pack": "img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
+          "sha256": "6c606ceb78966daf302abe1d6f93d43d62def3167b40a931672754869fe7e61d"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
+          "pack": "img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
+          "sha256": "4f93b090fb0d9cfc31ea088ed4417bc3bdda8af34945172162c5e61ca582ac7c"
+        },
+        {
+          "path": "mods/thien_menh_nghich_thien/img/man/tmnt_vtht_thien_menh_chi_chu.webp",
+          "pack": "img/man/tmnt_vtht_thien_menh_chi_chu.webp",
+          "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
+        }
+      ],
+      "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.1 khớp game 0.3.5k, log Mods sạch.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "2.8.1",
+          "notes": [
+            "Khớp game 0.3.5k: sửa phí chiêu Hàn Hư Tỏa Không Quyết (40→50), khôi phục vào đấu giá/kho tông môn.",
+            "Cập nhật 3 patch giao diện bị bỏ do dấu mã nguồn đổi (needInfo, NeedList, ThongTinVat).",
+            "Chỉnh giá vật phẩm và tỉ lệ nguyên liệu bí phương vào khung validator; chí bảo đặt giá tối thiểu trong khung, bị động thật giữ nguyên.",
+            "Bổ sung 3 tranh minh họa vào img/man; gán toc/chung cho 2 địch Độ Kiếp; đan sư cầu tự từ Trúc Cơ."
+          ]
+        },
+        {
+          "v": "2.8.0",
+          "notes": [
+            "Mở rộng theo thiết kế gốc (emyeu): 10 vật phẩm, 4 địch, 10 sự kiện mới cho Đại Thừa, Độ Kiếp và hai nhánh Thư/Giáp."
+          ]
+        },
+        {
+          "v": "2.7.3",
+          "notes": [
+            "Loại Hàn Hư Tỏa Không Quyết khỏi lô đấu giá và kho tông môn: vật phẩm này không đăng ký được trong game, khiến validator báo lỗi nội dung và kéo theo content của mod khác bị loại."
+          ]
+        },
+        {
+          "v": "2.7.2",
+          "notes": [
+            "Bản vá tương thích 0.3.5j: guard replaceScreen/modifier, chuẩn hóa đường dẫn addContent. Giữ nguyên tính năng và sức mạnh gốc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van_thu_ngu",
+      "name": "Vạn Thú Ngự Ấn",
+      "version": "1.0.3",
+      "files": [
+        {
+          "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
+          "pack": "content/items/van_thu_ngu.yaml",
+          "sha256": "85b94d7acfe56647e016f28620b8870b9292c15a7f7524243c64bc8d3d5aee9a"
+        },
+        {
+          "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp",
+          "pack": "img/vat/van_thu_ngu_an.webp",
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
+        },
+        {
+          "path": "mods/van_thu_ngu/main.js",
+          "pack": "main.js",
+          "sha256": "f7e59720a4954b194856ea4720ad5378660b617f6ae54173604ee1cd5700faf3"
+        },
+        {
+          "path": "mods/van_thu_ngu/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "7da875e451dc3eba7a0a23f44e1231901aeafd37d9b8c6b74827d1f5f2d384f8"
+        }
+      ],
+      "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "1.0.3",
+          "notes": [
+            "Icon mới: ấn ngọc kỳ lân phong cách công bút đạm thái khớp art game."
+          ]
+        },
+        {
+          "v": "1.0.2",
+          "notes": [
+            "Hub trao vật phẩm thẳng trong action, không còn mở sự kiện nhận đồ (sự kiện có thể mất khỏi registry khi content bị loại vì lỗi của mod khác)."
+          ]
+        },
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Sửa khớp bản game 0.3.5j: loại sự kiện, mô tả cảnh giới, icon 128×128, hub bắt lỗi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tu_nghe_tai_cau_truc",
+      "name": "Tứ Nghệ – Tái Cấu Trúc",
+      "version": "0.20.6",
+      "desc": "Tái cấu trúc Tứ Nghệ: tay nghề, đồ Tinh Phẩm, khảo hạch thực chiến, Linh Điền bàn cờ, Vạn Yêu Lâu, kinh tế nguyên liệu.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/tu_nghe_tai_cau_truc/main.js",
+          "pack": "main.js",
+          "sha256": "aca80ffa627528a63c56076717cfe6ade970315f8f205a2ebece43225d82b258"
+        },
+        {
+          "path": "mods/tu_nghe_tai_cau_truc/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "2faba1d78d3d59bf5dfcdb37822c5ece9bc41cf248ddbfd92d54fceb75844e4f"
+        }
+      ],
+      "changes": [
+        {
+          "v": "0.20.6",
+          "notes": [
+            "Thêm vào Emyeu Hub."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vk_chuong_thien_binh",
+      "name": "Vạn Kiếp Chưởng Thiên Bình",
+      "version": "1.1.1",
+      "desc": "Thêm dị bảo Nghịch Thiên Chưởng Thiên Bình (có ảnh riêng): pháp khí theo kiếp, chiêu hồi phục Lục Dịch Hồi Xuân, cây linh điền chín nhanh. Tùy chọn Cách nhận bình: nhặt ở sự kiện Bình xanh bên suối ngoài hoang dã, hoặc vào kiếp là có sẵn trong túi. (tác giả Kdarknessk, nguồn Vạn Kiếp Hub)",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/vk_chuong_thien_binh/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "ff64d79ff6c8dacf3dd9baca499efa20f7a39befbce4257c0b7702334d300ebc"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/main.js",
+          "pack": "main.js",
+          "sha256": "87a2ce624f06393c069a5040179b79d307b17fa0b5e8c55907948b7121bcf096"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/README.md",
+          "pack": "README.md",
+          "sha256": "ebe356ddba6ccda603a6257ac7e8026198313d592d67fe8595e5c96c58d435e9"
+        },
+        {
+          "path": "mods/vk_chuong_thien_binh/img/chuong_thien_binh.webp",
+          "pack": "img/chuong_thien_binh.webp",
+          "sha256": "f88b6098f289d5ded61ed6bc185ee191ea04d20b7434439e68aee4084461f09b"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.1.1",
+          "notes": [
+            "Thêm vào Emyeu Hub, lấy từ Vạn Kiếp Hub của Kdarknessk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_tu",
+      "name": "Thể Tu",
+      "version": "1.2.0",
+      "desc": "Thêm vào Emyeu Hub theo yêu cầu của Ninh.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/the_tu/README.md",
+          "pack": "README.md",
+          "sha256": "f613ee764eb75f8f86747177c90dd3973cc16408941c196ba526bf78d399f938"
+        },
+        {
+          "path": "mods/the_tu/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "79c7c77f4e7c7f444bd66344adebe57ffb0ca8cb6a3d0334cee3516af26001fe"
+        },
+        {
+          "path": "mods/the_tu/main.js",
+          "pack": "main.js",
+          "sha256": "f5757f2eb42b2b29919ccbf2c41d50d19300aef056257c7bc9fde92a12c8e5d0"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.2.0",
+          "notes": [
+            "Thêm vào Emyeu Hub."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chan_linh_khac",
+      "name": "Chân Linh Khắc",
+      "version": "1.0.2",
+      "desc": "Thêm 8 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ, Tầm nhìn.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/chan_linh_khac/content/meta/chan_linh_khac.yaml",
+          "pack": "content/meta/chan_linh_khac.yaml",
+          "sha256": "005be92ffb749313af5806f436e3b29119652c9329101be2959ea13b0e55c8d1"
+        },
+        {
+          "path": "mods/chan_linh_khac/main.js",
+          "pack": "main.js",
+          "sha256": "75850e4787a2388f3eecaab4205bb84932902a1e2b988fc97f372a691ce14364"
+        },
+        {
+          "path": "mods/chan_linh_khac/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "b8a5687451cd7ad0e2446e52002bd11c15ed843bf68c2778f7c13d9a86a62879"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.0.2",
+          "notes": [
+            "Bỏ dòng khắc Tầm nhìn."
+          ]
+        },
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Sửa id dòng khắc thành mo_khoa.chan_linh_khac_<tên> đúng validator."
+          ]
+        },
+        {
+          "v": "1.0.0",
+          "notes": [
+            "Bản đầu: 8 dòng khắc mới ở Bến Vong Xuyên."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tong_chu_di_tong",
+      "name": "Tông chủ di tông",
+      "version": "1.2.1",
+      "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
+      "rules": true,
+      "files": [
+        {
+          "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
+          "pack": "content/encounters/di_tong_phuc_hung.yaml",
+          "sha256": "0144023801140f7b7260b02fe7f829f9c9dde1836b3d33970515ad1833e145e3"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
+          "pack": "content/enemies/an_tam_ky_lan.yaml",
+          "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
+          "pack": "content/enemies/an_tam_ky_lan_chieu.yaml",
+          "sha256": "05557d7537e562bc774bbd0c269c5073c7c97a43275af2a79ceda0e10edd4152"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
+          "pack": "content/enemies/ke_diet_tong.yaml",
+          "sha256": "67c2c0e1dc1f20637f1158ea21d66e9198c7e4f12c3740c943d999fa8068cf96"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
+          "pack": "content/items/trung_an_tam_ky_lan.yaml",
+          "sha256": "777f0f7a010b6f8d904d9666d0e63733adad2a5ca74d0508888c17108b053884"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
+          "pack": "content/items/trung_linh_mieu.yaml",
+          "sha256": "efd825ea7281e2db4f965549010011053873494c463105d6a9b59baa675ab144"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
+          "pack": "content/items/van_thu_ngu.yaml",
+          "sha256": "5b59b392455201cd1a9bdcbcb5ef8e8fc26614d6a979202eb7ca15dad130def6"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
+          "pack": "content/player/tong_chu_di_tong.yaml",
+          "sha256": "a3cc8ac9ee3cfbfdd55dfecbce91ac644af17214b183897af4cce4038600afdf"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
+          "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
+          "sha256": "6e7190b7242b419ea9fec1eb445427b2e0864acd871e0dbcb90747e4f241c008"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
+          "pack": "img/cot_truyen/an_tam_ky_lan.webp",
+          "sha256": "5210fb24a8fa109ac496168c61ca61d4b7feef5513a84829d6026f680eeba007"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/de_tu.webp",
+          "pack": "img/cot_truyen/de_tu.webp",
+          "sha256": "9fb65e2f548ecc58b25053fe6b023343fb498536f9f92bba77e6dd3c324405e6"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_day_thu.webp",
+          "pack": "img/cot_truyen/hoi_tuong_day_thu.webp",
+          "sha256": "b91b4011163e5584e6c1b2e17fa78520614fd692bc02f1928c1141629e21c711"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "pack": "img/cot_truyen/hoi_tuong_dem_chay.webp",
+          "sha256": "b8ff198a1b54649f4cc60721100a8704f3f76321a3b8b40d726f2dcfe8566f94"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "pack": "img/cot_truyen/hoi_tuong_thinh_thoi.webp",
+          "sha256": "555e47619da52f4afbac860796b3b78ab0cb583097831918dc60ba680274ba88"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/ket_cuc.webp",
+          "pack": "img/cot_truyen/ket_cuc.webp",
+          "sha256": "19bab3d57295f8a4c302db7f514f3f705629d88ab003cb9203f920cd07eaa09e"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/nghe_don.webp",
+          "pack": "img/cot_truyen/nghe_don.webp",
+          "sha256": "b0f716b0af3df8b6de010ce7ee208735999f8db1b396a2afae5c3330c1e291f0"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/quyet_chien.webp",
+          "pack": "img/cot_truyen/quyet_chien.webp",
+          "sha256": "02020f000c2fbe9ea5c65ede17ac348e67e5bb9b7d887f57e0d02500d01745b2"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_mon.webp",
+          "pack": "img/cot_truyen/son_mon.webp",
+          "sha256": "f78f5327da4a0d0cec82456d9c6557c912ba531c35593a40fe212ab7f07f1ddd"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/son_trang_bi_diet.webp",
+          "pack": "img/cot_truyen/son_trang_bi_diet.webp",
+          "sha256": "84bfc42b171dd03b6200166b083cfca47c051d5b77bede6feb0594e765bb3ec5"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
+          "pack": "img/cot_truyen/trao_an.webp",
+          "sha256": "c970371d607e591e4e17b4259d58fb2e89d2df6208a035965f3be7e771eec384"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap1.webp",
+          "pack": "img/ky_lan/cap1.webp",
+          "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap2.webp",
+          "pack": "img/ky_lan/cap2.webp",
+          "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap3.webp",
+          "pack": "img/ky_lan/cap3.webp",
+          "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap4.webp",
+          "pack": "img/ky_lan/cap4.webp",
+          "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap5.webp",
+          "pack": "img/ky_lan/cap5.webp",
+          "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/cap6.webp",
+          "pack": "img/ky_lan/cap6.webp",
+          "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
+          "pack": "img/ky_lan/chan_dung_cap1.webp",
+          "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap2.webp",
+          "pack": "img/ky_lan/chan_dung_cap2.webp",
+          "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap3.webp",
+          "pack": "img/ky_lan/chan_dung_cap3.webp",
+          "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap4.webp",
+          "pack": "img/ky_lan/chan_dung_cap4.webp",
+          "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap5.webp",
+          "pack": "img/ky_lan/chan_dung_cap5.webp",
+          "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap6.webp",
+          "pack": "img/ky_lan/chan_dung_cap6.webp",
+          "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
+          "sha256": "20abc3b8d5351852d9501829166809d31edd5388aa488dc247e2a7a4ba3dc305"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
+          "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
+          "pack": "img/vat/van_thu_ngu_an.webp",
+          "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/main.js",
+          "pack": "main.js",
+          "sha256": "744f1ec630b28417bd5a64a7c5b1284717998bb0afe3bd0a8a268f6bebab345f"
+        },
+        {
+          "path": "mods/tong_chu_di_tong/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "ee124da227a2755da84c398481f34c8f5c999d90ff374bb28434a10cd4b5174d"
+        }
+      ],
+      "changes": [
+        {
+          "v": "1.2.1",
+          "notes": [
+            "Video kỳ lân động 6 cấp đổi sang WebM alpha nền trong suốt thật, hết khung đen trong panel, ngự linh và trận chiến.",
+            "Sửa khung video bị thu nhỏ/cắt mép trong trận và thẻ ngự linh: hiển thị trọn kỳ lân, căn giữa đội hình.",
+            "Đăng ký rõ icon Vạn Thú Ngự Ấn và trứng kỳ lân để túi đồ tải được hình. Đối chiếu bảng game 0.3.5n."
+          ]
+        },
+        {
+          "v": "1.2.0",
+          "notes": [
+            "Ấn Tâm Kỳ Lân động đủ 6 cấp kiểu A bỏ aura: trận pháp dưới chân thang ngọc tới vàng càng cấp cao càng hoành tráng, đuôi/chân/đầu chuyển động nhẹ không bóng mờ.",
+            "Chân dung ngự linh 6 cấp vẽ lại trắng ngọc sừng vàng khác biệt từng cấp; phần ngự linh, trận chiến và panel mod hiện kỳ lân động loop theo cấp hiện tại.",
+            "Video động nhúng thẳng trong main.js để load chắc chắn; cutscene mở đầu, tiến hóa và cốt truyện giữ nguyên."
+          ]
+        },
+        {
+          "v": "1.1.1",
+          "notes": [
+            "Sửa lỗi YAML dòng author."
+          ]
+        },
+        {
+          "v": "1.1.0",
+          "notes": [
+            "Cutscene tiến hóa Ấn Tâm Kỳ Lân làm lại kiểu Pokemon cho đủ 5 lần tiến hóa cấp 1→2 tới 5→6: phát sáng trắng, nhấp nháy hình cũ/mới nhanh dần, pháp trận Ấn Tâm, hào quang thánh huyết bùng nổ, không thuyết minh.",
+            "Video tiến hóa nhúng thẳng trong main.js như cutscene mở đầu để load chắc chắn; bỏ qua được, không chiếu trùng, video lỗi thì dự phòng tranh cấp mới."
+          ]
+        },
+        {
+          "v": "1.0.1",
+          "notes": [
+            "Tiếng hò hét war trong cutscene mở đầu giảm còn một nửa nữa so với 1.0.0 (một phần tư mức ban đầu); kiếm sắt, mưa, lửa giữ nguyên, thuyết minh và thoại lão tông chủ vẫn rõ."
+          ]
+        },
+        {
+          "v": "1.0.0",
+          "notes": [
+            "Bản 1.0.0 chính thức đầu tiên: toàn bộ tính năng hiện có của Tông chủ di tông trong một bản hoàn chỉnh.",
+            "Xuất thân Tông chủ di tông không người nhà, công tắc đảm bảo nhận xuất thân; Vạn Thú Sơn Trang phái ngự thú lập mới mỗi kiếp, chết là tan theo chủ.",
+            "Bảo vật cá nhân: Vạn Thú Ngự Ấn, trứng Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy sống lại 1 lần; kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực từ Phàm Nhân.",
+            "Cốt truyện Di tông phục hưng: cutscene video lồng tiếng trầm buồn, thoại lão tông chủ già khàn, sound nền trận đánh; đệ tử nữ 12 tuổi thiên linh căn; kẻ diệt tông Hóa Thần sơ kỳ, quyết chiến sinh tử thắng đạo tâm +30, thua vào luân hồi.",
+            "Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật, khóa Tỉ thí, nên sao lưu save trước khi cài."
+          ]
+        }
+      ],
+      "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX trận pháp CC0: Clipart.Free"
+    }
   ]
- },
- "mods": [
-  {
-   "id": "thien_menh_nghich_thien",
-   "name": "Thiên Mệnh Nghịch Thiên",
-   "version": "2.8.1",
-   "files": [
-    {
-     "path": "mods/thien_menh_nghich_thien/main.js",
-     "pack": "main.js",
-     "sha256": "fd532b6a9b442caa0084519b748d0ca82319d8c9a3a4ddf5ad6e5289a564f820"
-    },
-    {
-     "path": "mods/thien_menh_nghich_thien/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "3541e83a5abab6206d094442279afe7ff55089d841d7a018b48f14db746f122f"
-    },
-    {
-     "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
-     "pack": "img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
-     "sha256": "6c606ceb78966daf302abe1d6f93d43d62def3167b40a931672754869fe7e61d"
-    },
-    {
-     "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
-     "pack": "img/man/tmnt_ht7_hon_nguyen_linh_hai.webp",
-     "sha256": "4f93b090fb0d9cfc31ea088ed4417bc3bdda8af34945172162c5e61ca582ac7c"
-    },
-    {
-     "path": "mods/thien_menh_nghich_thien/img/man/tmnt_vtht_thien_menh_chi_chu.webp",
-     "pack": "img/man/tmnt_vtht_thien_menh_chi_chu.webp",
-     "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
-    }
-   ],
-   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.1 khớp game 0.3.5k, log Mods sạch.",
-   "rules": true,
-   "changes": [
-    {
-     "v": "2.8.1",
-     "notes": [
-      "Khớp game 0.3.5k: sửa phí chiêu Hàn Hư Tỏa Không Quyết (40→50), khôi phục vào đấu giá/kho tông môn.",
-      "Cập nhật 3 patch giao diện bị bỏ do dấu mã nguồn đổi (needInfo, NeedList, ThongTinVat).",
-      "Chỉnh giá vật phẩm và tỉ lệ nguyên liệu bí phương vào khung validator; chí bảo đặt giá tối thiểu trong khung, bị động thật giữ nguyên.",
-      "Bổ sung 3 tranh minh họa vào img/man; gán toc/chung cho 2 địch Độ Kiếp; đan sư cầu tự từ Trúc Cơ."
-     ]
-    },
-    {
-     "v": "2.8.0",
-     "notes": [
-      "Mở rộng theo thiết kế gốc (emyeu): 10 vật phẩm, 4 địch, 10 sự kiện mới cho Đại Thừa, Độ Kiếp và hai nhánh Thư/Giáp."
-     ]
-    },
-    {
-     "v": "2.7.3",
-     "notes": [
-      "Loại Hàn Hư Tỏa Không Quyết khỏi lô đấu giá và kho tông môn: vật phẩm này không đăng ký được trong game, khiến validator báo lỗi nội dung và kéo theo content của mod khác bị loại."
-     ]
-    },
-    {
-     "v": "2.7.2",
-     "notes": [
-      "Bản vá tương thích 0.3.5j: guard replaceScreen/modifier, chuẩn hóa đường dẫn addContent. Giữ nguyên tính năng và sức mạnh gốc."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "van_thu_ngu",
-   "name": "Vạn Thú Ngự Ấn",
-   "version": "1.0.3",
-   "files": [
-    {
-     "path": "mods/van_thu_ngu/content/items/van_thu_ngu.yaml",
-     "pack": "content/items/van_thu_ngu.yaml",
-     "sha256": "85b94d7acfe56647e016f28620b8870b9292c15a7f7524243c64bc8d3d5aee9a"
-    },
-    {
-     "path": "mods/van_thu_ngu/img/vat/van_thu_ngu_an.webp",
-     "pack": "img/vat/van_thu_ngu_an.webp",
-     "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
-    },
-    {
-     "path": "mods/van_thu_ngu/main.js",
-     "pack": "main.js",
-     "sha256": "f7e59720a4954b194856ea4720ad5378660b617f6ae54173604ee1cd5700faf3"
-    },
-    {
-     "path": "mods/van_thu_ngu/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "7da875e451dc3eba7a0a23f44e1231901aeafd37d9b8c6b74827d1f5f2d384f8"
-    }
-   ],
-   "desc": "Ấn pháp khí phẩm Nghịch Thiên: hồi máu + hộ giáp cả đội, chiếm 1 ô kinh mạch. Kèm hub nhận vật phẩm.",
-   "rules": true,
-   "changes": [
-    {
-     "v": "1.0.3",
-     "notes": [
-      "Icon mới: ấn ngọc kỳ lân phong cách công bút đạm thái khớp art game."
-     ]
-    },
-    {
-     "v": "1.0.2",
-     "notes": [
-      "Hub trao vật phẩm thẳng trong action, không còn mở sự kiện nhận đồ (sự kiện có thể mất khỏi registry khi content bị loại vì lỗi của mod khác)."
-     ]
-    },
-    {
-     "v": "1.0.1",
-     "notes": [
-      "Sửa khớp bản game 0.3.5j: loại sự kiện, mô tả cảnh giới, icon 128×128, hub bắt lỗi."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tu_nghe_tai_cau_truc",
-   "name": "Tứ Nghệ – Tái Cấu Trúc",
-   "version": "0.20.6",
-   "desc": "Tái cấu trúc Tứ Nghệ: tay nghề, đồ Tinh Phẩm, khảo hạch thực chiến, Linh Điền bàn cờ, Vạn Yêu Lâu, kinh tế nguyên liệu.",
-   "rules": true,
-   "files": [
-    {
-     "path": "mods/tu_nghe_tai_cau_truc/main.js",
-     "pack": "main.js",
-     "sha256": "aca80ffa627528a63c56076717cfe6ade970315f8f205a2ebece43225d82b258"
-    },
-    {
-     "path": "mods/tu_nghe_tai_cau_truc/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "2faba1d78d3d59bf5dfcdb37822c5ece9bc41cf248ddbfd92d54fceb75844e4f"
-    }
-   ],
-   "changes": [
-    {
-     "v": "0.20.6",
-     "notes": [
-      "Thêm vào Emyeu Hub."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "vk_chuong_thien_binh",
-   "name": "Vạn Kiếp Chưởng Thiên Bình",
-   "version": "1.1.1",
-   "desc": "Thêm dị bảo Nghịch Thiên Chưởng Thiên Bình (có ảnh riêng): pháp khí theo kiếp, chiêu hồi phục Lục Dịch Hồi Xuân, cây linh điền chín nhanh. Tùy chọn Cách nhận bình: nhặt ở sự kiện Bình xanh bên suối ngoài hoang dã, hoặc vào kiếp là có sẵn trong túi. (tác giả Kdarknessk, nguồn Vạn Kiếp Hub)",
-   "rules": true,
-   "files": [
-    {
-     "path": "mods/vk_chuong_thien_binh/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "ff64d79ff6c8dacf3dd9baca499efa20f7a39befbce4257c0b7702334d300ebc"
-    },
-    {
-     "path": "mods/vk_chuong_thien_binh/main.js",
-     "pack": "main.js",
-     "sha256": "87a2ce624f06393c069a5040179b79d307b17fa0b5e8c55907948b7121bcf096"
-    },
-    {
-     "path": "mods/vk_chuong_thien_binh/README.md",
-     "pack": "README.md",
-     "sha256": "ebe356ddba6ccda603a6257ac7e8026198313d592d67fe8595e5c96c58d435e9"
-    },
-    {
-     "path": "mods/vk_chuong_thien_binh/img/chuong_thien_binh.webp",
-     "pack": "img/chuong_thien_binh.webp",
-     "sha256": "f88b6098f289d5ded61ed6bc185ee191ea04d20b7434439e68aee4084461f09b"
-    }
-   ],
-   "changes": [
-    {
-     "v": "1.1.1",
-     "notes": [
-      "Thêm vào Emyeu Hub, lấy từ Vạn Kiếp Hub của Kdarknessk."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "the_tu",
-   "name": "Thể Tu",
-   "version": "1.2.0",
-   "desc": "Thêm vào Emyeu Hub theo yêu cầu của Ninh.",
-   "rules": true,
-   "files": [
-    {
-     "path": "mods/the_tu/README.md",
-     "pack": "README.md",
-     "sha256": "f613ee764eb75f8f86747177c90dd3973cc16408941c196ba526bf78d399f938"
-    },
-    {
-     "path": "mods/the_tu/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "79c7c77f4e7c7f444bd66344adebe57ffb0ca8cb6a3d0334cee3516af26001fe"
-    },
-    {
-     "path": "mods/the_tu/main.js",
-     "pack": "main.js",
-     "sha256": "f5757f2eb42b2b29919ccbf2c41d50d19300aef056257c7bc9fde92a12c8e5d0"
-    }
-   ],
-   "changes": [
-    {
-     "v": "1.2.0",
-     "notes": [
-      "Thêm vào Emyeu Hub."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "chan_linh_khac",
-   "name": "Chân Linh Khắc",
-   "version": "1.0.2",
-   "desc": "Thêm 8 dòng khắc chân linh ở Bến Vong Xuyên: Khí vận, Ngộ đạo, Thần thức, Thương duyên, Phúc duyên, Chiến ý, Thủ nghệ, Tầm nhìn.",
-   "rules": true,
-   "files": [
-    {
-     "path": "mods/chan_linh_khac/content/meta/chan_linh_khac.yaml",
-     "pack": "content/meta/chan_linh_khac.yaml",
-     "sha256": "005be92ffb749313af5806f436e3b29119652c9329101be2959ea13b0e55c8d1"
-    },
-    {
-     "path": "mods/chan_linh_khac/main.js",
-     "pack": "main.js",
-     "sha256": "75850e4787a2388f3eecaab4205bb84932902a1e2b988fc97f372a691ce14364"
-    },
-    {
-     "path": "mods/chan_linh_khac/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "b8a5687451cd7ad0e2446e52002bd11c15ed843bf68c2778f7c13d9a86a62879"
-    }
-   ],
-   "changes": [
-    {
-     "v": "1.0.2",
-     "notes": [
-      "Bỏ dòng khắc Tầm nhìn."
-     ]
-    },
-    {
-     "v": "1.0.1",
-     "notes": [
-      "Sửa id dòng khắc thành mo_khoa.chan_linh_khac_<tên> đúng validator."
-     ]
-    },
-    {
-     "v": "1.0.0",
-     "notes": [
-      "Bản đầu: 8 dòng khắc mới ở Bến Vong Xuyên."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tong_chu_di_tong",
-   "name": "Tông chủ di tông",
-   "version": "1.2.0",
-   "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
-   "rules": true,
-   "files": [
-    {
-     "path": "mods/tong_chu_di_tong/content/encounters/di_tong_phuc_hung.yaml",
-     "pack": "content/encounters/di_tong_phuc_hung.yaml",
-     "sha256": "0144023801140f7b7260b02fe7f829f9c9dde1836b3d33970515ad1833e145e3"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan.yaml",
-     "pack": "content/enemies/an_tam_ky_lan.yaml",
-     "sha256": "af56c444e2442efb02fd5c32d0db6571c23a552f286e89f566112422882a14f9"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/enemies/an_tam_ky_lan_chieu.yaml",
-     "pack": "content/enemies/an_tam_ky_lan_chieu.yaml",
-     "sha256": "05557d7537e562bc774bbd0c269c5073c7c97a43275af2a79ceda0e10edd4152"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/enemies/ke_diet_tong.yaml",
-     "pack": "content/enemies/ke_diet_tong.yaml",
-     "sha256": "67c2c0e1dc1f20637f1158ea21d66e9198c7e4f12c3740c943d999fa8068cf96"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/items/trung_an_tam_ky_lan.yaml",
-     "pack": "content/items/trung_an_tam_ky_lan.yaml",
-     "sha256": "777f0f7a010b6f8d904d9666d0e63733adad2a5ca74d0508888c17108b053884"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/items/trung_linh_mieu.yaml",
-     "pack": "content/items/trung_linh_mieu.yaml",
-     "sha256": "efd825ea7281e2db4f965549010011053873494c463105d6a9b59baa675ab144"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/items/van_thu_ngu.yaml",
-     "pack": "content/items/van_thu_ngu.yaml",
-     "sha256": "5b59b392455201cd1a9bdcbcb5ef8e8fc26614d6a979202eb7ca15dad130def6"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/player/tong_chu_di_tong.yaml",
-     "pack": "content/player/tong_chu_di_tong.yaml",
-     "sha256": "a3cc8ac9ee3cfbfdd55dfecbce91ac644af17214b183897af4cce4038600afdf"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/content/world/ho_quai/an_tam_ky_lan.yaml",
-     "pack": "content/world/ho_quai/an_tam_ky_lan.yaml",
-     "sha256": "6e7190b7242b419ea9fec1eb445427b2e0864acd871e0dbcb90747e4f241c008"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/an_tam_ky_lan.webp",
-     "pack": "img/cot_truyen/an_tam_ky_lan.webp",
-     "sha256": "5210fb24a8fa109ac496168c61ca61d4b7feef5513a84829d6026f680eeba007"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/de_tu.webp",
-     "pack": "img/cot_truyen/de_tu.webp",
-     "sha256": "9fb65e2f548ecc58b25053fe6b023343fb498536f9f92bba77e6dd3c324405e6"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_day_thu.webp",
-     "pack": "img/cot_truyen/hoi_tuong_day_thu.webp",
-     "sha256": "b91b4011163e5584e6c1b2e17fa78520614fd692bc02f1928c1141629e21c711"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_dem_chay.webp",
-     "pack": "img/cot_truyen/hoi_tuong_dem_chay.webp",
-     "sha256": "b8ff198a1b54649f4cc60721100a8704f3f76321a3b8b40d726f2dcfe8566f94"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/hoi_tuong_thinh_thoi.webp",
-     "pack": "img/cot_truyen/hoi_tuong_thinh_thoi.webp",
-     "sha256": "555e47619da52f4afbac860796b3b78ab0cb583097831918dc60ba680274ba88"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/ket_cuc.webp",
-     "pack": "img/cot_truyen/ket_cuc.webp",
-     "sha256": "19bab3d57295f8a4c302db7f514f3f705629d88ab003cb9203f920cd07eaa09e"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/nghe_don.webp",
-     "pack": "img/cot_truyen/nghe_don.webp",
-     "sha256": "b0f716b0af3df8b6de010ce7ee208735999f8db1b396a2afae5c3330c1e291f0"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/quyet_chien.webp",
-     "pack": "img/cot_truyen/quyet_chien.webp",
-     "sha256": "02020f000c2fbe9ea5c65ede17ac348e67e5bb9b7d887f57e0d02500d01745b2"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/son_mon.webp",
-     "pack": "img/cot_truyen/son_mon.webp",
-     "sha256": "f78f5327da4a0d0cec82456d9c6557c912ba531c35593a40fe212ab7f07f1ddd"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/son_trang_bi_diet.webp",
-     "pack": "img/cot_truyen/son_trang_bi_diet.webp",
-     "sha256": "84bfc42b171dd03b6200166b083cfca47c051d5b77bede6feb0594e765bb3ec5"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/cot_truyen/trao_an.webp",
-     "pack": "img/cot_truyen/trao_an.webp",
-     "sha256": "c970371d607e591e4e17b4259d58fb2e89d2df6208a035965f3be7e771eec384"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap1.webp",
-     "pack": "img/ky_lan/cap1.webp",
-     "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap2.webp",
-     "pack": "img/ky_lan/cap2.webp",
-     "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap3.webp",
-     "pack": "img/ky_lan/cap3.webp",
-     "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap4.webp",
-     "pack": "img/ky_lan/cap4.webp",
-     "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap5.webp",
-     "pack": "img/ky_lan/cap5.webp",
-     "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/cap6.webp",
-     "pack": "img/ky_lan/cap6.webp",
-     "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap1.webp",
-     "pack": "img/ky_lan/chan_dung_cap1.webp",
-     "sha256": "300bc3b6dafa983d80495aeeeb4de8f7c3a6a827135df3da0245484c68d11ace"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap2.webp",
-     "pack": "img/ky_lan/chan_dung_cap2.webp",
-     "sha256": "a2a7a56f3f3252c0e5fb68f0ed7add97843ab13b6f9b81505cf99f899759a833"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap3.webp",
-     "pack": "img/ky_lan/chan_dung_cap3.webp",
-     "sha256": "a919d134f598634a26d052873b29d4543bebc993ec6f92edbc7403be69f9f2c1"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap4.webp",
-     "pack": "img/ky_lan/chan_dung_cap4.webp",
-     "sha256": "032eec8ea1da16d7d4390f0f396239080efc008b277bc750f53dc970fa485f4b"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap5.webp",
-     "pack": "img/ky_lan/chan_dung_cap5.webp",
-     "sha256": "4547fd113579e2f60d3d6c8d7f6c0659658fd8f55a24a4336e40c43a555225ba"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/ky_lan/chan_dung_cap6.webp",
-     "pack": "img/ky_lan/chan_dung_cap6.webp",
-     "sha256": "d2a1c4d136edc5a796dbd2ea746470d101d555e480186cfb187e4d289cebfa7c"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-     "pack": "img/vat/tong_chu_di_tong_trung_an_tam_ky_lan.webp",
-     "sha256": "20abc3b8d5351852d9501829166809d31edd5388aa488dc247e2a7a4ba3dc305"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
-     "pack": "img/vat/tong_chu_di_tong_trung_linh_mieu.webp",
-     "sha256": "eda2466c23028ee0cd617faf04e0675208ef6ce7e7e2cd5e985c0b651d561e9b"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/img/vat/van_thu_ngu_an.webp",
-     "pack": "img/vat/van_thu_ngu_an.webp",
-     "sha256": "1f3d5f0bbde1253e7d6685478d1d36cc2010f3d513deb3ed2cd4b4e6017646e3"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/main.js",
-     "pack": "main.js",
-     "sha256": "b4d979fc29455735ab46548f5bd15f523f6765c6f8182e5fe55a648f7c447a9b"
-    },
-    {
-     "path": "mods/tong_chu_di_tong/mod.yaml",
-     "pack": "mod.yaml",
-     "sha256": "337ece7beec875bab8f1f405069721a63d6eba238de8c567a8fc3d8e49a83fde"
-    }
-   ],
-   "changes": [
-    {
-     "v": "1.2.0",
-     "notes": [
-      "Ấn Tâm Kỳ Lân động đủ 6 cấp kiểu A bỏ aura: trận pháp dưới chân thang ngọc tới vàng càng cấp cao càng hoành tráng, đuôi/chân/đầu chuyển động nhẹ không bóng mờ.",
-      "Chân dung ngự linh 6 cấp vẽ lại trắng ngọc sừng vàng khác biệt từng cấp; phần ngự linh, trận chiến và panel mod hiện kỳ lân động loop theo cấp hiện tại.",
-      "Video động nhúng thẳng trong main.js để load chắc chắn; cutscene mở đầu, tiến hóa và cốt truyện giữ nguyên."
-     ]
-    },
-    {
-     "v": "1.1.1",
-     "notes": [
-      "Sửa lỗi YAML dòng author."
-     ]
-    },
-    {
-     "v": "1.1.0",
-     "notes": [
-      "Cutscene tiến hóa Ấn Tâm Kỳ Lân làm lại kiểu Pokemon cho đủ 5 lần tiến hóa cấp 1→2 tới 5→6: phát sáng trắng, nhấp nháy hình cũ/mới nhanh dần, pháp trận Ấn Tâm, hào quang thánh huyết bùng nổ, không thuyết minh.",
-      "Video tiến hóa nhúng thẳng trong main.js như cutscene mở đầu để load chắc chắn; bỏ qua được, không chiếu trùng, video lỗi thì dự phòng tranh cấp mới."
-     ]
-    },
-    {
-     "v": "1.0.1",
-     "notes": [
-      "Tiếng hò hét war trong cutscene mở đầu giảm còn một nửa nữa so với 1.0.0 (một phần tư mức ban đầu); kiếm sắt, mưa, lửa giữ nguyên, thuyết minh và thoại lão tông chủ vẫn rõ."
-     ]
-    },
-    {
-     "v": "1.0.0",
-     "notes": [
-      "Bản 1.0.0 chính thức đầu tiên: toàn bộ tính năng hiện có của Tông chủ di tông trong một bản hoàn chỉnh.",
-      "Xuất thân Tông chủ di tông không người nhà, công tắc đảm bảo nhận xuất thân; Vạn Thú Sơn Trang phái ngự thú lập mới mỗi kiếp, chết là tan theo chủ.",
-      "Bảo vật cá nhân: Vạn Thú Ngự Ấn, trứng Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy sống lại 1 lần; kèm Dưỡng Thú Quyết và Thông Thần Đan đủ ngự lực từ Phàm Nhân.",
-      "Cốt truyện Di tông phục hưng: cutscene video lồng tiếng trầm buồn, thoại lão tông chủ già khàn, sound nền trận đánh; đệ tử nữ 12 tuổi thiên linh căn; kẻ diệt tông Hóa Thần sơ kỳ, quyết chiến sinh tử thắng đạo tâm +30, thua vào luân hồi.",
-      "Lưu ý: tắt mod Vạn Thú Ngự Ấn riêng để hết cảnh báo đè vật phẩm. Mod đổi luật, khóa Tỉ thí, nên sao lưu save trước khi cài."
-     ]
-    }
-   ],
-   "credit": "Tác giả: emyeu x Ninh · Âm thanh CC0: StarNinjas (kiếm), ShangusBurger (hò hét chiến trận) · VFX trận pháp CC0: Clipart.Free"
-  }
- ]
 }
