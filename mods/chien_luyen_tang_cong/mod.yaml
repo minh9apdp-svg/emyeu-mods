@@ -1,0 +1,11 @@
+id: chien_luyen_tang_cong
+name: Chiến Luyện Tăng Công
+version: 1.0.0
+api_version: 1
+game_version: "0.3.5o"
+author: emyeu
+description: |
+  Mỗi trận đánh xong, thắng hoặc thua, pháp lực (spellPower) +3 vĩnh viễn
+  trong kiếp, cộng dồn không giới hạn. Bỏ chạy không tính.
+  Đổi luật, khóa Tỉ thí.
+script: main.js
