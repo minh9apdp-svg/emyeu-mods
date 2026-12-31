@@ -1,6 +1,7 @@
 id: the_tu
 name: Thể Tu
-version: 1.2.0
+version: 1.2.1
+game_version: "0.3.7a"
 api_version: 1
 author: Kyori
 description: |

@@ -1,8 +1,8 @@
 id: thien_menh_nghich_thien
 name: "Thiên Mệnh Nghịch Thiên"
-version: "2.8.2"
+version: "2.8.3"
 api_version: 1
-game_version: "0.3.5o"
+game_version: "0.3.7a"
 author: "Phạm Lê Hoàng Nam & Chat Gpt"
-description: "PUBLIC 2.8.2 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.2 (emyeu) khớp game 0.3.5o: cập nhật dấu patch cho 8 hàm game đổi mã (beastCore, thanhCong, runeUpgradeBlock, taoBenDich, ThongTinVat, tableDropChances, devourItemError, feedFamiliar), giữ nguyên nội dung và tính năng bản trước. Sao lưu tiến trình trước khi cập nhật."
+description: "PUBLIC 2.8.3 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.3 (emyeu) khớp game 0.3.7a: map lại toàn bộ patch target/module/hàm game đã đổi tên và cập nhật dấu patch, giữ nguyên nội dung và tính năng bản trước. Sao lưu tiến trình trước khi cập nhật."
 script: main.js

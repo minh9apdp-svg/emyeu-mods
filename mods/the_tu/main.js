@@ -14,12 +14,12 @@ const THE_CHAT_ID = 'the_chat.thiet_cot';
           ti_le_nac: [1000000, 1000000, 1000000, 1000000, 1000000],
         },
       });
-      mod.patch('core/character/linh_can', 'rollElements',
-        (current) => (rng, def, heChon, prefer) => {
+      mod.patch('core/character/spirit_root', 'rollElements',
+        (current) => (rng, def, chosenElement, prefer) => {
           if (def?.id === 'linh_can.thien') {
             return current(rng, def, 'tho', prefer);
           }
-          return current(rng, def, heChon, prefer);
+          return current(rng, def, chosenElement, prefer);
         }
       );
     }

@@ -921,7 +921,7 @@
     n.chuaGap = false;
     // Kẻ diệt tông KHÔNG chủ động gây chiến: giữ nhãn tử thù/hảo cảm -100
     // trong Nhân mạch, nhưng reserveNpc giữ hắn yên một chỗ và các patch
-    // huntsPlayer/keThuChuDong/scanFoes bên dưới loại hắn khỏi danh sách
+    // huntsPlayer/activeEnemyView/scanFoes/pickActiveFoes bên dưới loại hắn khỏi danh sách
     // kẻ thù tự tìm tới/truy sát. Chỉ người chơi bấm quyết chiến mới đánh.
     try { if (h.reserveNpc) h.reserveNpc(id, { label: 'Kẻ diệt tông' }); } catch (e) { /* patch vẫn chặn */ }
     run.flags[FLAG_KE_THU_ID] = id;
@@ -1469,7 +1469,7 @@
   (window.tuTienMods = window.tuTienMods || []).push({
     id: MOD_ID,
     name: 'Tông chủ di tông',
-    version: '1.5.4',
+    version: '1.5.5',
     boot(tt, mod) {
       storyMod = mod;
       storyTt = tt;
@@ -1626,8 +1626,16 @@
           laKeDietTong(run, n) ? false : goc(run, n));
         mod.patch('core/character/npc', 'scanFoes', (goc) => (run) =>
           goc(run).filter(([id]) => id !== (run.flags && run.flags[FLAG_KE_THU_ID])));
-        mod.patch('core/character/npc', 'keThuChuDong', (goc) => (ctx) =>
+        // Game 0.3.7a: keThuChuDong đổi tên activeEnemyView, vẫn trả
+        // mảng id (pickActiveFoes(ctx, scanFoes(run)) -> string[]).
+        mod.patch('core/character/npc', 'activeEnemyView', (goc) => (ctx) =>
           goc(ctx).filter((id) => id !== (ctx.run.flags && ctx.run.flags[FLAG_KE_THU_ID])));
+        // Chặn thêm ở pickActiveFoes: đầu vào là mảng cặp [id, npc]
+        // (scanFoes), đầu ra mảng id; lọc đầu vào để kẻ diệt tông
+        // không chiếm suất trong danh sách kẻ thù chủ động.
+        mod.patch('core/character/npc', 'pickActiveFoes', (goc) => (ctx, foes) =>
+          goc(ctx, (foes || []).filter(([id]) =>
+            id !== (ctx.run.flags && ctx.run.flags[FLAG_KE_THU_ID]))));
       } catch (e) { mod.log('Chặn kẻ diệt tông gây chiến lỗi: ' + e.message); }
       // Bỏ chặn lập tông chỉ khi cờ dangLapSonTrang bật (lúc khởi tạo sơn
       // trang); ngoài ra gọi hàm gốc nguyên trạng.
