@@ -1,8 +1,8 @@
 id: thien_menh_nghich_thien
 name: "Thiên Mệnh Nghịch Thiên"
-version: "2.8.3"
+version: "2.8.4"
 api_version: 1
 game_version: "0.3.7a"
 author: "Phạm Lê Hoàng Nam & Chat Gpt"
-description: "PUBLIC 2.8.3 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.3 (emyeu) khớp game 0.3.7a: map lại toàn bộ patch target/module/hàm game đã đổi tên và cập nhật dấu patch, giữ nguyên nội dung và tính năng bản trước. Sao lưu tiến trình trước khi cập nhật."
+description: "PUBLIC 2.8.4 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.4 (emyeu) khớp game 0.3.7a: sửa 42 cảnh báo nội dung "giá liệu" của bí phương (chỉ chỉnh số lượng thành phẩm so, không đổi nguyên liệu/giá); giữ nguyên nội dung và tính năng bản trước. Sao lưu tiến trình trước khi cập nhật."
 script: main.js
