@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:31:57+07:00",
+ "updated": "2027-01-01T06:36:22+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -87,17 +87,17 @@
   {
    "id": "thien_menh_nghich_thien",
    "name": "Thiên Mệnh Nghịch Thiên",
-   "version": "2.8.4",
+   "version": "2.8.5",
    "files": [
     {
      "path": "mods/thien_menh_nghich_thien/main.js",
      "pack": "main.js",
-     "sha256": "4ae47a7b83d1eff25b2547e21655247faaa5f1b4d69ae4cdfb9c004032fdd76d"
+     "sha256": "9f4cbbe420d69b64404f30e74b8c5dc8b210a4a61fc63c032996b563f1226796"
     },
     {
      "path": "mods/thien_menh_nghich_thien/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "6b682c70c6e189caf2ca292535e98969107aef2ac7856601cd8971643c29a936"
+     "sha256": "3e89b52003c0f6479a976ba2e86b9245ffd70160fe509b3464d00d08b7630d4c"
     },
     {
      "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
@@ -115,9 +115,16 @@
      "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
     }
    ],
-   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.3 khớp game 0.3.7a: map lại toàn bộ patch target/module/hàm game đã đổi tên và cập nhật dấu patch, giữ nguyên tính năng.",
+   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.5 khớp game 0.3.7a: sửa lỗi YAML khiến 2.8.4 không nạp được, giữ nguyên nội dung 2.8.4.",
    "rules": true,
    "changes": [
+    {
+     "v": "2.8.5",
+     "notes": [
+      "Sửa lỗi YAML trong mod.yaml khiến 2.8.4 không nạp được trong game (dấu ngoặc kép chưa escape ở mô tả).",
+      "Giữ nguyên toàn bộ nội dung 2.8.4, gồm bản sửa 42 cảnh báo giá liệu bí phương trên game 0.3.7a. Sao lưu tiến trình trước khi cập nhật."
+     ]
+    },
     {
      "v": "2.8.4",
      "notes": [
