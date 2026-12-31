@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:18:18+07:00",
+ "updated": "2027-01-01T06:31:57+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -87,17 +87,17 @@
   {
    "id": "thien_menh_nghich_thien",
    "name": "Thiên Mệnh Nghịch Thiên",
-   "version": "2.8.3",
+   "version": "2.8.4",
    "files": [
     {
      "path": "mods/thien_menh_nghich_thien/main.js",
      "pack": "main.js",
-     "sha256": "fbe6bd8120674e3a47c2919cf8d5dff456098dde5b28e43054d7f17d7578b7c6"
+     "sha256": "4ae47a7b83d1eff25b2547e21655247faaa5f1b4d69ae4cdfb9c004032fdd76d"
     },
     {
      "path": "mods/thien_menh_nghich_thien/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "e066276794aa4c43511028e91b5ad0780e3ad74614449353867fe586e1017c19"
+     "sha256": "6b682c70c6e189caf2ca292535e98969107aef2ac7856601cd8971643c29a936"
     },
     {
      "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
@@ -118,6 +118,13 @@
    "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.3 khớp game 0.3.7a: map lại toàn bộ patch target/module/hàm game đã đổi tên và cập nhật dấu patch, giữ nguyên tính năng.",
    "rules": true,
    "changes": [
+    {
+     "v": "2.8.4",
+     "notes": [
+      "Khớp game 0.3.7a: sửa 42 công thức dp_* bị cảnh báo giá liệu ngoài khung 35–60% bằng cách chỉnh sản lượng (so) về đúng khung validator; nguyên liệu, phí và giá giữ nguyên.",
+      "Lưu ý: đan hỗ trợ/đột phá phẩm Trung ra 2 viên mỗi mẻ thay vì 1."
+     ]
+    },
     {
      "v": "2.8.3",
      "notes": [
@@ -380,7 +387,7 @@
   {
    "id": "tong_chu_di_tong",
    "name": "Tông chủ di tông",
-   "version": "1.5.5",
+   "version": "1.5.6",
    "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
    "rules": true,
    "files": [
@@ -577,15 +584,22 @@
     {
      "path": "mods/tong_chu_di_tong/main.js",
      "pack": "main.js",
-     "sha256": "ec3979db7ed067da429dc215e309584c225f83787dafa326c0540cf25239dd3f"
+     "sha256": "1120ede78e4a28b00f1d633fa2f1bae1cef387d0410c99915f1ec561052c077c"
     },
     {
      "path": "mods/tong_chu_di_tong/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "755d479c8f8bb8966420da432ac15c535074ca5d7c13e4e96aa9be2182c880cf"
+     "sha256": "10377ac661ae5c6a1ebf7374c8f12349b854dc6919163a3a90ae7288f1089d7b"
     }
    ],
    "changes": [
+    {
+     "v": "1.5.6",
+     "notes": [
+      "Khớp game 0.3.7a: xác nhận lại 9 điểm patch (gồm huntsPlayer, createRun) vẫn đúng chữ ký và ngữ nghĩa bản game mới; hết cảnh báo \"bản game mới đã sửa hàm mod này thay\".",
+      "Không đổi tính năng hay cân bằng."
+     ]
+    },
     {
      "v": "1.5.5",
      "notes": [
