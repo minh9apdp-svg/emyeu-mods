@@ -1,8 +1,8 @@
 id: thien_menh_nghich_thien
-name: "Thiên Mệnh Nghịch Thiên"
-version: "2.8.5"
+name: Thiên Mệnh Nghịch Thiên
+version: 2.8.6
 api_version: 1
-game_version: "0.3.7a"
-author: "Phạm Lê Hoàng Nam & Chat Gpt"
-description: "PUBLIC 2.8.5 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.5 (emyeu) khớp game 0.3.7a: sửa lỗi YAML khiến 2.8.4 không nạp được; giữ nguyên bản sửa 42 cảnh báo nội dung \"giá liệu\" của bí phương trong 2.8.4 (chỉ chỉnh số lượng thành phẩm so, không đổi nguyên liệu/giá); giữ nguyên nội dung và tính năng bản trước. Sao lưu tiến trình trước khi cập nhật."
+game_version: 0.3.7a
+author: Phạm Lê Hoàng Nam & Chat Gpt
+description: 'PUBLIC 2.8.6 — bảy nhánh Thiên Mệnh, Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.6 (emyeu) khớp game 0.3.7a: bỏ 8 cảnh báo nội dung tranh còn lại (validator game chỉ nhận tranh trong manifest gốc) để log Mods sạch hoàn toàn; giữ nguyên sửa lỗi YAML và 42 cảnh báo giá liệu của 2.8.4/2.8.5, không đổi nội dung hay cân bằng. Sao lưu tiến trình trước khi cập nhật.'
 script: main.js
