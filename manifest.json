@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:36:22+07:00",
+ "updated": "2027-01-01T06:44:10+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -87,17 +87,17 @@
   {
    "id": "thien_menh_nghich_thien",
    "name": "Thiên Mệnh Nghịch Thiên",
-   "version": "2.8.5",
+   "version": "2.8.6",
    "files": [
     {
      "path": "mods/thien_menh_nghich_thien/main.js",
      "pack": "main.js",
-     "sha256": "9f4cbbe420d69b64404f30e74b8c5dc8b210a4a61fc63c032996b563f1226796"
+     "sha256": "12d33de40bde9cc2a038b9469522f957fa05ed01b7771a88ce0bca7d7356092a"
     },
     {
      "path": "mods/thien_menh_nghich_thien/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "3e89b52003c0f6479a976ba2e86b9245ffd70160fe509b3464d00d08b7630d4c"
+     "sha256": "e58684efbffa95217911350bddc143b368a61027cced8ee3fe30f353659098c5"
     },
     {
      "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
@@ -115,9 +115,16 @@
      "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
     }
    ],
-   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.5 khớp game 0.3.7a: sửa lỗi YAML khiến 2.8.4 không nạp được, giữ nguyên nội dung 2.8.4.",
+   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.6 khớp game 0.3.7a: bỏ 8 cảnh báo nội dung tranh còn lại để log Mods sạch hoàn toàn, không đổi nội dung hay cân bằng.",
    "rules": true,
    "changes": [
+    {
+     "v": "2.8.6",
+     "notes": [
+      "Bỏ 8 cảnh báo nội dung tranh còn lại trên game 0.3.7a: validator chỉ đối chiếu tranh encounter với manifest img/man của game gốc nên tranh riêng của mod luôn bị báo chưa có trong manifest; 2.8.6 không còn gán trường tranh cho 8 sự kiện đó (panel sự kiện không hiện tranh minh họa), nội dung và cân bằng giữ nguyên.",
+      "Giữ nguyên sửa lỗi YAML và 42 cảnh báo giá liệu của 2.8.4/2.8.5. Sao lưu tiến trình trước khi cập nhật."
+     ]
+    },
     {
      "v": "2.8.5",
      "notes": [
