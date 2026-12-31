@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:18:54+07:00",
+ "updated": "2027-01-01T06:18:18+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -87,17 +87,17 @@
   {
    "id": "thien_menh_nghich_thien",
    "name": "Thiên Mệnh Nghịch Thiên",
-   "version": "2.8.2",
+   "version": "2.8.3",
    "files": [
     {
      "path": "mods/thien_menh_nghich_thien/main.js",
      "pack": "main.js",
-     "sha256": "bbfc18bb31c43ae29ec5d4cdcc84e2c5ade2b39c068d28ba8d5ec591f8956c02"
+     "sha256": "fbe6bd8120674e3a47c2919cf8d5dff456098dde5b28e43054d7f17d7578b7c6"
     },
     {
      "path": "mods/thien_menh_nghich_thien/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "873d84b350c0beedaf7bb6583eb3e7439ca8d1bcfe7017dc8dce63fa5d4b729c"
+     "sha256": "e066276794aa4c43511028e91b5ad0780e3ad74614449353867fe586e1017c19"
     },
     {
      "path": "mods/thien_menh_nghich_thien/img/man/tmnt_ht7_dien_gioi_thien_cung.webp",
@@ -115,9 +115,17 @@
      "sha256": "e6ac7fd8ecf20ad5b9f0a57a7ebfe8e7ba90597589b3862a7ad85c0c15676118"
     }
    ],
-   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.2 khớp game 0.3.5o: cập nhật dấu patch cho 8 hàm game đổi mã, giữ nguyên tính năng.",
+   "desc": "Bảy nhánh Thiên Mệnh, cảnh giới tới Đại Thừa, Cửu Trọng Thiên Kiếp, Lưỡng Giới Đại Chiến. 2.8.3 khớp game 0.3.7a: map lại toàn bộ patch target/module/hàm game đã đổi tên và cập nhật dấu patch, giữ nguyên tính năng.",
    "rules": true,
    "changes": [
+    {
+     "v": "2.8.3",
+     "notes": [
+      "Khớp game 0.3.7a: map lại 27 hàm đích đã đổi tên/chuyển module và cập nhật dấu patch (expect hash) cho các hàm game đổi mã; 124 điểm patch / 92 hàm đích đều khớp patchable 0.3.7a.",
+      "Đổi toàn bộ tham chiếu runtime sang tên module/hàm/hằng số mới của game; không đổi nội dung, cân bằng hay tính năng so với 2.8.2.",
+      "Sao lưu tiến trình trước khi cập nhật."
+     ]
+    },
     {
      "v": "2.8.2",
      "notes": [
@@ -277,7 +285,7 @@
   {
    "id": "the_tu",
    "name": "Thể Tu",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "desc": "Thêm vào Emyeu Hub theo yêu cầu của Ninh.",
    "rules": true,
    "files": [
@@ -289,15 +297,22 @@
     {
      "path": "mods/the_tu/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "79c7c77f4e7c7f444bd66344adebe57ffb0ca8cb6a3d0334cee3516af26001fe"
+     "sha256": "d72ad51ac28a114f28c9d604650a48c02a3b7188d69eee13d739c6e844e9e5a3"
     },
     {
      "path": "mods/the_tu/main.js",
      "pack": "main.js",
-     "sha256": "f5757f2eb42b2b29919ccbf2c41d50d19300aef056257c7bc9fde92a12c8e5d0"
+     "sha256": "08020fed664ffc63ea17d4e990082bac2f42d1fdfea2c56f97ea1229f73a13f1"
     }
    ],
    "changes": [
+    {
+     "v": "1.2.1",
+     "notes": [
+      "Khớp game 0.3.7a: module linh_can đã đổi tên thành spirit_root, patch rollElements chuyển sang module mới.",
+      "Không đổi tính năng hay tùy chọn so với 1.2.0."
+     ]
+    },
     {
      "v": "1.2.0",
      "notes": [
@@ -365,7 +380,7 @@
   {
    "id": "tong_chu_di_tong",
    "name": "Tông chủ di tông",
-   "version": "1.5.4",
+   "version": "1.5.5",
    "desc": "Xuất thân Tông chủ di tông không người nhà, có công tắc đảm bảo. Vào kiếp làm tông chủ Vạn Thú Sơn Trang, ngự thú tông lập mới mỗi kiếp, chết tan theo chủ.\n\nẤn phẩm 8 là bảo vật cá nhân, kèm Dưỡng Thú Quyết, Ấn +200 ngự lực. Trứng ấp nở Ấn Tâm Kỳ Lân thánh huyết 6 cấp đồng bộ cảnh giới, máu/công 2,5 lần chủ, dựng dậy một lần.",
    "rules": true,
    "files": [
@@ -562,15 +577,23 @@
     {
      "path": "mods/tong_chu_di_tong/main.js",
      "pack": "main.js",
-     "sha256": "d7171791400c4aec204c5dcdd0de83a372e93936fc187e2aeea8f1954916d5a0"
+     "sha256": "ec3979db7ed067da429dc215e309584c225f83787dafa326c0540cf25239dd3f"
     },
     {
      "path": "mods/tong_chu_di_tong/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "ec364940d7cc7cb23513a54e9740176c3300b1eeb2b867bf6db4c45a1394d55e"
+     "sha256": "755d479c8f8bb8966420da432ac15c535074ca5d7c13e4e96aa9be2182c880cf"
     }
    ],
    "changes": [
+    {
+     "v": "1.5.5",
+     "notes": [
+      "Khớp game 0.3.7a: hàm keThuChuDong đã đổi tên thành activeEnemyView, chặn kẻ diệt tông chuyển sang activeEnemyView + pickActiveFoes, giữ huntsPlayer/scanFoes.",
+      "Kẻ diệt tông vẫn không tự gây chiến, chỉ đánh khi người chơi bấm quyết chiến. Không đổi nội dung, kỳ lân, Ấn hay cốt truyện so với 1.5.4.",
+      "Sao lưu tiến trình trước khi cập nhật."
+     ]
+    },
     "Quay về nội dung bản 1.5.2 theo yêu cầu: bỏ bộ Tội Huyết của 1.5.3, kỳ lân trở lại 4 chiêu cũ (Giác uy 1.35, Hộ Thể khiên cả đội, Vương Ấn uy 1.65), giữ Ấn uy 4,5 và +200 ngự lực.",
     "Vạn Thú Ngự Ấn: uy chiêu Vạn Thú Hồi Xuân Lệnh 3 → 4,5 (x1,5).",
     "Ấn Tâm Kỳ Lân đủ 4 chiêu độc nhất ở mọi cấp (Phàm Nhân/Luyện Khí có thêm Ngọc Lân Hộ Thể + Vạn Thú Triều Bái; Trúc Cơ thay Triều Bái bằng Sơn Hà Trấn Áp), uy toàn bộ chiêu độc nhất x1,5: Giác 1.35, Hộ Thể 1.05, Triều Bái 0.75, Sơn Hà 0.98, Vương Ấn 1.65 (bonus kết liễu +0.53), Tường Thụy 1.28.",
