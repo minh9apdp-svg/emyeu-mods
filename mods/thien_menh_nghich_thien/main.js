@@ -1,8 +1,8 @@
 /*! Thiên Mệnh Nghịch Thiên | Phạm Lê Hoàng Nam & Chat Gpt | PUBLIC */
 (function(){
 'use strict';
-const ID='thien_menh_nghich_thien', VERSION='2.8.4';
-const AUTHOR='Phạm Lê Hoàng Nam & Chat Gpt', RELEASE_CHANNEL='public', RELEASE_BUILD='2.8.4-public-engine037a';
+const ID='thien_menh_nghich_thien', VERSION='2.8.5';
+const AUTHOR='Phạm Lê Hoàng Nam & Chat Gpt', RELEASE_CHANNEL='public', RELEASE_BUILD='2.8.5-public-engine037a';
 const HT_CORE_OPEN=true; // Private HT-04R candidate only.
 const LIMITS=Object.freeze({playerRealm:9,familiarRealm:8,soulRealm:8,puppetRealm:8,aptitude:6,stage:3});
 const FUSION_YEARS=Object.freeze([10,20,50,100,200,500,1000,2000,2000]);
