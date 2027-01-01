@@ -1,4 +1,5 @@
-// Tu tiên nhưng tôi có Hextech 1.5.0 (game 0.3.7c)
+// Tu tiên nhưng tôi có Hextech 2.0.0 (game 0.3.7c)
+// 2.0.0: thêm 120 lõi (tổng 200, gồm 20 lõi ma tu), 10 lõi Kim Cương cộng dồn vô hạn.
 // 1.5.0: credit vNhi x emyeu (AI), QR ủng hộ trong panel, chữ vàng/đen dễ đọc.
 // 1.3.0: mỗi thẻ có 1 lượt roll lại riêng dưới thẻ (kiểu TFT): chỉ thẻ đó đổi
 // thành lõi khác cùng bậc, không trùng 2 thẻ còn lại/lõi đã sở hữu; lượt roll
@@ -13,8 +14,8 @@
 // Lõi cộng dồn cả kiếp, không trùng, không sở hữu cả Bất Tử Chi Khu + Niết Bàn.
 // Cài mod giữa kiếp (chưa từng nhận lõi): cho đúng 1 lượt mở đầu ở cảnh giới
 // hiện tại, không bù các cảnh đã qua; reload/load save không lặp lượt mở đầu.
-// Engine + UI + registry ở file này; metadata 80 lõi ở src/cores.js, icon ở
-// src/icons.js, hiệu ứng từng lõi ở src/fx-01-20.js ... src/fx-61-80.js
+// Engine + UI + registry ở file này; metadata 200 lõi ở src/cores.js, icon ở
+// src/icons.js, hiệu ứng từng lõi ở src/fx-01-20.js ... src/fx-61-80.js ... fx-181-200.js
 // (contract fx: xem CONTRACT.md ở thư mục build).
 // State phẳng trong run.flags (số nguyên), modifier đọc cache tổng hợp.
 // Đổi luật, khóa Tỉ thí.
@@ -24,13 +25,19 @@ import { FX_01_20 } from './src/fx-01-20.js';
 import { FX_21_40 } from './src/fx-21-40.js';
 import { FX_41_60 } from './src/fx-41-60.js';
 import { FX_61_80 } from './src/fx-61-80.js';
+import { FX_81_100 } from './src/fx-81-100.js';
+import { FX_101_120 } from './src/fx-101-120.js';
+import { FX_121_140 } from './src/fx-121-140.js';
+import { FX_141_160 } from './src/fx-141-160.js';
+import { FX_161_180 } from './src/fx-161-180.js';
+import { FX_181_200 } from './src/fx-181-200.js';
 import { SUPPORT_QR_DATA_URL } from './src/support-qr.js';
 
-const FX_ALL = { ...FX_01_20, ...FX_21_40, ...FX_41_60, ...FX_61_80 };
+const FX_ALL = { ...FX_01_20, ...FX_21_40, ...FX_41_60, ...FX_61_80, ...FX_81_100, ...FX_101_120, ...FX_121_140, ...FX_141_160, ...FX_161_180, ...FX_181_200 };
 for (const core of CORES) if (FX_ALL[core.id]) core.fx = FX_ALL[core.id];
 
 const MOD_ID = 'loi_cong_nghe';
-const VERSION = '1.5.0';
+const VERSION = '2.0.0';
 const CREDIT = 'vNhi x emyeu (AI)';
 const F = (k) => `${MOD_ID}_${k}`;
 const REALMS = ['Phàm Nhân', 'Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'];
@@ -1020,7 +1027,7 @@ select.lcn-input{width:auto;max-width:100%}
 .lcn-set-btn:hover{filter:brightness(1.08)}
 .lcn-set-btn.flat{background:#2a1c52;color:#ffffff;border-color:rgba(212,175,55,.6);box-shadow:none;font-weight:600}
 
-/* 1.5.0: chữ nổi vàng nền / đen chữ như mặc định, hết chữ nhạt khó đọc */
+/* 2.0.0: chữ nổi vàng nền / đen chữ như mặc định, hết chữ nhạt khó đọc */
 .lcn-head{display:block;margin:12px 0 8px;padding:7px 12px;border-radius:10px;font-size:15px;font-weight:900;
   background:linear-gradient(180deg,#ffe066,#f5c518);color:#171006;box-shadow:0 2px 8px rgba(245,197,24,.35)}
 .lcn-head:first-child{margin-top:0}

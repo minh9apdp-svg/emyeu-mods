@@ -1,6 +1,6 @@
 id: loi_cong_nghe
 name: Tu tiên nhưng tôi có Hextech
-version: 1.5.0
+version: 2.0.0
 api_version: 1
 game_version: "0.3.7c"
 author: vNhi x emyeu (AI)
@@ -8,8 +8,11 @@ description: |
   Mở đầu đời được chọn 1 lõi, sau đó nhận thêm theo chế độ tự chỉnh trong
   panel Tu tiên nhưng tôi có Hextech (nút Mod): mỗi đại cảnh giới (mặc định), mỗi tiểu cảnh
   giới, hoặc mỗi X năm game. Mỗi lượt mod roll độ hiếm một lần cho cả
-  lượt rồi hiện 3 thẻ cùng bậc đó, chọn 1 trong 80 lõi: tu luyện, chiến đấu,
-  luyện đan/khí/phù, trận pháp, ngự thú, tông môn, kinh tế, khí vận...
+  lượt rồi hiện 3 thẻ cùng bậc đó, chọn 1 trong 200 lõi: tu luyện, chiến đấu,
+  luyện đan/khí/phù, trận pháp, ngự thú, tông môn, kinh tế, khí vận và
+  20 lõi ma tu (hợp hoan, luyện hồn, luyện thi, ám khí, ma niệm, đoạt xá).
+  Cơ chế đa dạng: điều kiện kích hoạt, stack, nhiệm vụ mini, hiến tế, nợ
+  nhân quả, nguyền rủa, combo và 10 lõi Kim Cương cộng dồn vô hạn không trần.
   Tỷ lệ bậc tự chỉnh được trong panel (mặc định Đồng 50%, Bạc 30%, Vàng 15%,
   Kim Cương 5%; tổng khác 100 tự chuẩn hóa). Mỗi thẻ có 1 lượt roll lại
   riêng ở nút dưới thẻ như TFT: chỉ thẻ đó đổi thành lõi khác cùng bậc,
