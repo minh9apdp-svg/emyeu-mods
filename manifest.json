@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:04:57+07:00",
+  "updated": "2027-01-01T16:11:54+07:00",
   "hub": {
     "id": "emyeu_hub",
     "name": "Emyeu Hub",
@@ -673,6 +673,70 @@
       ],
       "changes": [
         "Bản đầu: đánh xong 1 trận thắng/thua pháp lực +3 vĩnh viễn trong kiếp, bỏ chạy không tính."
+      ]
+    },
+    {
+      "id": "loi_cong_nghe",
+      "name": "Thiên Đạo Lõi — Lõi Công Nghệ",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "mods/loi_cong_nghe/main.js",
+          "pack": "main.js",
+          "sha256": "af84c11a7e65a7ff0785f9a71153f1942aa2f6732661c7b297552d7cc6140969"
+        },
+        {
+          "path": "mods/loi_cong_nghe/mod.yaml",
+          "pack": "mod.yaml",
+          "sha256": "2e173b1f2b6fcf6d461f2b9dfda08a2f75fd3228ab38b4c46c83db2313e30e92"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/cores.js",
+          "pack": "src/cores.js",
+          "sha256": "8aa5fc37ecf3d7afc55bb8253f3e29219691897c402f79d3a38973b2d8b8ed7c"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/fx-01-20.js",
+          "pack": "src/fx-01-20.js",
+          "sha256": "c3f3c5db83debf4acdc5e73a4a6874429ced694df1581d93ebd90f147e78f2fe"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/fx-21-40.js",
+          "pack": "src/fx-21-40.js",
+          "sha256": "8ac6ebf95d9c477009a96cc6a7670a5d3d023477a40b9d1ba18d792bd7fe7226"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/fx-41-60.js",
+          "pack": "src/fx-41-60.js",
+          "sha256": "56437a0dc2e839bf340b738829b0b600f17f2199827418d3ef6b13fa9743767d"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/fx-61-80.js",
+          "pack": "src/fx-61-80.js",
+          "sha256": "db7d004c9dc07407dbb31e4a83baafbd0645ae7fde8f198f33f521ddb6129186"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/fx-shared.js",
+          "pack": "src/fx-shared.js",
+          "sha256": "3f804403fd517084dfff011be68d90685f59224ea4e19bdf11104fb8bb78063a"
+        },
+        {
+          "path": "mods/loi_cong_nghe/src/icons.js",
+          "pack": "src/icons.js",
+          "sha256": "66c77a94a2d60ff2abfd8ee56f298ab283985535f75bafccdf89606c9d05a067"
+        }
+      ],
+      "desc": "Mở đầu đời và mỗi lần đột phá đại cảnh giới: roll độ hiếm một lần, chọn 1 trong 3 lõi cùng bậc (Đồng 50%, Bạc 30%, Vàng 15%, Kim Cương 5%). 80 lõi mọi đường tu, cộng dồn cả kiếp, lõi đánh đổi mạnh kèm giá rõ trên thẻ. Đổi luật, khóa Tỉ thí.",
+      "rules": true,
+      "changes": [
+        {
+          "v": "1.0.0",
+          "notes": [
+            "Ra mắt 80 lõi công nghệ: mở đầu đời chọn 1 lõi, mỗi lần đột phá đại cảnh giới chọn thêm 1 lõi.",
+            "Roll độ hiếm một lần cho cả lượt, 3 thẻ cùng bậc kiểu TFT: Đồng 50%, Bạc 30%, Vàng 15%, Kim Cương 5%.",
+            "Mỗi lõi icon riêng, 4 mẫu thẻ theo bậc; lõi đánh đổi hiện rõ thưởng và giá."
+          ]
+        }
       ]
     }
   ]
