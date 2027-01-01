@@ -1,0 +1,15 @@
+id: nhan_qua_thien_so
+name: Nhân Quả Thiên Sổ
+version: 1.0.0
+api_version: 1
+game_version: "0.3.7b"
+author: emyeu
+description: |
+  Thiên Đạo có một cuốn sổ ghi mọi ân oán thiện ác trong đời tu tiên của ngươi.
+  Cứu người, phóng sinh, tha kẻ thù thì Công Đức kết thành kim quang hộ thể;
+  cướp bảo, diệt môn, luyện tà pháp thì Nghiệp Lực hóa huyết sát ma tâm.
+  Mỗi cảnh giới một trang sổ lớn, xen kẽ sự kiện nhân quả nhỏ theo năm tháng:
+  lựa chọn hôm nay chính là thiên kiếp ngày mai. Mở panel Nhân Quả Thiên Sổ
+  ở nút Mod hoặc tab Nhân vật để xem sổ và ra quyết định.
+  Đổi luật, khóa Tỉ thí.
+script: main.js
