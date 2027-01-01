@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:44:10+07:00",
+ "updated": "2027-01-01T11:02:23+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -674,6 +674,36 @@
    "changes": [
     "Bản đầu: đánh xong 1 trận thắng/thua pháp lực +3 vĩnh viễn trong kiếp, bỏ chạy không tính."
    ]
+  },
+  {
+   "id": "nhan_qua_thien_so",
+   "name": "Nhân Quả Thiên Sổ",
+   "version": "1.0.0",
+   "desc": "Thiên Đạo có cuốn sổ ghi mọi ân oán thiện ác: cứu người, tha kẻ thù thì Công Đức kết kim quang hộ thể; cướp bảo, diệt môn thì Nghiệp Lực hóa huyết sát ma tâm. Hai thước Công Đức/Nghiệp Lực, 5 tầng mỗi phía, 6 trang cốt truyện theo cảnh giới, sự kiện nhân quả nhỏ theo năm tháng, kết cục bí mật Trảm Nhân Quả ở Hóa Thần. Mở panel ở nút Mod hoặc tab Nhân vật. Đổi luật, khóa Tỉ thí.",
+   "rules": true,
+   "files": [
+    {
+     "path": "mods/nhan_qua_thien_so/main.js",
+     "pack": "main.js",
+     "sha256": "e254ccba1bd6ffb4b2245dccb285a25117a28c9dc3d9329eb5936a2d120e8c5b"
+    },
+    {
+     "path": "mods/nhan_qua_thien_so/mod.yaml",
+     "pack": "mod.yaml",
+     "sha256": "d9b5d9593cd31863fd051954e37495bf612789febe78126fb63730738322d5dd"
+    }
+   ],
+   "changes": [
+    {
+     "v": "1.0.0",
+     "notes": [
+      "Bản đầu: hai thước Công Đức/Nghiệp Lực chạy song song, trần theo cảnh giới 20→220, 5 tầng mỗi phía với buff thay thế khiêm tốn, giằng co phạt khi farm cả hai phía.",
+      "6 trang cốt truyện theo cảnh giới và 12 sự kiện nhân quả nhỏ xoay vòng; thanh toán nợ nhân quả khi đột phá; kết cục bí mật Trảm Nhân Quả ở Hóa Thần.",
+      "Khớp game 0.3.7b, không patch hàm lõi nên log Mods sạch. Sao lưu tiến trình trước khi chơi."
+     ]
+    }
+   ],
+   "credit": "Tác giả: emyeu"
   }
  ]
 }
