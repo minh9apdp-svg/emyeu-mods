@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:36:32+07:00",
+ "updated": "2027-01-01T17:38:48+07:00",
  "hub": {
   "id": "emyeu_hub",
   "name": "Emyeu Hub",
@@ -678,27 +678,52 @@
   {
    "id": "loi_cong_nghe",
    "name": "Tu tiên nhưng tôi có Hextech",
-   "version": "1.5.0",
+   "version": "2.0.0",
    "files": [
     {
      "path": "mods/loi_cong_nghe/main.js",
      "pack": "main.js",
-     "sha256": "6847af7f5a33359239e1be95da2bd1b6c65a85bdc89fd0d9c8d7aff59ce14b07"
+     "sha256": "7690d680ca538d34eb06144a25ba9c7fb1af4779eb7d44a7aa771d7757997688"
     },
     {
      "path": "mods/loi_cong_nghe/mod.yaml",
      "pack": "mod.yaml",
-     "sha256": "556d962f3dcec196a32707b0798cb8a4f247834e1ffb3be83836f43d49bb89d5"
+     "sha256": "bb6d7d58158cbdff0686f3697bf010375d8bf06a6bcf59668cfbb545e88d36c4"
     },
     {
      "path": "mods/loi_cong_nghe/src/cores.js",
      "pack": "src/cores.js",
-     "sha256": "a0c415a3d3cc94f419f08695ca8091fb98bfea13cee10183c094597110c41bcb"
+     "sha256": "d57ce12d8a1b0460ba575ccd9450592ec3abb0d5e03d473cd70d8a3eae6f3f19"
     },
     {
      "path": "mods/loi_cong_nghe/src/fx-01-20.js",
      "pack": "src/fx-01-20.js",
      "sha256": "c3f3c5db83debf4acdc5e73a4a6874429ced694df1581d93ebd90f147e78f2fe"
+    },
+    {
+     "path": "mods/loi_cong_nghe/src/fx-101-120.js",
+     "pack": "src/fx-101-120.js",
+     "sha256": "fe3c876b5c1255aca42a880f00b963900ef88e8004a4d719b7e22a25cbafd19a"
+    },
+    {
+     "path": "mods/loi_cong_nghe/src/fx-121-140.js",
+     "pack": "src/fx-121-140.js",
+     "sha256": "c3ee4efec6da7a71d2b3c6896906b653f06096dfb9212ed43a80b09a07c639dc"
+    },
+    {
+     "path": "mods/loi_cong_nghe/src/fx-141-160.js",
+     "pack": "src/fx-141-160.js",
+     "sha256": "1ffbe0859da0fba30a318b4bf9465adff8c3b62158368e75fb8520f073a8a116"
+    },
+    {
+     "path": "mods/loi_cong_nghe/src/fx-161-180.js",
+     "pack": "src/fx-161-180.js",
+     "sha256": "ba91e0bb6094e2426dea0649d97d0ee40515af29a96dd5815de6dbe685ccf756"
+    },
+    {
+     "path": "mods/loi_cong_nghe/src/fx-181-200.js",
+     "pack": "src/fx-181-200.js",
+     "sha256": "1eb18e266e8831e10edfd7c5232dd5b51c02db5a1945a287b0d98d180d62766d"
     },
     {
      "path": "mods/loi_cong_nghe/src/fx-21-40.js",
@@ -716,6 +741,11 @@
      "sha256": "8a7447ca360e7288d1703bc26375a87ccd6306870d3bc505ccbb249d611b0110"
     },
     {
+     "path": "mods/loi_cong_nghe/src/fx-81-100.js",
+     "pack": "src/fx-81-100.js",
+     "sha256": "31519f7c1dec4e1d33a691f65e320fac8396c85a1b27bcabc73417e87f9d5fa3"
+    },
+    {
      "path": "mods/loi_cong_nghe/src/fx-shared.js",
      "pack": "src/fx-shared.js",
      "sha256": "3f804403fd517084dfff011be68d90685f59224ea4e19bdf11104fb8bb78063a"
@@ -723,7 +753,7 @@
     {
      "path": "mods/loi_cong_nghe/src/icons.js",
      "pack": "src/icons.js",
-     "sha256": "d47d513cc7d110bbed509d8ead7f14f1e655f52120f5537bc2122c310d729cd1"
+     "sha256": "263c3fa4766663476e895c05cda07419ca2c9f4e6340ac8902a5c8891f215b99"
     },
     {
      "path": "mods/loi_cong_nghe/src/support-qr.js",
@@ -731,9 +761,19 @@
      "sha256": "80b2bb9a8950ae8ef2c4da88dd0bf50e4f45cae104788c05244984b10dd0e0a0"
     }
    ],
-   "desc": "Mở đầu đời chọn 1 lõi, sau đó nhận thêm theo chế độ tự chỉnh trong panel mod: mỗi đại cảnh giới, mỗi tiểu cảnh giới, hoặc mỗi X năm. Tỷ lệ roll bậc tự chỉnh được (mặc định Đồng 50%, Bạc 30%, Vàng 15%, Kim Cương 5%). 80 lõi mọi đường tu, mỗi thẻ 1 lượt roll lại riêng như TFT, cộng dồn cả kiếp, lõi đánh đổi mạnh kèm giá rõ trên thẻ. Đổi luật, khóa Tỉ thí. Credit: vNhi x emyeu (AI). Cảm ơn mọi người đã chơi mod! Panel mod có QR ủng hộ nếu mọi người thích.",
+   "desc": "Mở đầu đời chọn 1 lõi, sau đó nhận thêm theo chế độ tự chỉnh trong panel mod: mỗi đại cảnh giới, mỗi tiểu cảnh giới, hoặc mỗi X năm. Tỷ lệ roll bậc tự chỉnh được (mặc định Đồng 50%, Bạc 30%, Vàng 15%, Kim Cương 5%). 200 lõi mọi đường tu gồm 20 lõi ma tu (hợp hoan, luyện hồn, luyện thi, ám khí, ma niệm, đoạt xá), cơ chế đa dạng và 10 lõi Kim Cương cộng dồn vô hạn, mỗi thẻ 1 lượt roll lại riêng như TFT, cộng dồn cả kiếp, lõi đánh đổi mạnh kèm giá rõ trên thẻ. Đổi luật, khóa Tỉ thí. Credit: vNhi x emyeu (AI). Cảm ơn mọi người đã chơi mod! Panel mod có QR ủng hộ nếu mọi người thích.",
    "rules": true,
    "changes": [
+    {
+     "v": "2.0.0",
+     "notes": [
+      "Thêm 120 lõi mới, tổng 200 lõi: cơ chế phức tạp đa dạng (điều kiện kích hoạt, stack, nhiệm vụ mini, hiến tế, nợ nhân quả, nguyền rủa, combo).",
+      "Thêm 20 lõi ma tu: hợp hoan thải bổ, luyện hồn/phệ hồn, luyện thi, ám khí độc, ma niệm, đoạt xá — giá tâm ma/đạo tâm/khí vận/chính đạo truy sát hiện rõ trên thẻ.",
+      "10 lõi Kim Cương cộng dồn vô hạn không trần kiểu Thể Tu/tăng công, panel hiện số đã cộng.",
+      "Cân bằng lại: Kim Cương giảm giá phải trả, lõi Đồng/Bạc/Vàng thưởng luôn đáng hơn giá.",
+      "Giữ nguyên id, UI Huyền Thiên, icon tam/tứ/ngũ/lục giác, panel cài đặt, roll lại từng thẻ, credit vNhi x emyeu (AI) và QR ủng hộ; save cũ giữ lõi/cài đặt."
+     ]
+    },
     {
      "v": "1.5.0",
      "notes": [
