@@ -1,0 +1,20 @@
+id: loi_cong_nghe
+name: Thiên Đạo Lõi — Lõi Công Nghệ
+version: 1.0.0
+api_version: 1
+game_version: "0.3.7c"
+author: emyeu
+description: |
+  Mở đầu đời được chọn 1 lõi, sau đó mỗi lần đột phá đại cảnh giới chọn tiếp
+  1 lõi. Mỗi lượt Thiên Đạo roll độ hiếm một lần cho cả lượt (Đồng 50%,
+  Bạc 30%, Vàng 15%, Kim Cương 5%) rồi hiện 3 thẻ lõi cùng bậc đó, chọn 1
+  trong 80 lõi: tu luyện, chiến đấu, luyện đan/khí/phù, trận pháp, ngự thú,
+  tông môn, kinh tế, khí vận... Lõi cộng dồn cả kiếp, không trùng, có lõi
+  đánh đổi thưởng lớn kèm giá phải trả hiện rõ trên thẻ.
+  Cài mod giữa kiếp (chưa từng nhận lõi) chỉ nhận một lượt mở đầu ở cảnh giới
+  hiện tại, không bù các cảnh giới đã qua; tải lại save không lặp lượt mở đầu.
+  Xem lõi đã lắp trong panel Thiên Đạo Lõi (nút Mod), tab Nhân vật và dòng Nhân vật.
+  Một số lõi dùng patch hàm lõi (expect-hash game 0.3.7c): game cập nhật làm
+  patch hỏng thì panel báo rõ và lõi đánh đổi được gỡ giá phải trả.
+  Đổi luật, khóa Tỉ thí.
+script: main.js
