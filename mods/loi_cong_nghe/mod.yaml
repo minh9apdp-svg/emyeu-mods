@@ -1,20 +1,30 @@
 id: loi_cong_nghe
-name: Thiên Đạo Lõi — Lõi Công Nghệ
-version: 1.0.0
+name: Tu tiên nhưng tôi có Hextech
+version: 1.5.0
 api_version: 1
 game_version: "0.3.7c"
-author: emyeu
+author: vNhi x emyeu (AI)
 description: |
-  Mở đầu đời được chọn 1 lõi, sau đó mỗi lần đột phá đại cảnh giới chọn tiếp
-  1 lõi. Mỗi lượt Thiên Đạo roll độ hiếm một lần cho cả lượt (Đồng 50%,
-  Bạc 30%, Vàng 15%, Kim Cương 5%) rồi hiện 3 thẻ lõi cùng bậc đó, chọn 1
-  trong 80 lõi: tu luyện, chiến đấu, luyện đan/khí/phù, trận pháp, ngự thú,
-  tông môn, kinh tế, khí vận... Lõi cộng dồn cả kiếp, không trùng, có lõi
-  đánh đổi thưởng lớn kèm giá phải trả hiện rõ trên thẻ.
+  Mở đầu đời được chọn 1 lõi, sau đó nhận thêm theo chế độ tự chỉnh trong
+  panel Tu tiên nhưng tôi có Hextech (nút Mod): mỗi đại cảnh giới (mặc định), mỗi tiểu cảnh
+  giới, hoặc mỗi X năm game. Mỗi lượt mod roll độ hiếm một lần cho cả
+  lượt rồi hiện 3 thẻ cùng bậc đó, chọn 1 trong 80 lõi: tu luyện, chiến đấu,
+  luyện đan/khí/phù, trận pháp, ngự thú, tông môn, kinh tế, khí vận...
+  Tỷ lệ bậc tự chỉnh được trong panel (mặc định Đồng 50%, Bạc 30%, Vàng 15%,
+  Kim Cương 5%; tổng khác 100 tự chuẩn hóa). Mỗi thẻ có 1 lượt roll lại
+  riêng ở nút dưới thẻ như TFT: chỉ thẻ đó đổi thành lõi khác cùng bậc,
+  2 thẻ còn lại giữ nguyên, reload không hồi lượt roll. Lõi cộng dồn cả kiếp, không
+  trùng, có lõi đánh đổi thưởng lớn kèm giá phải trả hiện rõ trên thẻ.
   Cài mod giữa kiếp (chưa từng nhận lõi) chỉ nhận một lượt mở đầu ở cảnh giới
-  hiện tại, không bù các cảnh giới đã qua; tải lại save không lặp lượt mở đầu.
-  Xem lõi đã lắp trong panel Thiên Đạo Lõi (nút Mod), tab Nhân vật và dòng Nhân vật.
+  hiện tại, không bù các mốc đã qua; đổi chế độ giữa kiếp mốc mới tính từ
+  hiện tại; tải lại save không lặp lượt mở đầu.
+  Giao diện Huyền Thiên Dạ Sắc tím đen sao trời; icon thủy tinh phát sáng
+  theo bậc: Đồng tam giác, Bạc tứ giác, Vàng ngũ giác, Kim Cương lục giác
+  prismatic lấp lánh, lõi cùng bậc chung một tông màu.
+  Xem lõi đã lắp trong panel Tu tiên nhưng tôi có Hextech (nút Mod), tab Nhân vật và dòng Nhân vật.
   Một số lõi dùng patch hàm lõi (expect-hash game 0.3.7c): game cập nhật làm
   patch hỏng thì panel báo rõ và lõi đánh đổi được gỡ giá phải trả.
   Đổi luật, khóa Tỉ thí.
+  Credit: vNhi x emyeu (AI). Cảm ơn mọi người đã chơi mod! Panel mod có mã QR
+  ủng hộ nếu mọi người thích và muốn ủng hộ.
 script: main.js

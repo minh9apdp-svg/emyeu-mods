@@ -11,7 +11,7 @@ const warned = new Set();
 function warn(api, msg) {
   if (warned.has(msg)) return;
   warned.add(msg);
-  api.log(`【Thiên Đạo Lõi】 ${msg}`);
+  api.log(`【Tu tiên nhưng tôi có Hextech】 ${msg}`);
 }
 const getF = (run, k, d) => {
   const v = run?.flags?.[FP + k];

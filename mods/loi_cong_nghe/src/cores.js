@@ -1,4 +1,4 @@
-// 80 lõi Thiên Đạo Lõi — metadata sinh từ THIET-KE-30-LOI.md + THIET-KE-THEM-50-LOI.md (Ninh đã duyệt).
+// 80 lõi Tu tiên nhưng tôi có Hextech — metadata sinh từ THIET-KE-30-LOI.md + THIET-KE-THEM-50-LOI.md (Ninh đã duyệt).
 // THỨ TỰ MẢNG = idx lưu trong run.flags: KHÔNG đổi thứ tự / xóa lõi đã phát hành, lõi mới chỉ append cuối.
 // fx: null = nhóm lõi chưa cắm hiệu ứng (xem CONTRACT.md ở thư mục cha của pack).
 // Nhóm lõi chỉ sửa trường fx của lõi mình (+ lines nếu số thực tế lệch thiết kế), không sửa metadata lõi khác.

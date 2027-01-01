@@ -1,6 +1,9 @@
 // Icon SVG riêng cho từng lõi (80/80, không trùng hình) — vẽ tay dạng nét, viewBox 64x64,
 // nền trong suốt, một vật thể trung tâm theo iconDesc trong cores.js. Không dùng asset TFT.
-// Màu chủ đạo theo đường tu; độ hiếm do khung thẻ thể hiện. Đọc rõ ở ~64px.
+// 1.2.0 (Ninh duyệt UI 5 + Icon 3): glyph riêng từng lõi đặt trong thủy tinh
+// phát sáng, hình khối theo bậc — Đồng tam giác, Bạc tứ giác, Vàng ngũ giác,
+// Kim Cương lục giác. Lõi cùng bậc dùng chung một concept màu thủy tinh;
+// Kim Cương prismatic nhiều màu + tia sáng lấp lánh hơn hẳn.
 const S = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
 export const ICONS = {
   // 1-6 Tu luyện / Đột phá / Thọ
@@ -95,7 +98,67 @@ export const ICONS = {
   thien_dao_uu_ai: `<path d="M10 44 q6-14 20-14 l14 4 q8 2 6 9 q-2 8-14 8 H20 q-10 0-10-7Z" fill="#f4ead2"/><path d="M34 6 l3.5 10 10 3.5-10 3.5L34 33l-3.5-10-10-3.5 10-3.5Z" fill="#ffd970"/><path d="M12 58 L34 46" stroke="#9aa3ad" stroke-width="3.5" ${S} opacity=".65"/>`,
 };
 
-export function iconSvg(id, size = 72) {
+// Concept màu thủy tinh theo bậc: mọi lõi cùng bậc dùng chung tông này.
+const TIER_ART = {
+  dong: { sides: 3, hi: '#ffc98a', facets: ['#e09a52', '#b87333', '#8c5220', '#cd843f'], deep: '#4a2408', edge: '#f2b26b', glow: '#e8a35c', spark: '#ffe3b3' },
+  bac: { sides: 4, hi: '#ffffff', facets: ['#c3d3e2', '#93a9bc', '#6d8296', '#aebfd0'], deep: '#2c3a47', edge: '#e8f2fa', glow: '#b9d4ea', spark: '#ffffff' },
+  vang: { sides: 5, hi: '#fff6c8', facets: ['#f2cd5c', '#d4af37', '#a87e14', '#e8c24a', '#c49a24'], deep: '#5c4303', edge: '#ffe89a', glow: '#ffd970', spark: '#fff3c4' },
+  // Kim Cương: prismatic tím-xanh-hồng, mỗi mặt một sắc cầu vồng.
+  kim_cuong: { sides: 6, hi: '#ffffff', facets: ['#8be9ff', '#7aa8ff', '#b48cff', '#ff8fd6', '#ffd28f', '#8ff5c8'], deep: '#241a4d', edge: '#cfe9ff', glow: '#a8c8ff', spark: '#ffffff' },
+};
+let iconSeq = 0;
+function hashId(id) { let h = 2166136261; for (const ch of String(id)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const pt = (cx, cy, r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+export function iconSvg(id, size = 72, rarity = 'dong') {
   const inner = ICONS[id] || '<path d="M32 8 L52 32 L32 56 L12 32Z" fill="none" stroke="#9aa3ad" stroke-width="3.5"/>';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-hidden="true">${inner}</svg>`;
+  const t = TIER_ART[rarity] || TIER_ART.dong;
+  const uid = `lcn${++iconSeq}`;
+  const h = hashId(id);
+  const diamond = rarity === 'kim_cuong';
+  // Đỉnh đầu tiên hướng lên; tam giác nới rộng đáy, tứ giác là hình thoi đứng.
+  const R = t.sides === 3 ? 30 : 29;
+  const verts = Array.from({ length: t.sides }, (_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / t.sides;
+    return [32 + R * Math.cos(a), 32 + R * Math.sin(a)];
+  });
+  const poly = verts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  // Mặt cắt thủy tinh: quạt từ tâm tới từng cạnh, xen kẽ sắc độ của concept bậc.
+  const facets = verts.map(([x, y], i) => {
+    const [nx, ny] = verts[(i + 1) % t.sides];
+    return `<polygon points="32,32 ${x.toFixed(1)},${y.toFixed(1)} ${nx.toFixed(1)},${ny.toFixed(1)}" fill="${t.facets[i % t.facets.length]}" opacity="${diamond ? 0.82 : 0.78}"/>`;
+  }).join('');
+  // Mặt trong nhỏ hơn, sáng hơn — lớp thủy tinh thứ hai.
+  const innerPoly = verts.map(([x, y]) => `${(32 + (x - 32) * 0.72).toFixed(1)},${(32 + (y - 32) * 0.72).toFixed(1)}`).join(' ');
+  // Vệt sáng chéo quét qua mặt thủy tinh (Kim Cương quét liên tục bằng SMIL).
+  const shine = diamond
+    ? `<polygon points="-14,64 8,0 24,0 2,64" fill="#ffffff" opacity=".34"><animateTransform attributeName="transform" type="translate" from="-16 0" to="76 0" dur="2.8s" repeatCount="indefinite"/></polygon>`
+    : `<polygon points="6,64 30,0 42,0 18,64" fill="#ffffff" opacity=".16"/>`;
+  // Tia sáng: vị trí riêng theo id; Kim Cương nhiều + nhấp nháy.
+  const nSpark = diamond ? 6 : 3;
+  const sparks = Array.from({ length: nSpark }, (_, i) => {
+    const a = ((h >> (i * 5)) % 360) * Math.PI / 180;
+    const r = 24 + ((h >> (i * 3 + 2)) % 6);
+    const x = 32 + r * Math.cos(a), y = 32 + r * Math.sin(a);
+    const s = (diamond ? 3.4 : 2.6) - i * 0.32;
+    const anim = diamond ? `<animate attributeName="opacity" values="1;.25;1" dur="${(1.4 + i * 0.23).toFixed(2)}s" repeatCount="indefinite"/>` : '';
+    return `<path d="M${x.toFixed(1)} ${(y - s).toFixed(1)} L${(x + s * 0.3).toFixed(1)} ${(y - s * 0.3).toFixed(1)} L${(x + s).toFixed(1)} ${y.toFixed(1)} L${(x + s * 0.3).toFixed(1)} ${(y + s * 0.3).toFixed(1)} L${x.toFixed(1)} ${(y + s).toFixed(1)} L${(x - s * 0.3).toFixed(1)} ${(y + s * 0.3).toFixed(1)} L${(x - s).toFixed(1)} ${y.toFixed(1)} L${(x - s * 0.3).toFixed(1)} ${(y - s * 0.3).toFixed(1)}Z" fill="${t.spark}" opacity="${0.95 - i * 0.1}">${anim}</path>`;
+  }).join('');
+  // Glyph thu nhỏ vừa lòng thủy tinh; tam giác hẹp đỉnh nên glyph nhỏ + thấp hơn.
+  const gs = t.sides === 3 ? 0.54 : t.sides === 4 ? 0.7 : 0.76;
+  const gy = t.sides === 3 ? 3 : 0;
+  const glyph = `<g transform="translate(32 ${32 + gy}) scale(${gs}) translate(-32 -32)" style="filter:saturate(.62) brightness(1.28) drop-shadow(0 1.6px 1.6px rgba(10,6,24,.55))">${inner}</g>`;
+  const edgeGrad = diamond
+    ? `<linearGradient id="${uid}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8be9ff"/><stop offset="35%" stop-color="#b48cff"/><stop offset="65%" stop-color="#ff8fd6"/><stop offset="100%" stop-color="#ffd28f"/></linearGradient>`
+    : `<linearGradient id="${uid}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${t.hi}"/><stop offset="55%" stop-color="${t.edge}"/><stop offset="100%" stop-color="${t.deep}"/></linearGradient>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-hidden="true">`
+    + `<defs>${edgeGrad}<clipPath id="${uid}c"><polygon points="${poly}"/></clipPath></defs>`
+    + `<polygon points="${poly}" fill="${t.deep}"/>`
+    + `<g clip-path="url(#${uid}c)">${facets}`
+    + `<polygon points="${innerPoly}" fill="${t.hi}" opacity="${diamond ? 0.3 : 0.22}"/>`
+    + `<polygon points="${verts[0][0].toFixed(1)},${verts[0][1].toFixed(1)} 32,32 ${verts[1][0].toFixed(1)},${verts[1][1].toFixed(1)}" fill="#ffffff" opacity=".38"/>`
+    + shine + `</g>`
+    + glyph
+    + `<polygon points="${poly}" fill="none" stroke="url(#${uid}e)" stroke-width="${diamond ? 2.6 : 2.2}" stroke-linejoin="round"/>`
+    + `<polygon points="${innerPoly}" fill="none" stroke="${t.hi}" stroke-width=".9" opacity=".55" stroke-linejoin="round"/>`
+    + sparks + `</svg>`;
 }

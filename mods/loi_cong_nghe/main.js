@@ -1,4 +1,12 @@
-// Thiên Đạo Lõi — Lõi Công Nghệ 1.0.0 (game 0.3.7c)
+// Tu tiên nhưng tôi có Hextech 1.5.0 (game 0.3.7c)
+// 1.5.0: credit vNhi x emyeu (AI), QR ủng hộ trong panel, chữ vàng/đen dễ đọc.
+// 1.3.0: mỗi thẻ có 1 lượt roll lại riêng dưới thẻ (kiểu TFT): chỉ thẻ đó đổi
+// thành lõi khác cùng bậc, không trùng 2 thẻ còn lại/lõi đã sở hữu; lượt roll
+// đã dùng + thẻ đã roll lưu trong pending offer, reload không hồi lượt.
+// 1.2.0: UI Huyền Thiên Dạ Sắc (UI 5) + icon thủy tinh phát sáng (Icon 3):
+// Đồng tam giác / Bạc tứ giác / Vàng ngũ giác / Kim Cương lục giác prismatic.
+// 1.1.0: panel cài đặt riêng
+// (tỷ lệ roll từng bậc, chế độ nhận lõi theo năm/tiểu cảnh/đại cảnh).
 // Mở đầu đời (nhân vật mới bắt đầu) được chọn 1 lõi; sau đó mỗi lần đột phá
 // đại cảnh giới chọn tiếp 1 lõi. Mỗi lượt roll độ hiếm MỘT LẦN cho cả lượt
 // (Đồng 50 / Bạc 30 / Vàng 15 / Kim Cương 5), hiện 3 thẻ CÙNG bậc đó, chọn 1.
@@ -16,21 +24,72 @@ import { FX_01_20 } from './src/fx-01-20.js';
 import { FX_21_40 } from './src/fx-21-40.js';
 import { FX_41_60 } from './src/fx-41-60.js';
 import { FX_61_80 } from './src/fx-61-80.js';
+import { SUPPORT_QR_DATA_URL } from './src/support-qr.js';
 
 const FX_ALL = { ...FX_01_20, ...FX_21_40, ...FX_41_60, ...FX_61_80 };
 for (const core of CORES) if (FX_ALL[core.id]) core.fx = FX_ALL[core.id];
 
 const MOD_ID = 'loi_cong_nghe';
-const VERSION = '1.0.0';
+const VERSION = '1.5.0';
+const CREDIT = 'vNhi x emyeu (AI)';
 const F = (k) => `${MOD_ID}_${k}`;
 const REALMS = ['Phàm Nhân', 'Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'];
 const RARITY = {
   dong: { label: 'Đồng', rate: 0.50, color: '#b87333' },
   bac: { label: 'Bạc', rate: 0.30, color: '#8f9aa6' },
   vang: { label: 'Vàng', rate: 0.15, color: '#c79a1b' },
-  kim_cuong: { label: 'Kim Cương', rate: 0.05, color: '#0e9db8' },
+  kim_cuong: { label: 'Kim Cương', rate: 0.05, color: '#b48cff' },
 };
 const RARITY_ORDER = ['dong', 'bac', 'vang', 'kim_cuong'];
+// ---------- Cài đặt người chơi (panel riêng của mod, lưu localStorage) ----------
+// rates: % từng bậc (mặc định 50/30/15/5). Tổng khác 100 -> tự chuẩn hóa về
+// 100 khi lưu/đọc (panel hiện tỷ lệ hiệu lực). mode: 'major' mỗi đại cảnh
+// giới (mặc định cũ) | 'minor' mỗi tiểu cảnh giới | 'years' mỗi X năm game.
+// Mở đầu đời luôn 1 lượt bất kể chế độ. Đổi chế độ giữa kiếp: mốc của chế độ
+// mới tính từ hiện tại (không bù quá khứ, không trùng lượt đang chờ).
+const SETTINGS_KEY = 'loi_cong_nghe_settings_v1';
+const DEFAULT_SETTINGS = { rates: { dong: 50, bac: 30, vang: 15, kim_cuong: 5 }, mode: 'major', years: 10 };
+const MODES = { major: 'Mỗi đại cảnh giới', minor: 'Mỗi tiểu cảnh giới', years: 'Theo năm' };
+function normalizeSettings(raw) {
+  const out = { rates: { ...DEFAULT_SETTINGS.rates }, mode: 'major', years: DEFAULT_SETTINGS.years };
+  if (raw && typeof raw === 'object') {
+    let sum = 0;
+    for (const k of RARITY_ORDER) {
+      const v = Number(raw.rates?.[k]);
+      out.rates[k] = Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : DEFAULT_SETTINGS.rates[k];
+      sum += out.rates[k];
+    }
+    if (sum <= 0) out.rates = { ...DEFAULT_SETTINGS.rates };
+    else { // chuẩn hóa tổng = 100 (1 chữ số thập phân, dồn phần dư vào bậc lớn nhất)
+      let acc = 0, big = RARITY_ORDER[0];
+      for (const k of RARITY_ORDER) {
+        out.rates[k] = Math.round(out.rates[k] / sum * 1000) / 10;
+        acc += out.rates[k];
+        if (out.rates[k] > out.rates[big]) big = k;
+      }
+      out.rates[big] = Math.round((out.rates[big] + (100 - acc)) * 10) / 10;
+    }
+    if (MODES[raw.mode]) out.mode = raw.mode;
+    const y = Math.trunc(Number(raw.years));
+    if (Number.isFinite(y)) out.years = Math.min(200, Math.max(1, y));
+  }
+  return out;
+}
+let settingsCache = null;
+function loadSettings() {
+  if (settingsCache) return settingsCache;
+  try {
+    const raw = globalThis.localStorage?.getItem?.(SETTINGS_KEY);
+    settingsCache = normalizeSettings(raw ? JSON.parse(raw) : null);
+  } catch (e) { settingsCache = normalizeSettings(null); }
+  return settingsCache;
+}
+function saveSettings(next) {
+  settingsCache = normalizeSettings(next);
+  try { globalThis.localStorage?.setItem?.(SETTINGS_KEY, JSON.stringify(settingsCache)); } catch (e) { /* không lưu được thì giữ trong phiên */ }
+  return settingsCache;
+}
+const ratesText = (rates) => RARITY_ORDER.map((k) => `${RARITY[k].label} ${rates[k]}%`).join(' · ');
 // Trần trục cộng dồn từ lõi (chốt thiết kế): đột phá +20 điểm %, ngộ tính +30,
 // giá mua tối đa -25%, giá bán tối đa +35% (phần khai báo giá; lọc loại đồ do lõi tự chịu).
 const CAPS = { bt: 0.20, ngo_tinh: 30, priceBuy: -0.25, priceSell: 0.35 };
@@ -57,11 +116,16 @@ for (const [a, b] of EXCLUDE_PAIRS) {
 // loi_cong_nghe_next_realm      = cảnh giới lớn kế tiếp được nhận lõi (hàng đợi)
 // loi_cong_nghe_pending_realm   = cảnh giới đang chờ chọn, -1 = không chờ
 // loi_cong_nghe_pending_0/1/2   = idx+1 của 3 thẻ chờ chọn (cùng bậc), 0 = trống
+// loi_cong_nghe_pending_reroll_0/1/2 = 1 đã dùng lượt roll lại của thẻ đó (1.3.0)
 // loi_cong_nghe_rolled_tier     = bậc đã roll (0..3), -1 = không chờ
 // loi_cong_nghe_pending_tier    = bậc thực tế của 3 thẻ (sau hạ bậc nếu cạn), -1 = không chờ
 // loi_cong_nghe_owned_<idx>     = 1 đã chọn lõi CORES[idx]
 // loi_cong_nghe_chosen_realm_<idx> = cảnh giới khi chọn lõi đó (0 = mở đầu đời)
 // loi_cong_nghe_announced_realm = pending_realm đã hiện modal/toast (không lặp khi reload)
+// 1.1.0: pending_kind 0 mở đầu/1 đại cảnh/2 tiểu cảnh/3 năm; pending_key mốc của lượt
+// next_minor = mốc tiểu cảnh kế tiếp (canhGioi*16+tieuCanhGioi), -1 chưa đặt mốc
+// next_year_due = năm game đến hạn lượt theo năm, -1 chưa đặt mốc
+// announced_key = kind*1000000+key đã hiện modal (không lặp khi reload)
 // loi_cong_nghe_c_<idx>_<key>   = biến riêng của lõi (api.flag), số nguyên
 const num = (flags, k, d) => (flags && Number.isFinite(flags[F(k)]) ? flags[F(k)] : d);
 function readState(flags) {
@@ -72,9 +136,15 @@ function readState(flags) {
     nextRealm: Math.max(1, Math.trunc(num(flags, 'next_realm', 1))),
     pendingRealm: Math.trunc(num(flags, 'pending_realm', -1)),
     pending: [0, 1, 2].map((s) => Math.trunc(num(flags, `pending_${s}`, 0)) - 1),
+    pendingReroll: [0, 1, 2].map((s) => (num(flags, `pending_reroll_${s}`, 0) === 1 ? 1 : 0)),
     rolledTier: Math.trunc(num(flags, 'rolled_tier', -1)),
     pendingTier: Math.trunc(num(flags, 'pending_tier', -1)),
     announcedRealm: Math.trunc(num(flags, 'announced_realm', -2)),
+    pendingKind: Math.trunc(num(flags, 'pending_kind', -1)),
+    pendingKey: Math.trunc(num(flags, 'pending_key', -1)),
+    nextMinor: Math.trunc(num(flags, 'next_minor', -1)),
+    nextYearDue: Math.trunc(num(flags, 'next_year_due', -1)),
+    announcedKey: Math.trunc(num(flags, 'announced_key', -2)),
     owned,
   };
 }
@@ -86,7 +156,15 @@ function writeState(run, s) {
   run.flags[F('rolled_tier')] = s.rolledTier;
   run.flags[F('pending_tier')] = s.pendingTier;
   run.flags[F('announced_realm')] = s.announcedRealm ?? -2;
-  for (let slot = 0; slot < 3; slot++) run.flags[F(`pending_${slot}`)] = (s.pending[slot] ?? -1) + 1;
+  run.flags[F('pending_kind')] = s.pendingKind ?? -1;
+  run.flags[F('pending_key')] = s.pendingKey ?? -1;
+  run.flags[F('next_minor')] = s.nextMinor ?? -1;
+  run.flags[F('next_year_due')] = s.nextYearDue ?? -1;
+  run.flags[F('announced_key')] = s.announcedKey ?? -2;
+  for (let slot = 0; slot < 3; slot++) {
+    run.flags[F(`pending_${slot}`)] = (s.pending[slot] ?? -1) + 1;
+    run.flags[F(`pending_reroll_${slot}`)] = s.pendingReroll?.[slot] ? 1 : 0;
+  }
   for (let i = 0; i < CORES.length; i++) run.flags[F(`owned_${i}`)] = s.owned.includes(i) ? 1 : 0;
 }
 const realmOf = (run) => {
@@ -94,6 +172,19 @@ const realmOf = (run) => {
   return Number.isFinite(r) ? Math.max(0, Math.trunc(r)) : 0; // không kẹp 5: cảnh giới mod thêm vẫn nhận lõi
 };
 const hasPending = (s) => s.pendingRealm >= 0 && s.pending.some((i) => i >= 0 && i < CORES.length);
+// Save 1.0.0 chưa có pending_kind: suy ra mở đầu (pendingRealm 0 + chưa có lõi) / đại cảnh.
+function pendingKindOf(s) {
+  if (s.pendingKind >= 0) return s.pendingKind;
+  return (s.pendingRealm === 0 && s.owned.length === 0) ? 0 : 1;
+}
+const pendingKeyOf = (s) => (s.pendingKey >= 0 ? s.pendingKey : s.pendingRealm);
+const announceKeyOf = (s) => pendingKindOf(s) * 1000000 + Math.max(0, pendingKeyOf(s));
+const stageOf = (run) => {
+  const t = run?.nhanVat?.tieuCanhGioi;
+  return Number.isFinite(t) ? Math.min(15, Math.max(0, Math.trunc(t))) : 0;
+};
+const progressOf = (run) => realmOf(run) * 16 + stageOf(run);
+const yearOf = (run) => (Number.isFinite(run?.nam) ? Math.trunc(run.nam) : 0);
 function realmName(tt, r) {
   try {
     const name = tt?.core?.['kernel/realms']?.tenCanhGioi?.(r, 0);
@@ -101,13 +192,28 @@ function realmName(tt, r) {
   } catch (e) { /* dùng tên dự phòng */ }
   return REALMS[r] || `Cảnh giới ${r}`;
 }
+function realmStageName(tt, r, stage) {
+  try {
+    const name = tt?.core?.['kernel/realms']?.tenCanhGioi?.(r, stage);
+    if (typeof name === 'string' && name) return name;
+  } catch (e) { /* dự phòng */ }
+  const stages = ['Sơ kỳ', 'Trung kỳ', 'Hậu kỳ', 'Đại viên mãn'];
+  return `${realmName(tt, r)} ${stages[stage] || `tiểu cảnh ${stage}`}`;
+}
+function offerLabel(tt, s) {
+  const kind = pendingKindOf(s), key = pendingKeyOf(s);
+  if (kind === 0) return 'lượt mở đầu đời';
+  if (kind === 2) return `lên ${realmStageName(tt, Math.floor(key / 16), key % 16)}`;
+  if (kind === 3) return `năm ${key}`;
+  return `đột phá ${realmName(tt, s.pendingRealm)}`;
+}
 
 // ---------- Roll: MỘT lần độ hiếm cho cả lượt, 3 thẻ cùng bậc ----------
-// r trong [0,1): [0,.50) Đồng, [.50,.80) Bạc, [.80,.95) Vàng, [.95,1) Kim Cương.
-function rollRarity(r) {
+// r trong [0,1), tỷ lệ % theo cài đặt (mặc định 50/30/15/5, tổng đã chuẩn hóa 100).
+function rollRarity(r, rates = loadSettings().rates) {
   let acc = 0;
-  for (const key of RARITY_ORDER) { acc += RARITY[key].rate; if (r < acc) return key; }
-  return 'kim_cuong';
+  for (const key of RARITY_ORDER) { acc += (rates[key] || 0) / 100; if (r < acc) return key; }
+  return [...RARITY_ORDER].reverse().find((k) => (rates[k] || 0) > 0) || 'dong';
 }
 function eligible(idx, takenIds) {
   const core = CORES[idx];
@@ -117,9 +223,9 @@ function eligible(idx, takenIds) {
 }
 // Trả { tier, rolledTier, cards:[idx x3] } — cards rỗng nếu bậc đã roll và mọi
 // bậc thấp hơn đều cạn lõi chưa sở hữu (không leo lên bậc cao hơn).
-function rollOffer(ownedIdx, rand) {
+function rollOffer(ownedIdx, rand, rates = loadSettings().rates) {
   const ownedIds = new Set(ownedIdx.map((i) => CORES[i].id));
-  const rolledTier = rollRarity(rand());
+  const rolledTier = rollRarity(rand(), rates);
   for (let t = RARITY_ORDER.indexOf(rolledTier); t >= 0; t--) {
     const tier = RARITY_ORDER[t];
     const cands = CORES.map((c, i) => i)
@@ -138,6 +244,33 @@ function rollOffer(ownedIdx, rand) {
     return { tier, rolledTier, cards };
   }
   return { tier: null, rolledTier, cards: [-1, -1, -1] };
+}
+
+// ---------- Roll lại từng thẻ (1.3.0, kiểu TFT) ----------
+// Mỗi thẻ 1 lượt roll lại trong mỗi lượt chọn: chỉ thẻ đó đổi thành lõi KHÁC
+// cùng bậc của lượt (pendingTier), không trùng 2 thẻ còn lại, lõi đã sở hữu
+// và cặp loại trừ. Không đổi bậc, không tốn gì. Hết ứng viên (bậc cạn) thì
+// không tiêu lượt roll. Trạng thái lưu trong pending offer nên reload giữ
+// nguyên thẻ đã roll + lượt đã dùng.
+function rerollCandidates(s, slot) {
+  const cur = s.pending[slot];
+  if (!(cur >= 0 && cur < CORES.length)) return [];
+  const tier = RARITY_ORDER[s.pendingTier] || CORES[cur].rarity;
+  const others = s.pending.filter((i, sl) => sl !== slot && i >= 0 && i < CORES.length);
+  const takenIds = new Set([...s.owned, ...others].map((i) => CORES[i].id));
+  return CORES.map((c, i) => i).filter((i) => CORES[i].rarity === tier
+    && i !== cur && !s.owned.includes(i) && !others.includes(i) && eligible(i, takenIds));
+}
+const canReroll = (s, slot) => hasPending(s) && !s.pendingReroll?.[slot] && rerollCandidates(s, slot).length > 0;
+// Trả idx lõi mới, hoặc -1 nếu không roll được (đã dùng lượt / hết ứng viên).
+function rerollCard(s, slot, rand) {
+  if (!hasPending(s) || s.pendingReroll?.[slot]) return -1;
+  const cands = rerollCandidates(s, slot);
+  if (!cands.length) return -1;
+  const idx = cands[Math.min(cands.length - 1, Math.floor(rand() * cands.length))];
+  s.pending[slot] = idx;
+  s.pendingReroll[slot] = 1;
+  return idx;
 }
 
 // ---------- Patch health ----------
@@ -261,58 +394,86 @@ function makeApi(core, ctx, h) {
   };
 }
 
-// Mở lượt chọn cho một cảnh giới đích (0 = mở đầu đời; cảnh giới hiện tại khi
-// cài mod giữa kiếp; cảnh giới vừa đột phá). Roll một lần, lưu flags ngay nên
-// reload/đóng panel không reroll. Trả offer hoặc null.
-function openPendingAt(run, s, targetRealm, rand, log) {
+// Mở một lượt chọn. kind: 0 mở đầu đời, 1 đại cảnh, 2 tiểu cảnh, 3 theo năm.
+// key: mốc của lượt (cảnh giới / progress tiểu cảnh / năm đến hạn). Mốc kế
+// tiếp của đúng chế độ đó được đẩy lên ngay khi mở lượt (kể cả khi bậc cạn
+// không có thẻ) nên reload/đổi chế độ không bao giờ mở trùng một mốc.
+// Roll một lần, lưu flags ngay nên reload/đóng panel không reroll.
+function advanceMark(run, s, kind, key, settings) {
+  if (kind === 0) { // mở đầu: đặt mốc nền cho cả 3 chế độ từ hiện tại, không bù quá khứ
+    s.nextRealm = realmOf(run) + 1;
+    s.nextMinor = progressOf(run) + 1;
+    s.nextYearDue = yearOf(run) + settings.years;
+  } else if (kind === 1) s.nextRealm = key + 1;
+  else if (kind === 2) s.nextMinor = key + 1;
+  else if (kind === 3) s.nextYearDue = key + settings.years;
+}
+function openPending(run, s, kind, key, rand, log, settings = loadSettings()) {
   if (hasPending(s)) return null;
-  const offer = rollOffer(s.owned, rand);
-  s.nextRealm = targetRealm + 1;
-  if (!offer.tier) { // bậc đã roll + mọi bậc thấp hơn đều cạn: không hiện thẻ, bỏ lượt này
-    log?.(`【Thiên Đạo Lõi】 ${targetRealm === 0 ? 'Mở đầu đời' : `Cảnh giới ${realmName(ttRef, targetRealm)}`}: bậc ${RARITY[offer.rolledTier].label} và các bậc thấp hơn đều hết lõi chưa sở hữu — lượt này không có thẻ.`);
+  const offer = rollOffer(s.owned, rand, settings.rates);
+  advanceMark(run, s, kind, key, settings);
+  const label = kind === 0 ? 'Mở đầu đời'
+    : kind === 2 ? `Lên ${realmStageName(ttRef, Math.floor(key / 16), key % 16)}`
+    : kind === 3 ? `Năm ${key}` : `Đột phá ${realmName(ttRef, key)}`;
+  if (!offer.tier) { // bậc đã roll + mọi bậc thấp hơn đều cạn: bỏ lượt này, mốc đã đẩy
+    log?.(`【Tu tiên nhưng tôi có Hextech】 ${label}: bậc ${RARITY[offer.rolledTier].label} và các bậc thấp hơn đều hết lõi chưa sở hữu — lượt này không có thẻ.`);
     writeState(run, s);
     return null;
   }
-  s.pendingRealm = targetRealm;
+  s.pendingRealm = (kind === 0 || kind === 1) ? key : realmOf(run); // giữ ngữ nghĩa 1.0.0 cho mở đầu/đại cảnh
+  s.pendingKind = kind;
+  s.pendingKey = key;
   s.pending = offer.cards;
+  s.pendingReroll = [0, 0, 0]; // lượt chọn mới: mỗi thẻ 1 lượt roll lại
   s.rolledTier = RARITY_ORDER.indexOf(offer.rolledTier);
   s.pendingTier = RARITY_ORDER.indexOf(offer.tier);
   writeState(run, s);
   if (offer.tier !== offer.rolledTier) {
-    log?.(`【Thiên Đạo Lõi】 Roll ra bậc ${RARITY[offer.rolledTier].label} nhưng bậc đó hết lõi chưa sở hữu — hạ xuống bậc ${RARITY[offer.tier].label}.`);
+    log?.(`【Tu tiên nhưng tôi có Hextech】 Roll ra bậc ${RARITY[offer.rolledTier].label} nhưng bậc đó hết lõi chưa sở hữu — hạ xuống bậc ${RARITY[offer.tier].label}.`);
   }
   return offer;
 }
-// Hàng đợi đột phá: mở lượt cho cảnh giới kế tiếp nếu đã đạt (nhảy cóc nhiều
-// cảnh giới thì từng cảnh giới một, chọn xong mở tiếp).
-function maybeOpenPending(run, s, rand, log) {
-  if (hasPending(s) || realmOf(run) < s.nextRealm) return null;
-  return openPendingAt(run, s, s.nextRealm, rand, log);
+// Hàng đợi theo chế độ đang chọn: mở lượt cho mốc kế tiếp nếu đã đạt (nhảy
+// cóc nhiều mốc thì từng mốc một, chọn xong mở tiếp). Mốc chưa đặt (-1, save
+// cũ mới nâng cấp / mới đổi chế độ): đặt mốc nền từ hiện tại, không bù.
+function maybeOpenPending(run, s, rand, log, settings = loadSettings()) {
+  if (hasPending(s)) return null;
+  if (settings.mode === 'minor') {
+    if (s.nextMinor < 0) { s.nextMinor = progressOf(run) + 1; writeState(run, s); return null; }
+    if (progressOf(run) < s.nextMinor) return null;
+    return openPending(run, s, 2, s.nextMinor, rand, log, settings);
+  }
+  if (settings.mode === 'years') {
+    if (s.nextYearDue < 0) { s.nextYearDue = yearOf(run) + settings.years; writeState(run, s); return null; }
+    if (yearOf(run) < s.nextYearDue) return null;
+    return openPending(run, s, 3, s.nextYearDue, rand, log, settings);
+  }
+  if (realmOf(run) < s.nextRealm) return null;
+  return openPending(run, s, 1, s.nextRealm, rand, log, settings);
 }
 // Khởi tạo kiếp lần đầu mod thấy nhân vật này (chưa có state):
-// - Kiếp mới Phàm Nhân: lượt mở đầu đời ở cảnh giới 0, đúng một lần.
+// - Kiếp mới Phàm Nhân: lượt mở đầu đời, đúng một lần.
 // - Cài mod giữa kiếp, chưa từng nhận lõi: đúng một lượt mở đầu ở cảnh giới
-//   hiện tại, KHÔNG bù các cảnh giới đã qua (tránh nhận 3-5 lõi dồn một lúc
-//   và phá cân bằng; người chơi vẫn có lõi ngay để chơi tiếp).
+//   hiện tại, KHÔNG bù các mốc đã qua. Mốc nền cả 3 chế độ đặt từ hiện tại.
 // Sau init, v=1 bền trong flags nên load save/reload không bao giờ lặp lại.
-function initLife(run, s, rand, log) {
+function initLife(run, s, rand, log, settings = loadSettings()) {
   if (s.owned.length) { // state lạ (có lõi mà chưa init): không mở lượt mở đầu
     s.nextRealm = realmOf(run) + 1;
+    s.nextMinor = progressOf(run) + 1;
+    s.nextYearDue = yearOf(run) + settings.years;
     writeState(run, s);
     return null;
   }
-  return openPendingAt(run, s, realmOf(run), rand, log);
+  return openPending(run, s, 0, realmOf(run), rand, log, settings);
 }
-const isFirstOffer = (s) => hasPending(s) && s.owned.length === 0;
+const isFirstOffer = (s) => hasPending(s) && pendingKindOf(s) === 0;
 function offerTitle(tt, s) {
-  return isFirstOffer(s)
-    ? 'Thiên Đạo Lõi — lượt mở đầu đời'
-    : `Thiên Đạo Lõi — đột phá ${realmName(tt, s.pendingRealm)}`;
+  return `Tu tiên nhưng tôi có Hextech — ${offerLabel(tt, s)}`;
 }
 
 (window.tuTienMods ??= []).push({
   id: MOD_ID,
-  name: 'Thiên Đạo Lõi — Lõi Công Nghệ',
+  name: 'Tu tiên nhưng tôi có Hextech',
   version: VERSION,
   boot(tt, mod) {
     ttRef = tt;
@@ -477,15 +638,15 @@ function offerTitle(tt, s) {
     // Hiển thị: dòng Nhân vật + tooltip + nhật ký đột phá (không tự khóa Tỉ thí).
     mod.modify('characterStats', (input) => {
       if (!Array.isArray(input.value)) return input.value;
-      return [...input.value, { key: 'loi_cong_nghe', label: 'Thiên Đạo Lõi', value: summary(cache.state) }];
+      return [...input.value, { key: 'loi_cong_nghe', label: 'Tu tiên nhưng tôi có Hextech', value: summary(cache.state) }];
     });
     mod.modify('statTooltip', (input) => {
       if (input.stat !== 'spellPower' || !Array.isArray(input.value)) return input.value;
-      return [...input.value, `Thiên Đạo Lõi: ${summary(cache.state)}`];
+      return [...input.value, `Tu tiên nhưng tôi có Hextech: ${summary(cache.state)}`];
     });
     mod.modify('breakthroughSummary', (input) => {
       if (!Array.isArray(input.value)) return input.value;
-      return [...input.value, 'Thiên Đạo Lõi: một lượt chọn lõi đã mở (3 thẻ cùng bậc).'];
+      return [...input.value, loadSettings().mode === 'major' ? 'Tu tiên nhưng tôi có Hextech: một lượt chọn lõi đã mở (3 thẻ cùng bậc).' : 'Tu tiên nhưng tôi có Hextech: chế độ nhận lõi hiện tại không theo đại cảnh giới (xem panel Tu tiên nhưng tôi có Hextech).'];
     });
 
     // --- Patch của từng lõi: đăng ký sẵn ở boot, wrapper tự kiểm tra sở hữu ---
@@ -499,7 +660,7 @@ function offerTitle(tt, s) {
         const key = `${p.path}|${p.name}`;
         if (!patchGroups.has(key)) patchGroups.set(key, { path: p.path, name: p.name, expect: p.expect, entries: [] });
         const g = patchGroups.get(key);
-        if (g.expect !== p.expect) mod.log(`【Thiên Đạo Lõi】 Patch ${key} có expect-hash không khớp giữa các lõi (${g.expect} / ${p.expect}).`);
+        if (g.expect !== p.expect) mod.log(`【Tu tiên nhưng tôi có Hextech】 Patch ${key} có expect-hash không khớp giữa các lõi (${g.expect} / ${p.expect}).`);
         g.entries.push({ core, p });
       }
     }
@@ -555,9 +716,25 @@ function offerTitle(tt, s) {
       const run = ctx.run;
       if (!run?.nhanVat) return 'khong_tick';
       const s = readState(run.flags);
-      s.announcedRealm = Math.trunc(args?.realm ?? s.pendingRealm);
+      s.announcedRealm = s.pendingRealm;
+      s.announcedKey = Math.trunc(args?.key ?? announceKeyOf(s));
       writeState(run, s);
       refreshCache(run);
+      return 'khong_tick';
+    });
+    // Roll lại 1 thẻ (mỗi thẻ 1 lượt/lượt chọn): chỉ thẻ đó đổi, cùng bậc.
+    mod.addAction('roll_lai', (ctx, args, h) => {
+      const run = ctx.run;
+      if (!run?.nhanVat) return 'khong_tick';
+      const s = readState(run.flags);
+      const slot = Math.trunc(args?.slot);
+      if (!(slot >= 0 && slot < 3)) return 'khong_tick';
+      const before = s.pending[slot];
+      const idx = rerollCard(s, slot, () => h.random());
+      if (idx < 0) return 'khong_tick'; // đã dùng lượt hoặc bậc hết lõi khác
+      writeState(run, s);
+      refreshCache(run);
+      mod.log(`【Tu tiên nhưng tôi có Hextech】 Roll lại thẻ ${slot + 1}: ${CORES[before]?.name || '?'} -> ${CORES[idx].name} (${RARITY[CORES[idx].rarity].label}).`);
       return 'khong_tick';
     });
     // Chọn 1 trong 3 thẻ cùng bậc.
@@ -571,12 +748,16 @@ function offerTitle(tt, s) {
       const core = CORES[idx];
       const banned = EXCLUDE.get(core.id);
       if (banned && s.owned.some((i) => banned.has(CORES[i].id))) return 'khong_tick'; // không bao giờ đủ combo hồi sinh
-      const realm = s.pendingRealm;
+      const realm = realmOf(run);
+      const kind = pendingKindOf(s), key = pendingKeyOf(s);
+      const label = offerLabel(tt, s);
       s.owned.push(idx);
-      s.nextRealm = realm + 1;
-      s.pendingRealm = -1; s.pending = [-1, -1, -1]; s.rolledTier = -1; s.pendingTier = -1;
+      s.pendingRealm = -1; s.pendingKind = -1; s.pendingKey = -1;
+      s.pending = [-1, -1, -1]; s.pendingReroll = [0, 0, 0]; s.rolledTier = -1; s.pendingTier = -1;
       writeState(run, s);
       run.flags[F(`chosen_realm_${idx}`)] = realm;
+      run.flags[F(`chosen_kind_${idx}`)] = kind;
+      run.flags[F(`chosen_key_${idx}`)] = key;
       refreshCache(run);
       // Hiệu ứng một lần khi chọn (thọ/linh thạch/vật phẩm...). Lỗi ở đây phải
       // lộ ra log chứ không nuốt: ném tiếp sẽ rollback cả lựa chọn, nên bắt và báo.
@@ -585,13 +766,33 @@ function offerTitle(tt, s) {
         if (core.fx?.onPickEffects?.length) api.applyEffects(core.fx.onPickEffects);
         core.fx?.onPick?.(ctx, api);
       } catch (e) {
-        mod.log(`【Thiên Đạo Lõi】 Lỗi áp hiệu ứng khi chọn ${core.name}: ${e?.message || e}`);
+        mod.log(`【Tu tiên nhưng tôi có Hextech】 Lỗi áp hiệu ứng khi chọn ${core.name}: ${e?.message || e}`);
       }
       refreshCache(run);
-      mod.log(`【Thiên Đạo Lõi】 ${realm === 0 ? 'Mở đầu đời' : `Đột phá ${realmName(tt, realm)}`} — đã lắp ${core.name} (${RARITY[core.rarity].label}). ${summary(readState(run.flags))}`);
-      // Nhảy cóc nhiều cảnh giới: mở lượt tiếp theo ngay (hàng đợi từng cảnh giới).
+      mod.log(`【Tu tiên nhưng tôi có Hextech】 ${label} — đã lắp ${core.name} (${RARITY[core.rarity].label}). ${summary(readState(run.flags))}`);
+      // Nhảy cóc nhiều mốc: mở lượt tiếp theo ngay (hàng đợi từng mốc).
       maybeOpenPending(run, readState(run.flags), () => h.random(), (m) => mod.log(m));
       refreshCache(run);
+      return 'khong_tick';
+    });
+    // Lưu cài đặt từ panel riêng. Đổi chế độ (hoặc đổi số năm ở chế độ năm):
+    // mốc của chế độ mới tính từ hiện tại — không bù mốc đã qua, lượt đang
+    // chờ (nếu có) giữ nguyên thẻ đã roll. Chỉ đổi tỷ lệ thì không đụng mốc.
+    mod.addAction('cai_dat', (ctx, args) => {
+      const run = ctx.run;
+      const before = loadSettings();
+      const after = saveSettings(args?.settings);
+      if (run?.nhanVat) {
+        const s = readState(run.flags);
+        if (s.v !== 0 && (after.mode !== before.mode || (after.mode === 'years' && after.years !== before.years))) {
+          if (after.mode === 'minor') s.nextMinor = progressOf(run) + 1;
+          else if (after.mode === 'years') s.nextYearDue = yearOf(run) + after.years;
+          else s.nextRealm = realmOf(run) + 1;
+          writeState(run, s);
+        }
+        refreshCache(run);
+      }
+      mod.log(`【Tu tiên nhưng tôi có Hextech】 Cài đặt: tỷ lệ ${ratesText(after.rates)} · nhận lõi: ${MODES[after.mode]}${after.mode === 'years' ? ` (mỗi ${after.years} năm)` : ''}.`);
       return 'khong_tick';
     });
     // Event của lõi: đi qua action để ghi state trong transaction + có h.random().
@@ -621,11 +822,11 @@ function offerTitle(tt, s) {
         try { tt.game.modAction(MOD_ID, 'core_event', { event: ev, payload }); } catch (e) { /* guard */ }
       });
     }
-    let modalOpenRealm = -2;
+    let modalOpenKey = -2;
     const openOfferModal = () => {
       const s = readState(tt.state()?.run?.flags);
-      if (!hasPending(s) || modalOpenRealm === s.pendingRealm) return;
-      modalOpenRealm = s.pendingRealm;
+      if (!hasPending(s) || modalOpenKey === announceKeyOf(s)) return;
+      modalOpenKey = announceKeyOf(s);
       const tier = RARITY_ORDER[s.pendingTier] || CORES[s.pending.find((i) => i >= 0)]?.rarity;
       try {
         const m = tt.ui.kit.modal({
@@ -633,13 +834,13 @@ function offerTitle(tt, s) {
           size: 'lg',
           closeOnBackdrop: true,
           mount: (el) => { el.append(buildOffer(tt, mod, () => { try { m.close(); } catch (e) { /* đã đóng */ } })); },
-          buttons: [{ text: 'Để sau (thẻ vẫn chờ ở panel Thiên Đạo Lõi)', kind: 'flat' }],
+          buttons: [{ text: 'Để sau (thẻ vẫn chờ ở panel Tu tiên nhưng tôi có Hextech)', kind: 'flat' }],
         });
-        const realm = s.pendingRealm;
+        const key = announceKeyOf(s);
         Promise.resolve(m.closed)
-          .then(() => { if (modalOpenRealm === realm) modalOpenRealm = -2; })
-          .catch(() => { if (modalOpenRealm === realm) modalOpenRealm = -2; });
-      } catch (e) { modalOpenRealm = -2; }
+          .then(() => { if (modalOpenKey === key) modalOpenKey = -2; })
+          .catch(() => { if (modalOpenKey === key) modalOpenKey = -2; });
+      } catch (e) { modalOpenKey = -2; }
     };
     // Hiện toast + modal cho lượt chờ chưa từng hiện (mở đầu đời, cài giữa
     // kiếp, đột phá). Đánh dấu bền trong flags: reload không hiện lại, thẻ
@@ -647,16 +848,16 @@ function offerTitle(tt, s) {
     const announceIfNeeded = () => {
       try {
         const s = readState(tt.state()?.run?.flags);
-        if (!hasPending(s) || s.announcedRealm === s.pendingRealm) return;
+        if (!hasPending(s) || s.announcedKey === announceKeyOf(s)) return;
         const tier = RARITY_ORDER[s.pendingTier];
-        const head = isFirstOffer(s) ? 'Lượt mở đầu đời' : `Đột phá ${realmName(tt, s.pendingRealm)}`;
-        tt.ui.toast(`【Thiên Đạo Lõi】 ${head} — roll ra bậc ${RARITY[RARITY_ORDER[s.rolledTier]]?.label || ''}, chọn 1 trong 3 lõi ${RARITY[tier]?.label || ''}!`);
-        tt.game.modAction(MOD_ID, 'danh_dau_hien', { realm: s.pendingRealm });
+        const head = offerLabel(tt, s);
+        tt.ui.toast(`【Tu tiên nhưng tôi có Hextech】 ${head} — roll ra bậc ${RARITY[RARITY_ORDER[s.rolledTier]]?.label || ''}, chọn 1 trong 3 lõi ${RARITY[tier]?.label || ''}!`);
+        tt.game.modAction(MOD_ID, 'danh_dau_hien', { key: announceKeyOf(s) });
         openOfferModal();
       } catch (e) { /* guard */ }
     };
     tt.on('runStart', () => { sync(); announceIfNeeded(); });
-    tt.on('timePass', sync);
+    tt.on('timePass', () => { sync(); announceIfNeeded(); });
     tt.on('breakthrough', (payload) => {
       // Lõi nghe event đột phá (pity, thọ theo cảnh, bổng lộc...) kể cả khi
       // thất bại. Bổ sung realmAfter/isMajor cho handler của lõi.
@@ -682,75 +883,168 @@ function offerTitle(tt, s) {
           refreshCache(st?.run);
           // Lưới an toàn: cảnh giới tăng mà lỡ event breakthrough thì đồng bộ mở lượt.
           const r = st?.run?.nhanVat?.canhGioi, pr = prev?.run?.nhanVat?.canhGioi;
-          if (Number.isFinite(r) && Number.isFinite(pr) && r > pr) sync();
+          const tg = st?.run?.nhanVat?.tieuCanhGioi, ptg = prev?.run?.nhanVat?.tieuCanhGioi;
+          const nam = st?.run?.nam, pnam = prev?.run?.nam;
+          if ((Number.isFinite(r) && Number.isFinite(pr) && r > pr)
+            || (Number.isFinite(tg) && Number.isFinite(ptg) && (r > pr || tg > ptg))
+            || (Number.isFinite(nam) && Number.isFinite(pnam) && nam > pnam)) { sync(); announceIfNeeded(); }
         } catch (e) { /* giữ cache */ }
       });
     } catch (e) { /* không subscribe được */ }
 
     const mount = (el, tt2) => {
       const draw = () => {
-        try { el.textContent = ''; el.append(buildPanel(tt2, mod, openOfferModal)); }
-        catch (e) { el.textContent = 'Thiên Đạo Lõi đang chờ nhân vật của ngươi.'; }
+        try {
+          const ae = typeof document !== 'undefined' ? document.activeElement : null;
+          if (ae && ae.classList?.contains?.('lcn-input') && el.contains?.(ae)) return; // đang gõ cài đặt
+          el.textContent = ''; el.append(buildPanel(tt2, mod, openOfferModal));
+        }
+        catch (e) { el.textContent = 'Tu tiên nhưng tôi có Hextech đang chờ nhân vật của ngươi.'; }
       };
       draw();
       try { return tt2.subscribe(draw); } catch (e) { return undefined; }
     };
-    mod.ui.addPanel({ id: 'loi', title: 'Thiên Đạo Lõi', mount });
+    mod.ui.addPanel({ id: 'loi', title: 'Tu tiên nhưng tôi có Hextech', mount });
     mod.ui.addSlot('characterTab', { id: 'loi', title: 'Lõi', mount });
     sync();
     announceIfNeeded();
   },
 });
 
-// ================= UI: 4 mẫu thẻ theo bậc + panel =================
+// ============ UI Huyền Thiên Dạ Sắc: 4 mẫu thẻ theo bậc + panel + cài đặt ============
 let cssInjected = false;
 function injectCss() {
   if (cssInjected || typeof document === 'undefined') return;
   cssInjected = true;
   const style = document.createElement('style');
   style.textContent = `
-.lcn-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
-.lcn-card{flex:1 1 170px;max-width:260px;display:flex;flex-direction:column;gap:6px;padding:12px 12px 10px;position:relative;
-  background:linear-gradient(180deg,var(--giay,#f7f1e3),rgba(0,0,0,.04));color:var(--muc,#2b2118);text-align:center}
-.lcn-icon{margin:2px auto 0;width:84px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:50%}
-.lcn-name{font-weight:800;font-size:16px;line-height:1.25}
-.lcn-tier{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
-.lcn-path{font-size:11px;opacity:.75}
-.lcn-lines{text-align:left;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;gap:3px}
-.lcn-good{color:var(--ngoc-luc,#2e7d32)} .lcn-bad{color:var(--chu-do,#c62828);font-weight:600}
-.lcn-warn{font-size:11.5px;color:#9a6a00;background:rgba(255,201,60,.18);border:1px dashed #c79a1b;border-radius:6px;padding:4px 6px;text-align:left}
-.lcn-stamp{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#fff;background:var(--chu-do,#c62828);
-  padding:2px 7px;border-radius:3px;transform:rotate(6deg);letter-spacing:1px}
-.lcn-btn{margin-top:auto}
-/* Mẫu Đồng: khung gỗ/nâu đồng một lớp, đinh tán 4 góc, không hào quang */
-.lcn-dong{border:3px solid #b87333;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(184,115,51,.35)}
-.lcn-dong .lcn-icon{background:radial-gradient(circle,rgba(184,115,51,.22),transparent 70%)}
-.lcn-dong .lcn-tier{color:#9a5a24}.lcn-dong .lcn-name{color:#6e3f16}
-.lcn-dong::before{content:"";position:absolute;inset:5px;border-radius:4px;pointer-events:none;
-  background:radial-gradient(circle 3px at 6px 6px,#8c5a2b 98%,transparent),radial-gradient(circle 3px at calc(100% - 6px) 6px,#8c5a2b 98%,transparent),
-  radial-gradient(circle 3px at 6px calc(100% - 6px),#8c5a2b 98%,transparent),radial-gradient(circle 3px at calc(100% - 6px) calc(100% - 6px),#8c5a2b 98%,transparent)}
-/* Mẫu Bạc: viền đôi bạc, ánh xanh mảnh, hào quang trắng bạc mờ */
-.lcn-bac{border:3px double #9aa3ad;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(140,180,220,.5),0 0 10px rgba(190,205,220,.45)}
-.lcn-bac .lcn-icon{background:radial-gradient(circle,rgba(200,215,230,.55),transparent 70%)}
-.lcn-bac .lcn-tier{color:#6d7a88}.lcn-bac .lcn-name{color:#46525f}
-/* Mẫu Vàng: khung vàng hai lớp, hồi văn góc, hào quang vàng ấm, tên vàng kim */
-.lcn-vang{border:3px solid #d4af37;border-radius:10px;box-shadow:inset 0 0 0 3px rgba(212,175,55,.4),0 0 16px rgba(230,185,61,.5)}
-.lcn-vang .lcn-icon{background:radial-gradient(circle,rgba(255,217,112,.65),transparent 70%)}
-.lcn-vang .lcn-tier{color:#a87f14}.lcn-vang .lcn-name{color:#8a6508}
-.lcn-vang::before{content:"❖";position:absolute;top:2px;left:7px;color:#d4af37;font-size:15px}
-.lcn-vang::after{content:"❖";position:absolute;top:2px;right:7px;color:#d4af37;font-size:15px}
-/* Mẫu Kim Cương: cắt góc mặt đá quý, viền xanh kim cương, shimmer nhẹ */
-.lcn-kim_cuong{border:3px solid #35b6d9;border-radius:4px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
-  box-shadow:inset 0 0 0 3px rgba(127,212,230,.55),0 0 22px rgba(80,200,230,.65)}
-.lcn-kim_cuong .lcn-icon{background:radial-gradient(circle,rgba(160,230,250,.8),transparent 70%)}
-.lcn-kim_cuong .lcn-tier{color:#0e7d99}.lcn-kim_cuong .lcn-name{color:#0a5d73}
-.lcn-kim_cuong::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;
-  animation:lcn-shimmer 2.6s linear infinite}
-@keyframes lcn-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
-@media (prefers-reduced-motion:reduce){.lcn-kim_cuong::before{animation:none}}
-.lcn-owned{display:flex;gap:10px;align-items:flex-start;border-left:4px solid #999;padding:6px 8px;margin:5px 0;background:rgba(0,0,0,.03)}
-.lcn-owned .lcn-icon{width:44px;height:44px;flex:none;margin:0}`;
+/* Huyền Thiên Dạ Sắc: tím đen sao trời, góc hoa văn vàng; bậc càng xịn càng rực.
+   Concept màu thẻ khớp concept màu thủy tinh icon cùng bậc. */
+.lcn-grid{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;justify-content:center;padding:10px 4px 12px;border-radius:18px;
+  background:radial-gradient(circle 1.6px at 8% 18%,#fff 98%,transparent),radial-gradient(circle 1.2px at 22% 72%,#cfd8ff 98%,transparent),
+  radial-gradient(circle 1.8px at 46% 12%,#fff 98%,transparent),radial-gradient(circle 1.2px at 63% 84%,#ffe9b8 98%,transparent),
+  radial-gradient(circle 1.6px at 82% 26%,#fff 98%,transparent),radial-gradient(circle 1.2px at 93% 66%,#cfd8ff 98%,transparent),
+  radial-gradient(circle 1.1px at 35% 44%,#fff 98%,transparent),radial-gradient(circle 1.3px at 74% 52%,#fff 98%,transparent),
+  linear-gradient(180deg,#171233,#0d0a24 70%,#120e2e)}
+.lcn-card{--lcn-c:#d98a4a;--lcn-c2:#8c5220;--lcn-pill:#a8642e;--lcn-glow:rgba(217,138,74,.5);
+  flex:1 1 196px;max-width:284px;display:flex;flex-direction:column;gap:7px;padding:16px 14px 13px;position:relative;
+  border-radius:16px;text-align:center;color:#f2ecff;
+  background:radial-gradient(circle 1.3px at 14% 22%,rgba(255,255,255,.95) 98%,transparent),radial-gradient(circle 1px at 84% 16%,rgba(255,255,255,.8) 98%,transparent),
+  radial-gradient(circle 1.2px at 70% 58%,rgba(207,216,255,.85) 98%,transparent),radial-gradient(circle 1px at 24% 78%,rgba(255,233,184,.8) 98%,transparent),
+  radial-gradient(circle 1.1px at 90% 86%,rgba(255,255,255,.75) 98%,transparent),
+  linear-gradient(180deg,#2a1c52,#1d1440 55%,#150f33);
+  border:2px solid #d4af37;
+  box-shadow:0 4px 14px rgba(5,2,20,.55),inset 0 0 0 1px rgba(212,175,55,.35),inset 0 -18px 28px -20px var(--lcn-glow);
+  transition:transform .18s ease,box-shadow .18s ease;
+  animation:lcn-in .45s cubic-bezier(.2,.9,.3,1.2) both}
+.lcn-card:hover,.lcn-card:focus-within{transform:translateY(-5px) scale(1.015);
+  box-shadow:0 16px 32px -8px var(--lcn-glow),0 4px 12px rgba(5,2,20,.6),inset 0 0 0 1px rgba(255,232,154,.65)}
+@keyframes lcn-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+/* Hoa văn vàng 4 góc */
+.lcn-card::after{content:"❖";position:absolute;inset:3px;border-radius:13px;border:1px solid rgba(212,175,55,.4);
+  color:#d4af37;font-size:13px;line-height:1;text-align:left;padding:2px 5px;pointer-events:none;
+  text-shadow:0 0 8px rgba(212,175,55,.8);opacity:.9}
+.lcn-tier{align-self:center;font-size:11px;letter-spacing:3px;font-weight:900;text-transform:uppercase;color:#171006;
+  background:linear-gradient(180deg,#ffe066,#f5c518);padding:4px 15px 4px 18px;border-radius:999px;
+  box-shadow:0 2px 8px var(--lcn-glow),inset 0 1px 0 rgba(255,255,255,.45)}
+.lcn-icon{margin:2px auto 0;width:108px;height:108px;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 6px 12px var(--lcn-glow))}
+.lcn-name{font-weight:800;font-size:18px;line-height:1.25;color:#fff8e6;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.lcn-path{font-size:11.5px;color:#efe9ff;font-weight:600;letter-spacing:.4px}
+.lcn-divider{height:1px;margin:1px 10px;background:linear-gradient(90deg,transparent,var(--lcn-c),transparent);opacity:.85}
+.lcn-lines{text-align:left;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:4px;color:#ece6ff;
+  background:rgba(13,9,36,.55);border:1px solid rgba(212,175,55,.28);border-radius:10px;padding:8px 10px}
+.lcn-good{color:#8ff5b0} .lcn-bad{color:#ff9d9d;font-weight:600}
+.lcn-warn{font-size:12px;font-weight:700;color:#171006;background:#ffd94d;border:1px dashed #8a6508;border-radius:8px;padding:5px 7px;text-align:left}
+.lcn-stamp{position:absolute;top:12px;right:-4px;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#a41623,#e53935);
+  padding:3px 9px;border-radius:3px;transform:rotate(7deg);letter-spacing:1.5px;box-shadow:0 3px 8px rgba(164,22,35,.5);z-index:2}
+.lcn-btn{margin-top:auto;font-weight:800;border-radius:999px!important;border:1px solid rgba(255,255,255,.35)!important;
+  background:linear-gradient(180deg,#ffe066,#f5c518)!important;color:#171006!important;
+  box-shadow:0 4px 12px var(--lcn-glow),inset 0 1px 0 rgba(255,255,255,.5)}
+.lcn-btn:hover{filter:brightness(1.12)}
+.lcn-reroll{margin-top:8px;width:100%;padding:7px 10px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:800;
+  color:#ffe89a;background:rgba(13,9,36,.65);border:1px dashed rgba(255,232,154,.75);transition:all .15s}
+.lcn-reroll:hover:not(:disabled){background:rgba(90,64,180,.55);border-style:solid;filter:brightness(1.15)}
+.lcn-reroll:disabled{opacity:.8;cursor:not-allowed;border-style:solid;border-color:rgba(255,255,255,.45);color:#efe9ff;background:rgba(58,40,110,.75)}
+/* Đồng — tam giác đồng ấm */
+.lcn-dong{--lcn-c:#e09a52;--lcn-c2:#6e3f16;--lcn-pill:#a8642e;--lcn-glow:rgba(224,154,82,.5)}
+/* Bạc — tứ giác bạc xanh lạnh, viền sáng hơn */
+.lcn-bac{--lcn-c:#c3d3e2;--lcn-c2:#46586a;--lcn-pill:#7d93a8;--lcn-glow:rgba(180,205,230,.6);border-color:#c9d6e2}
+.lcn-bac .lcn-icon{filter:drop-shadow(0 6px 14px rgba(180,205,230,.8))}
+/* Vàng — ngũ giác vàng kim, hào quang ấm dày */
+.lcn-vang{--lcn-c:#f2cd5c;--lcn-c2:#8a6508;--lcn-pill:#c49a24;--lcn-glow:rgba(242,205,92,.7);border-width:2.5px}
+.lcn-vang .lcn-icon{filter:drop-shadow(0 6px 16px rgba(242,205,92,.9))}
+/* Kim Cương — lục giác prismatic: viền cầu vồng, shimmer quét, hào quang nhịp, sao nhấp nháy */
+.lcn-kim_cuong{--lcn-c:#b48cff;--lcn-c2:#4a2d8f;--lcn-pill:#7a5fd0;--lcn-glow:rgba(168,140,255,.85);
+  border:2.5px solid transparent;
+  background:radial-gradient(circle 1.6px at 16% 20%,#fff 98%,transparent),radial-gradient(circle 1.3px at 86% 14%,#ffe9f6 98%,transparent),
+  radial-gradient(circle 1.5px at 72% 62%,#d9f7ff 98%,transparent),radial-gradient(circle 1.2px at 22% 82%,#fff3c4 98%,transparent),
+  linear-gradient(180deg,#32205e,#211547 55%,#170f38) padding-box,
+  linear-gradient(135deg,#8be9ff,#7aa8ff,#b48cff,#ff8fd6,#ffd28f,#8ff5c8) border-box;
+  animation:lcn-in .45s cubic-bezier(.2,.9,.3,1.2) both,lcn-pulse 2.2s ease-in-out .5s infinite}
+.lcn-kim_cuong::before{content:"✦ ✧ ✦";position:absolute;top:34px;left:0;right:0;z-index:1;pointer-events:none;
+  color:#fff;font-size:13px;letter-spacing:52px;text-indent:52px;text-shadow:0 0 10px #b48cff,0 0 18px #8be9ff;
+  animation:lcn-twinkle 1.5s ease-in-out infinite}
+.lcn-kim_cuong .lcn-icon{filter:drop-shadow(0 0 18px rgba(180,140,255,.95)) drop-shadow(0 6px 14px rgba(139,233,255,.7))}
+.lcn-kim_cuong .lcn-tier{background:linear-gradient(90deg,#8be9ff,#ffd94d,#ff8fd6);color:#171006}
+.lcn-kim_cuong .lcn-btn{background:linear-gradient(90deg,#8be9ff,#ffd94d,#ff8fd6)!important;color:#171006!important}
+@keyframes lcn-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes lcn-pulse{0%,100%{box-shadow:0 4px 14px rgba(5,2,20,.55),0 0 14px rgba(168,140,255,.45)}50%{box-shadow:0 4px 14px rgba(5,2,20,.55),0 0 34px rgba(255,143,214,.75),0 0 20px rgba(139,233,255,.6)}}
+@media (prefers-reduced-motion:reduce){.lcn-card,.lcn-kim_cuong,.lcn-kim_cuong::before{animation:none}.lcn-card{transition:none}}
+@media (max-width:560px){.lcn-card{flex-basis:100%;max-width:340px}.lcn-icon{width:96px;height:96px}}
+/* Panel Huyền Thiên Dạ Sắc */
+.lcn-panel{border-radius:16px;padding:12px 14px;color:#f2ecff;border:1px solid rgba(212,175,55,.55);
+  background:radial-gradient(circle 1.3px at 6% 12%,rgba(255,255,255,.9) 98%,transparent),radial-gradient(circle 1px at 92% 8%,rgba(255,255,255,.75) 98%,transparent),
+  radial-gradient(circle 1.2px at 78% 46%,rgba(207,216,255,.8) 98%,transparent),radial-gradient(circle 1px at 14% 88%,rgba(255,233,184,.75) 98%,transparent),
+  linear-gradient(180deg,#1d1440,#120e2e)}
+.lcn-owned{display:flex;gap:11px;align-items:flex-start;border-left:4px solid #999;border-radius:10px;padding:7px 9px;margin:6px 0;
+  background:rgba(13,9,36,.5);border-top:1px solid rgba(212,175,55,.22);border-right:1px solid rgba(212,175,55,.22);border-bottom:1px solid rgba(212,175,55,.22);
+  font-size:13px;line-height:1.45;color:#ece6ff}
+.lcn-owned .lcn-icon{width:56px;height:56px;flex:none;margin:0}
+.lcn-owned .lcn-good{color:#8ff5b0}.lcn-owned .lcn-bad{color:#ff9d9d}
+/* Panel cài đặt riêng */
+.lcn-set{border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:10px 12px;margin:6px 0 10px;
+  background:linear-gradient(180deg,rgba(58,40,110,.55),rgba(13,9,36,.55));color:#f2ecff}
+.lcn-set-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:7px 0}
+.lcn-set-label{font-size:12.5px;font-weight:700;min-width:118px;color:#ffe89a}
+.lcn-rate{display:flex;align-items:center;gap:5px;font-size:12.5px}
+.lcn-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.3),0 0 6px rgba(255,255,255,.35)}
+.lcn-input{width:62px;padding:5px 7px;border:1px solid rgba(212,175,55,.55);border-radius:7px;font-size:13px;
+  background:#150f33;color:#fff8e6}
+select.lcn-input{width:auto;max-width:100%}
+.lcn-input:focus{outline:2px solid #d4af37;outline-offset:1px}
+.lcn-set-note{font-size:12.5px;color:#ffffff;font-weight:600;line-height:1.5}
+.lcn-set-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.lcn-set-btn{padding:7px 16px;border-radius:999px;border:1px solid #ffe89a;cursor:pointer;font-size:13px;font-weight:800;
+  background:linear-gradient(180deg,#f6d97b,#d4af37);color:#4a3503;box-shadow:0 2px 8px rgba(212,175,55,.45)}
+.lcn-set-btn:hover{filter:brightness(1.08)}
+.lcn-set-btn.flat{background:#2a1c52;color:#ffffff;border-color:rgba(212,175,55,.6);box-shadow:none;font-weight:600}
+
+/* 1.5.0: chữ nổi vàng nền / đen chữ như mặc định, hết chữ nhạt khó đọc */
+.lcn-head{display:block;margin:12px 0 8px;padding:7px 12px;border-radius:10px;font-size:15px;font-weight:900;
+  background:linear-gradient(180deg,#ffe066,#f5c518);color:#171006;box-shadow:0 2px 8px rgba(245,197,24,.35)}
+.lcn-head:first-child{margin-top:0}
+.lcn-text{font-size:13px;line-height:1.55;color:#ffffff;background:rgba(10,6,28,.72);
+  border:1px solid rgba(255,224,102,.45);border-radius:10px;padding:9px 11px;margin:6px 0}
+.lcn-credit{display:inline-block;margin:2px 0 8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:900;
+  background:#ffd94d;color:#171006;border:1px solid #fff3b0}
+.lcn-note{font-size:13px;font-weight:700;line-height:1.5;color:#171006;background:linear-gradient(180deg,#ffe066,#f5c518);
+  border-radius:12px;padding:9px 12px;margin:4px 0 8px;text-align:center;box-shadow:0 3px 10px rgba(245,197,24,.35)}
+.lcn-support{margin-top:14px;padding:12px;border-radius:14px;text-align:center;color:#171006;
+  background:linear-gradient(180deg,#fff3b0,#ffd94d);border:2px solid #f5c518;box-shadow:0 4px 14px rgba(245,197,24,.35)}
+.lcn-support-title{font-size:16px;font-weight:900;margin:0 0 6px;color:#171006}
+.lcn-support-text{font-size:13px;line-height:1.55;margin:0 auto 10px;max-width:520px;color:#2b1d00}
+.lcn-qr-btn{display:block;margin:0 auto;padding:0;border:3px solid #171006;border-radius:14px;cursor:zoom-in;background:#fff;overflow:hidden}
+.lcn-qr-btn img{display:block;width:min(260px,78vw);height:auto}
+.lcn-qr-hint{font-size:12px;font-weight:700;margin-top:7px;color:#2b1d00}
+.lcn-qr-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  background:rgba(5,2,20,.88);cursor:zoom-out;padding:16px}
+.lcn-qr-overlay img{max-width:min(92vw,560px);max-height:92vh;border-radius:16px;border:3px solid #ffd94d;background:#fff}
+.lcn-wide-btn{display:block;width:100%;margin:8px 0;padding:9px 14px;border-radius:999px;cursor:pointer;
+  font-size:13.5px;font-weight:900;background:linear-gradient(180deg,#ffe066,#f5c518);color:#171006;border:1px solid #fff3b0}
+.lcn-empty{font-size:13px;color:#ffffff;background:rgba(10,6,28,.72);border:1px dashed rgba(255,224,102,.6);
+  border-radius:10px;padding:9px 11px;margin:6px 0}
+`;
   document.head.append(style);
 }
 function el(tag, cls, text) {
@@ -767,14 +1061,16 @@ function patchWarnText(core) {
     ? `⚠ Patch hỏng do game cập nhật (${parts.join(', ')}): phần thưởng patch chưa chạy, giá phải trả đã gỡ tạm. Cần bản mod cập nhật theo game.`
     : `⚠ Patch hỏng do game cập nhật (${parts.join(', ')}): phần hiệu ứng patch chưa chạy, phần còn lại vẫn hoạt động.`;
 }
-function buildCard(tt, mod, idx, slot, onChosen) {
+function buildCard(tt, mod, idx, slot, onChosen, reroll) {
   const core = CORES[idx];
   const rar = RARITY[core.rarity];
   const card = el('div', `lcn-card lcn-${core.rarity}`);
+  card.style.animationDelay = `${slot * 0.12}s`;
   if (core.tradeoff) card.append(el('div', 'lcn-stamp', 'ĐÁNH ĐỔI'));
   const icon = el('div', 'lcn-icon');
-  icon.innerHTML = iconSvg(core.id, 76);
-  card.append(icon, el('div', 'lcn-name', core.name), el('div', 'lcn-tier', `◆ ${rar.label} ◆`), el('div', 'lcn-path', core.path));
+  icon.innerHTML = iconSvg(core.id, 100, core.rarity);
+  card.append(el('div', 'lcn-tier', `◆ ${rar.label} ◆`), icon,
+    el('div', 'lcn-name', core.name), el('div', 'lcn-path', core.path), el('div', 'lcn-divider'));
   const lines = el('div', 'lcn-lines');
   for (const line of core.lines) lines.append(el('div', line.good ? 'lcn-good' : 'lcn-bad', `${line.good ? '▲' : '▼'} ${line.text}`));
   card.append(lines);
@@ -791,52 +1087,193 @@ function buildCard(tt, mod, idx, slot, onChosen) {
   });
   btn.classList.add('lcn-btn');
   card.append(btn);
+  if (reroll) { // nút roll lại riêng dưới mỗi thẻ, 1 lượt/thẻ/lượt chọn
+    const rb = el('button', 'lcn-reroll');
+    if (reroll.used) { rb.textContent = '↻ Đã roll lại thẻ này'; rb.disabled = true; }
+    else if (!reroll.available) { rb.textContent = '↻ Hết lõi khác cùng bậc'; rb.disabled = true; }
+    else {
+      rb.textContent = '↻ Roll lại thẻ này (1 lượt)';
+      rb.title = 'Chỉ thẻ này đổi thành lõi khác cùng bậc, 2 thẻ còn lại giữ nguyên';
+      rb.addEventListener('click', () => reroll.onClick());
+    }
+    card.append(rb);
+  }
   return card;
 }
 function buildOffer(tt, mod, onChosen) {
   injectCss();
   const wrap = el('div');
+  const draw = () => { wrap.textContent = ''; drawInto(wrap); };
+  const drawInto = (wrap) => {
   const s = readState(tt.state()?.run?.flags);
-  if (!hasPending(s)) { wrap.append(el('div', null, 'Không có lượt chọn lõi nào đang chờ.')); return wrap; }
+  if (!hasPending(s)) { wrap.append(el('div', 'lcn-note', 'Không có lượt chọn lõi nào đang chờ.')); return; }
   const tierKey = RARITY_ORDER[s.pendingTier];
   const rolledKey = RARITY_ORDER[s.rolledTier];
   const note = tierKey !== rolledKey
     ? `Roll ra bậc ${RARITY[rolledKey]?.label} nhưng bậc đó hết lõi chưa sở hữu — đã hạ xuống bậc ${RARITY[tierKey]?.label}. Cả 3 thẻ cùng bậc ${RARITY[tierKey]?.label}, chọn 1.`
-    : `Lượt này roll ra bậc ${RARITY[tierKey]?.label} — cả 3 thẻ cùng bậc, chọn 1. Lõi cộng dồn cả kiếp, không trùng.`;
-  const noteEl = el('div', null, note);
-  noteEl.style.cssText = 'font-size:12.5px;opacity:.85;margin-bottom:8px;text-align:center';
+    : `Lượt này roll ra bậc ${RARITY[tierKey]?.label} — cả 3 thẻ cùng bậc, chọn 1. Mỗi thẻ có 1 lượt roll lại riêng ở nút dưới thẻ (chỉ thẻ đó đổi, cùng bậc). Lõi cộng dồn cả kiếp, không trùng.`;
+  const noteEl = el('div', 'lcn-note', note);
   wrap.append(noteEl);
   const grid = el('div', 'lcn-grid');
-  s.pending.forEach((idx, slot) => { if (idx >= 0 && idx < CORES.length) grid.append(buildCard(tt, mod, idx, slot, onChosen)); });
+  s.pending.forEach((idx, slot) => {
+    if (!(idx >= 0 && idx < CORES.length)) return;
+    grid.append(buildCard(tt, mod, idx, slot, onChosen, {
+      used: !!s.pendingReroll?.[slot],
+      available: canReroll(s, slot),
+      onClick: () => { tt.game.modAction(MOD_ID, 'roll_lai', { slot }); draw(); },
+    }));
+  });
   wrap.append(grid);
+  };
+  draw();
   return wrap;
+}
+// Panel cài đặt riêng của mod: tỷ lệ roll + chế độ nhận lõi.
+function buildSettings(tt, mod) {
+  injectCss();
+  const cur = loadSettings();
+  const box = el('div', 'lcn-set');
+  const rateInputs = {};
+  const row1 = el('div', 'lcn-set-row');
+  row1.append(el('span', 'lcn-set-label', 'Tỷ lệ roll bậc (%)'));
+  for (const k of RARITY_ORDER) {
+    const lab = el('label', 'lcn-rate');
+    const dot = el('span', 'lcn-dot'); dot.style.background = RARITY[k].color;
+    const input = el('input', 'lcn-input');
+    input.type = 'number'; input.min = '0'; input.max = '100'; input.step = '1';
+    input.value = String(cur.rates[k]);
+    rateInputs[k] = input;
+    lab.append(dot, el('span', null, RARITY[k].label), input);
+    row1.append(lab);
+  }
+  box.append(row1);
+  const eff = el('div', 'lcn-set-note');
+  const showEff = () => {
+    const raw = {}; let sum = 0;
+    for (const k of RARITY_ORDER) { raw[k] = Number(rateInputs[k].value) || 0; sum += Math.max(0, raw[k]); }
+    const norm = normalizeSettings({ rates: raw, mode: cur.mode, years: cur.years });
+    eff.textContent = sum <= 0
+      ? '⚠ Tổng tỷ lệ đang là 0 — lưu sẽ quay về mặc định 50/30/15/5.'
+      : `Tổng nhập: ${Math.round(sum * 10) / 10}%${Math.abs(sum - 100) > 0.001 ? ' → tự chuẩn hóa về 100%' : ''}. Tỷ lệ hiệu lực: ${ratesText(norm.rates)}.`;
+  };
+  for (const k of RARITY_ORDER) rateInputs[k].addEventListener?.('input', showEff);
+  showEff();
+  box.append(eff);
+
+  const row2 = el('div', 'lcn-set-row');
+  row2.append(el('span', 'lcn-set-label', 'Cách nhận lõi'));
+  const modeSel = el('select', 'lcn-input');
+  for (const [v, label] of Object.entries(MODES)) {
+    const opt = el('option', null, label); opt.value = v;
+    if (v === cur.mode) opt.selected = true;
+    modeSel.append(opt);
+  }
+  modeSel.value = cur.mode;
+  const yearsWrap = el('label', 'lcn-rate');
+  const yearsInput = el('input', 'lcn-input');
+  yearsInput.type = 'number'; yearsInput.min = '1'; yearsInput.max = '200'; yearsInput.step = '1';
+  yearsInput.value = String(cur.years);
+  yearsWrap.append(el('span', null, 'mỗi'), yearsInput, el('span', null, 'năm game'));
+  const syncYears = () => { yearsWrap.style.display = modeSel.value === 'years' ? '' : 'none'; };
+  modeSel.addEventListener?.('change', syncYears);
+  syncYears();
+  row2.append(modeSel, yearsWrap);
+  box.append(row2);
+  box.append(el('div', 'lcn-set-note',
+    'Mở đầu đời luôn được 1 lượt. Đổi chế độ giữa kiếp: mốc mới tính từ hiện tại (không bù mốc đã qua, lượt đang chờ giữ nguyên thẻ). Cài đặt lưu trên trình duyệt này, áp cho mọi kiếp.'));
+
+  const btns = el('div', 'lcn-set-btns');
+  const saveBtn = el('button', 'lcn-set-btn', 'Lưu cài đặt');
+  saveBtn.addEventListener?.('click', () => {
+    const rates = {};
+    for (const k of RARITY_ORDER) rates[k] = Number(rateInputs[k].value) || 0;
+    const next = normalizeSettings({ rates, mode: modeSel.value, years: Number(yearsInput.value) });
+    try { tt.game.modAction(MOD_ID, 'cai_dat', { settings: next }); }
+    catch (e) { saveSettings(next); }
+    tt.ui.toast(`Đã lưu: ${ratesText(next.rates)} · ${MODES[next.mode]}${next.mode === 'years' ? ` mỗi ${next.years} năm` : ''}.`);
+  });
+  const resetBtn = el('button', 'lcn-set-btn flat', 'Khôi phục mặc định');
+  resetBtn.addEventListener?.('click', () => {
+    try { tt.game.modAction(MOD_ID, 'cai_dat', { settings: DEFAULT_SETTINGS }); }
+    catch (e) { saveSettings(DEFAULT_SETTINGS); }
+    for (const k of RARITY_ORDER) rateInputs[k].value = String(DEFAULT_SETTINGS.rates[k]);
+    modeSel.value = DEFAULT_SETTINGS.mode;
+    yearsInput.value = String(DEFAULT_SETTINGS.years);
+    syncYears(); showEff();
+    tt.ui.toast('Đã khôi phục mặc định: Đồng 50% · Bạc 30% · Vàng 15% · Kim Cương 5%, mỗi đại cảnh giới.');
+  });
+  btns.append(saveBtn, resetBtn);
+  box.append(btns);
+  return box;
+}
+function nextOfferText(tt, run, s) {
+  const st = loadSettings();
+  if (st.mode === 'minor') {
+    const target = s.nextMinor >= 0 ? s.nextMinor : progressOf(run) + 1;
+    return `Lên ${realmStageName(tt, Math.floor(target / 16), target % 16)} để nhận lượt chọn lõi tiếp theo (chế độ mỗi tiểu cảnh giới).`;
+  }
+  if (st.mode === 'years') {
+    const due = s.nextYearDue >= 0 ? s.nextYearDue : yearOf(run) + st.years;
+    return `Đến năm ${due} để nhận lượt chọn lõi tiếp theo (chế độ mỗi ${st.years} năm, nay năm ${yearOf(run)}).`;
+  }
+  return `Đột phá lên ${realmName(tt, Math.max(s.nextRealm, realmOf(run) + 1))} để nhận lượt chọn lõi tiếp theo.`;
+}
+
+function lcnHead(text) { return el('div', 'lcn-head', text); }
+function lcnText(text) { return el('div', 'lcn-text', text); }
+// Credit + QR ủng hộ: ảnh nhúng base64 trong src/support-qr.js, bấm để phóng to.
+function buildSupport() {
+  injectCss();
+  const box = el('div', 'lcn-support');
+  box.append(el('div', 'lcn-support-title', 'Cảm ơn mọi người đã chơi mod! ❤'));
+  box.append(el('div', 'lcn-support-text',
+    `Mod được làm bởi ${CREDIT}. Nếu mọi người thích mod và muốn ủng hộ, có thể quét mã QR bên dưới. Cảm ơn mọi người rất nhiều!`));
+  const btn = el('button', 'lcn-qr-btn');
+  btn.type = 'button';
+  btn.title = 'Bấm để phóng to mã QR ủng hộ';
+  const img = el('img');
+  img.src = SUPPORT_QR_DATA_URL;
+  img.alt = 'Mã QR ủng hộ mod Tu tiên nhưng tôi có Hextech';
+  img.loading = 'lazy';
+  btn.append(img);
+  btn.addEventListener?.('click', () => {
+    if (typeof document === 'undefined') return;
+    const ov = el('div', 'lcn-qr-overlay');
+    const big = el('img');
+    big.src = SUPPORT_QR_DATA_URL;
+    big.alt = img.alt;
+    ov.append(big);
+    ov.addEventListener?.('click', () => ov.remove());
+    document.body.append(ov);
+  });
+  box.append(btn, el('div', 'lcn-qr-hint', 'Bấm vào ảnh để phóng to · Credit: ' + CREDIT));
+  return box;
 }
 function buildPanel(tt, mod, openOfferModal) {
   injectCss();
   const kit = tt.ui.kit;
-  const wrap = el('div');
+  const wrap = el('div', 'lcn-panel');
   const run = tt.state()?.run;
   const s = readState(run?.flags);
-  const realm = realmOf(run);
-  wrap.append(kit.section({ title: 'Thiên Đạo Lõi — Lõi Công Nghệ' }));
-  wrap.append(kit.text({
-    text: 'Mở đầu đời được chọn 1 lõi, sau đó mỗi lần đột phá đại cảnh giới chọn tiếp 1 lõi. Mỗi lượt Thiên Đạo roll độ hiếm một lần cho cả lượt (Đồng 50% · Bạc 30% · Vàng 15% · Kim Cương 5%) rồi hiện 3 thẻ cùng bậc đó — chọn 1. Lõi cộng dồn cả kiếp, không trùng; Bất Tử Chi Khu và Niết Bàn Nhất Mệnh không bao giờ cùng xuất hiện. Trần từ lõi: đột phá +20 điểm %, ngộ tính +30, giá mua -25%, giá bán +35%. Cài mod giữa kiếp chỉ nhận một lượt mở đầu ở cảnh giới hiện tại, không bù cảnh đã qua.',
-    variant: 'hint', block: true,
-  }));
+  const st = loadSettings();
+  wrap.append(lcnHead('Tu tiên nhưng tôi có Hextech'));
+  wrap.append(el('div', 'lcn-credit', 'Credit: ' + CREDIT));
+  wrap.append(lcnText(
+    `Mở đầu đời được chọn 1 lõi, sau đó nhận thêm theo chế độ đang chọn (${MODES[st.mode].toLowerCase()}${st.mode === 'years' ? `, mỗi ${st.years} năm` : ''}). Mỗi lượt mod roll độ hiếm một lần cho cả lượt (${ratesText(st.rates)}) rồi hiện 3 thẻ cùng bậc đó — chọn 1, mỗi thẻ có 1 lượt roll lại riêng (nút dưới thẻ, chỉ thẻ đó đổi cùng bậc). Lõi cộng dồn cả kiếp, không trùng; Bất Tử Chi Khu và Niết Bàn Nhất Mệnh không bao giờ cùng xuất hiện. Trần từ lõi: đột phá +20 điểm %, ngộ tính +30, giá mua -25%, giá bán +35%. Cài mod giữa kiếp chỉ nhận một lượt mở đầu ở cảnh giới hiện tại, không bù mốc đã qua.`));
+  wrap.append(lcnHead('Cài đặt Tu tiên nhưng tôi có Hextech'));
+  wrap.append(buildSettings(tt, mod));
   if (hasPending(s)) {
-    wrap.append(kit.section({ title: isFirstOffer(s) ? 'Chọn lõi — lượt mở đầu đời' : `Chọn lõi — đột phá ${realmName(tt, s.pendingRealm)}` }));
+    wrap.append(lcnHead(`Chọn lõi — ${offerLabel(tt, s)}`));
     wrap.append(buildOffer(tt, mod, null));
-    wrap.append(kit.button({ text: 'Mở overlay chọn lõi', kind: 'flat', block: true, onClick: () => openOfferModal?.() }));
+    const ovBtn = el('button', 'lcn-wide-btn', 'Mở overlay chọn lõi');
+    ovBtn.addEventListener?.('click', () => openOfferModal?.());
+    wrap.append(ovBtn);
   } else {
-    wrap.append(kit.text({
-      text: s.v === 0 ? 'Đang chờ nhân vật của ngươi.'
-        : `Đột phá lên ${realmName(tt, Math.max(s.nextRealm, realm + 1))} để nhận lượt chọn lõi tiếp theo.`,
-      variant: 'muted', block: true,
-    }));
+    wrap.append(lcnText(s.v === 0 ? 'Đang chờ nhân vật của ngươi.' : nextOfferText(tt, run, s)));
   }
-  wrap.append(kit.section({ title: `Lõi đã lắp (${s.owned.length})` }));
+  wrap.append(lcnHead(`Lõi đã lắp (${s.owned.length})`));
   if (!s.owned.length) {
-    wrap.append(kit.empty({ text: 'Chưa lắp lõi nào.' }));
+    wrap.append(el('div', 'lcn-empty', 'Chưa lắp lõi nào.'));
   } else {
     for (const idx of s.owned) {
       const core = CORES[idx];
@@ -844,10 +1281,15 @@ function buildPanel(tt, mod, openOfferModal) {
       const row = el('div', 'lcn-owned');
       row.style.borderLeftColor = rar.color;
       const icon = el('div', 'lcn-icon');
-      icon.innerHTML = iconSvg(core.id, 42);
+      icon.innerHTML = iconSvg(core.id, 52, core.rarity);
       const body = el('div');
       const chosenRealm = num(run?.flags, `chosen_realm_${idx}`, -1);
-      const chosenText = chosenRealm === 0 ? ' · lắp lúc mở đầu đời'
+      const chosenKind = Math.trunc(num(run?.flags, `chosen_kind_${idx}`, -1));
+      const chosenKey = Math.trunc(num(run?.flags, `chosen_key_${idx}`, -1));
+      const chosenText = chosenKind === 0 ? ' · lắp lúc mở đầu đời'
+        : chosenKind === 2 && chosenKey >= 0 ? ` · lắp khi lên ${realmStageName(tt, Math.floor(chosenKey / 16), chosenKey % 16)}`
+        : chosenKind === 3 && chosenKey >= 0 ? ` · lắp năm ${chosenKey}`
+        : chosenRealm === 0 ? ' · lắp lúc mở đầu đời'
         : (chosenRealm > 0 ? ` · lắp khi lên ${realmName(tt, chosenRealm)}` : '');
       body.append(el('div', null, `${core.name} · ${rar.label}${chosenText}`));
       body.firstChild.style.cssText = `font-weight:700;color:${rar.color}`;
@@ -864,13 +1306,11 @@ function buildPanel(tt, mod, openOfferModal) {
   }
   const brokenOwned = s.owned.map((i) => CORES[i]).filter((c) => corePatchBroken(c).length);
   if (brokenOwned.length) {
-    wrap.append(kit.text({
-      text: `⚠ ${brokenOwned.length} lõi đã lắp có patch hỏng do game cập nhật (${brokenOwned.map((c) => c.name).join(', ')}). Phần hook vẫn chạy; lõi đánh đổi đã gỡ giá phải trả. Hãy cập nhật mod theo bản game mới.`,
-      variant: 'hint', block: true,
-    }));
+    wrap.append(el('div', 'lcn-note', `⚠ ${brokenOwned.length} lõi đã lắp có patch hỏng do game cập nhật (${brokenOwned.map((c) => c.name).join(', ')}). Phần hook vẫn chạy; lõi đánh đổi đã gỡ giá phải trả. Hãy cập nhật mod theo bản game mới.`));
   }
+  wrap.append(buildSupport());
   return wrap;
 }
 
 // Xuất cho test harness (không ảnh hưởng game).
-export const __test = { CORES, RARITY, RARITY_ORDER, CAPS, rollRarity, rollOffer, aggregate, readState, patchHealth, debuffSuspended, corePatchBroken, clampPriceDeltas, hasPending, isFirstOffer };
+export const __test = { CORES, RARITY, RARITY_ORDER, CAPS, rollRarity, rollOffer, aggregate, readState, writeState, patchHealth, debuffSuspended, corePatchBroken, clampPriceDeltas, hasPending, isFirstOffer, DEFAULT_SETTINGS, MODES, normalizeSettings, loadSettings, saveSettings, maybeOpenPending, initLife, openPending, progressOf, yearOf, pendingKindOf, offerLabel, buildPanel, buildOffer, buildSettings, buildSupport, CREDIT, rerollCard, rerollCandidates, canReroll, buildCard };

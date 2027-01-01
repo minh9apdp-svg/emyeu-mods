@@ -176,7 +176,7 @@ export const FX_41_60 = {
               }
             }
           } catch (e) {
-            getApi().log(`【Thiên Đạo Lõi】 Lõi 50 lỗi khi xét hồi sinh: ${e?.message || e}`);
+            getApi().log(`【Tu tiên nhưng tôi có Hextech】 Lõi 50 lỗi khi xét hồi sinh: ${e?.message || e}`);
           }
           return orig.call(this, s);
         } },
